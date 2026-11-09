@@ -1,0 +1,31 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "runline/bar",
+	"title": "Runline bar",
+	"category": "widgets",
+	"icon": "megaphone",
+	"description": "A scrolling announcement bar from Runline.",
+	"keywords": [ "marquee", "ticker", "announcement", "scrolling text", "runline" ],
+	"textdomain": "runline",
+	"attributes": {
+		"barId": {
+			"type": "integer",
+			"default": 0
+		}
+	},
+	"supports": {
+		"align": [ "wide", "full" ],
+		"html": false,
+		"spacing": {
+			"margin": true
+		}
+	},
+	"example": {
+		"attributes": {
+			"barId": 0
+		}
+	},
+	"editorScript": "file:../../build/block/index.js",
+	"editorStyle": [ "runline", "file:../../build/block/index.css" ]
+}

@@ -1,0 +1,14 @@
+{
+	"name": "runline",
+	"version": "1.0.0",
+	"private": true,
+	"description": "Runline admin app and block: the readable sources are in src/, the built files in build/.",
+	"license": "GPL-2.0-or-later",
+	"scripts": {
+		"build": "wp-scripts build",
+		"start": "wp-scripts start"
+	},
+	"devDependencies": {
+		"@wordpress/scripts": "37.0.0"
+	}
+}
