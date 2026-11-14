@@ -25,6 +25,7 @@
 /* List */
 .runline-head {
 	display: flex;
+	flex-wrap: wrap;
 	gap: 12px;
 	align-items: center;
 	margin: 8px 0 4px;
@@ -42,6 +43,71 @@
 
 .runline-table td {
 	vertical-align: middle;
+}
+
+/* Phones: WordPress hides every column but the name; the switch and the buttons stay, in one line under it. */
+@media (max-width: 782px) {
+	.wp-list-table.runline-table tbody tr {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+	}
+
+	.wp-list-table.runline-table tbody td.column-primary {
+		flex: 1 1 100%;
+	}
+
+	.wp-list-table.runline-table tbody td.runline-col-status,
+	.wp-list-table.runline-table tbody td.runline-col-actions {
+		display: block !important;
+		flex: 1 1 auto;
+		width: auto;
+		padding: 0 10px 10px !important;
+	}
+
+	.wp-list-table.runline-table tbody td.runline-col-actions {
+		flex: 0 0 auto;
+	}
+
+	.wp-list-table.runline-table tbody td.runline-col-status::before,
+	.wp-list-table.runline-table tbody td.runline-col-actions::before {
+		display: none;
+	}
+}
+
+/* Fixed widths for the small columns, the rest goes to the name; long names break between words only. */
+@media (min-width: 783px) {
+	.runline-table .runline-col-status {
+		width: 100px;
+	}
+
+	.runline-table .runline-col-where {
+		width: 16%;
+	}
+
+	.runline-table .runline-col-code {
+		width: 170px;
+	}
+
+	.runline-table .runline-col-stats {
+		width: 140px;
+	}
+
+	.runline-table .runline-col-actions {
+		width: 130px;
+	}
+
+	.runline-table td.column-primary a {
+		overflow-wrap: normal;
+		word-break: normal;
+	}
+}
+
+/* Laptops: the shortcode column goes (the editor shows it too), the name keeps its room. */
+@media (min-width: 783px) and (max-width: 1279px) {
+	.runline-table .runline-col-code {
+		display: none;
+	}
 }
 
 .runline-table tr.is-busy {
@@ -161,14 +227,23 @@
 	}
 }
 
+/* Phones: the bar takes a quarter of the screen, so it scrolls away; Save floats in the corner instead. */
 @media (max-width: 600px) {
 	.runline-editor__bar {
-		top: 0;
+		position: static;
+	}
+
+	.runline-editor__bar .runline-editor__save {
+		position: fixed;
+		right: 12px;
+		bottom: 12px;
+		z-index: 30;
+		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
 	}
 }
 
 .runline-editor__title {
-	flex: 1 1 260px;
+	flex: 1 1 160px;
 }
 
 .runline-editor__title input.components-text-control__input {

@@ -435,7 +435,7 @@ function runline_designs() {
 		),
 	);
 
-	$designs  = array_merge( $designs, runline_more_designs() );
+	$designs  = array_merge( $designs, runline_more_designs(), runline_extra_designs() );
 	$defaults = runline_default_settings();
 	foreach ( $designs as &$design ) {
 		$design['settings'] = runline_sanitize_settings( array_merge( $defaults, array( 'label' => '' ), $design['settings'] ) );

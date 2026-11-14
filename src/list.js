@@ -234,8 +234,12 @@ export default function BarList( { go, notify } ) {
 							<th className="runline-col-status">
 								{ __( 'On the site', 'runline' ) }
 							</th>
-							<th>{ __( 'Where', 'runline' ) }</th>
-							<th>{ __( 'Shortcode', 'runline' ) }</th>
+							<th className="runline-col-where">
+								{ __( 'Where', 'runline' ) }
+							</th>
+							<th className="runline-col-code">
+								{ __( 'Shortcode', 'runline' ) }
+							</th>
 							<th className="runline-col-stats">
 								{ __( '30 days', 'runline' ) }
 							</th>
@@ -294,7 +298,7 @@ export default function BarList( { go, notify } ) {
 										</span>
 									</Flex>
 								</td>
-								<td>
+								<td className="runline-col-status">
 									<ToggleControl
 										className="runline-status"
 										label={
@@ -317,7 +321,7 @@ export default function BarList( { go, notify } ) {
 										{ bar.summary }
 									</span>
 								</td>
-								<td>
+								<td className="runline-col-code">
 									<code>{ bar.shortcode }</code>{ ' ' }
 									<CopyButton
 										text={ bar.shortcode }

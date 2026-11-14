@@ -323,6 +323,7 @@ export default function Editor( { barId, designId, go, notify, setGuard } ) {
 				) }
 				<Button
 					variant="primary"
+					className="runline-editor__save"
 					onClick={ save }
 					isBusy={ saving }
 					disabled={ saving || ( !! id && ! dirty ) }

@@ -863,6 +863,13 @@
 	top: 32px;
 }
 
+/* Sticky does not work in the theme (see fixSticky() in runline.js): fixed, the placeholder keeps its place. */
+.runline-stack--sticky.runline-stack--fixed {
+	position: fixed;
+	right: 0;
+	left: 0;
+}
+
 .runline-stack--bottom {
 	position: fixed;
 	right: 0;

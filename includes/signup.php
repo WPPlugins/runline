@@ -291,6 +291,7 @@ function runline_subscribers_page() {
 	<div class="wrap">
 		<h1 class="wp-heading-inline"><?php esc_html_e( 'Subscribers', 'runline' ); ?></h1>
 		<a class="page-title-action" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=runline_subscribers_csv' ), 'runline_subscribers_csv' ) ); ?>"><?php esc_html_e( 'Download CSV', 'runline' ); ?></a>
+		<hr class="wp-header-end">
 		<p>
 			<?php
 			/* translators: %d: number of subscribers. */
@@ -300,6 +301,7 @@ function runline_subscribers_page() {
 		<?php if ( $error ) : ?>
 			<div class="notice notice-warning"><p><?php echo esc_html( sprintf( /* translators: %s: error of the e-mail service. */ __( 'Last error of the e-mail service: %s', 'runline' ), $error ) ); ?></p></div>
 		<?php endif; ?>
+		<div style="overflow-x:auto">
 		<table class="widefat striped">
 			<thead><tr><th><?php esc_html_e( 'E-mail', 'runline' ); ?></th><th><?php esc_html_e( 'Bar', 'runline' ); ?></th><th><?php esc_html_e( 'Date', 'runline' ); ?></th><th><?php esc_html_e( 'Sent to', 'runline' ); ?></th><th></th></tr></thead>
 			<tbody>
@@ -317,6 +319,7 @@ function runline_subscribers_page() {
 			<?php endforeach; ?>
 			</tbody>
 		</table>
+		</div>
 	</div>
 	<?php
 }

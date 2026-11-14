@@ -4,7 +4,7 @@ Tags: marquee, news ticker, announcement bar, countdown, scrolling text
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -196,6 +196,15 @@ Runline works without any external service. Two optional features connect to one
 * **Google Fonts** — only when you choose a Google font for a bar. Your server downloads the font once from fonts.googleapis.com and fonts.gstatic.com and keeps it in your uploads folder; visitors get it from your site, so no visitor data goes to Google. [Google Fonts terms](https://developers.google.com/fonts/terms), [privacy](https://policies.google.com/privacy).
 
 == Changelog ==
+
+= 1.0.2 =
+* Fix: "Keep at the top while scrolling" now also works in themes that hide overflow on the whole page (common with Elementor and Hello Elementor).
+* Fix: a bar kept at the top now always moves a fixed theme header below it, also headers that become fixed only after scrolling (Elementor "Sticky"). Before, such a header covered the bar.
+* Fix: a theme header with a higher layer (z-index) no longer slides over the bar kept at the top while the page scrolls.
+* Fix: notices of other plugins no longer squeeze the buttons at the top of the Runline screen.
+* Fix: the "Shadow", "Ribbon" and "Send addresses to" lists in the editor were empty.
+* Better on phones and laptops: the list of bars keeps the switch and the buttons on phones, names are not cut, the editor's Save button stays in reach.
+* New: 12 ready designs — Black Friday gold, winter sale, order before Christmas, free gift, back in stock, loyalty club, refer a friend, we are hiring, same-day delivery, opening hours, aurora and minimal pastel.
 
 = 1.0.0 =
 * First public release.

@@ -80,7 +80,8 @@ function runline_admin_post_types() {
 }
 
 function runline_app_page() {
-	echo '<div class="wrap runline-wrap"><div id="runline-app"><p class="runline-loading">' . esc_html__( 'Loading…', 'runline' ) . '</p></div></div>';
+	// Notices of other plugins go above the app (WordPress moves them after .wp-header-end), not into its header.
+	echo '<div class="wrap runline-wrap"><hr class="wp-header-end"><div id="runline-app"><p class="runline-loading">' . esc_html__( 'Loading…', 'runline' ) . '</p></div></div>';
 }
 
 add_action(
@@ -106,7 +107,7 @@ add_action(
 		wp_set_script_translations( 'runline-admin', 'runline', RUNLINE_DIR . 'languages' );
 
 		$choices = array();
-		foreach ( array( 'direction', 'font', 'font_weight', 'position', 'width', 'align', 'cd_place', 'cd_after', 'cd_source', 'mode', 'style', 'source', 'products', 'mobile_layout', 'buyer_name' ) as $key ) {
+		foreach ( array( 'direction', 'font', 'font_weight', 'position', 'width', 'align', 'cd_place', 'cd_after', 'cd_source', 'mode', 'style', 'source', 'products', 'mobile_layout', 'buyer_name', 'shadow', 'ribbon', 'service' ) as $key ) {
 			foreach ( runline_choices( $key ) as $value => $label ) {
 				$choices[ $key ][] = array(
 					'value' => (string) $value,

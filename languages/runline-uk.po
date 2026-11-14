@@ -11,7 +11,7 @@ msgstr ""
 msgid "Runline"
 msgstr "Runline"
 
-#: includes/admin.php:23 includes/post-type.php:19 runline.php:67
+#: includes/admin.php:23 includes/post-type.php:19 runline.php:68
 msgid "Bars"
 msgstr "Рядки"
 
@@ -19,96 +19,96 @@ msgstr "Рядки"
 msgid "All bars"
 msgstr "Усі рядки"
 
-#: includes/admin.php:24 includes/admin.php:200
+#: includes/admin.php:24 includes/admin.php:201
 msgid "Runline settings"
 msgstr "Налаштування Runline"
 
-#: includes/admin.php:24 src/list.js:424
+#: includes/admin.php:24 src/list.js:428
 msgid "Settings"
 msgstr "Налаштування"
 
-#: includes/admin.php:83
+#: includes/admin.php:84
 msgid "Loading…"
 msgstr "Завантаження…"
 
-#: includes/admin.php:205
+#: includes/admin.php:206
 msgid "Language of Runline"
 msgstr "Мова Runline"
 
-#: includes/admin.php:208
+#: includes/admin.php:209
 msgid "Same as WordPress"
 msgstr "Як у WordPress"
 
-#: includes/admin.php:213
+#: includes/admin.php:214
 msgid "The screens of Runline in the admin (editor, list of bars, help, block). What visitors see stays in the language of the site."
 msgstr "Екрани Runline в адмінці (редактор, список рядків, допомога, блок). Те, що бачать відвідувачі, лишається мовою сайту."
 
-#: includes/admin.php:217
+#: includes/admin.php:218
 msgid "Several bars in one place"
 msgstr "Кілька рядків в одному місці"
 
-#: includes/admin.php:219
+#: includes/admin.php:220
 msgid "Show only one bar at the top and one at the bottom: the one with the highest priority that fits the page and the visitor"
 msgstr "Показувати лише один рядок угорі й один унизу: з найвищим пріоритетом із тих, що підходять сторінці та відвідувачу"
 
-#: includes/admin.php:220
+#: includes/admin.php:221
 msgid "Off: all matching bars show one under another, in the order of their priority."
 msgstr "Якщо вимкнено, усі відповідні рядки показуються один під одним у порядку пріоритету."
 
-#: includes/admin.php:224
+#: includes/admin.php:225
 msgid "Fixed header of the theme"
 msgstr "Фіксована шапка теми"
 
-#: includes/admin.php:226
+#: includes/admin.php:227
 msgid "Move a fixed (sticky) header of the theme below the top bars"
 msgstr "Опускати фіксовану (липку) шапку теми під верхні рядки"
 
-#: includes/admin.php:227
+#: includes/admin.php:228
 msgid "Switch this on if the header of your theme stays at the top while scrolling and covers the bar."
 msgstr "Увімкніть, якщо шапка вашої теми лишається вгорі під час прокручування й закриває рядок."
 
-#: includes/admin.php:231
+#: includes/admin.php:232
 msgid "Statistics"
 msgstr "Статистика"
 
-#: includes/admin.php:233
+#: includes/admin.php:234
 msgid "Count views and clicks of the bars"
 msgstr "Рахувати покази й кліки рядків"
 
-#: includes/admin.php:234
+#: includes/admin.php:235
 msgid "Only numbers per day are stored: no cookies, no IP addresses, nothing about the visitor."
 msgstr "Зберігаються лише числа по днях: без cookies, без IP-адрес, нічого про відвідувача."
 
-#: includes/admin.php:234
+#: includes/admin.php:235
 msgid "The browser sends one small request to your site the first time a visitor sees the bars in a session (all bars of the page together), and one for each click."
 msgstr "Браузер надсилає на сайт один невеликий запит, коли відвідувач уперше за сеанс бачить рядки (усі рядки сторінки разом), і по одному на кожен клік."
 
-#: includes/admin.php:238
+#: includes/admin.php:239
 msgid "E-mail services"
 msgstr "Сервіси розсилок"
 
 #. translators: %s: name of an e-mail service.
-#: includes/admin.php:251
+#: includes/admin.php:252
 msgid "%s API key"
 msgstr "API-ключ %s"
 
-#: includes/admin.php:257
+#: includes/admin.php:258
 msgid "Needed only if the signup form of a bar sends addresses to that service. When a visitor subscribes, the address is sent from your site to the chosen service (Mailchimp: mailchimp.com, MailerLite: mailerlite.com, Brevo: brevo.com) under its terms and privacy policy."
 msgstr "Потрібен, лише якщо форма підписки рядка надсилає адреси в цей сервіс. Коли відвідувач підписується, адреса надсилається з вашого сайту в обраний сервіс (Mailchimp: mailchimp.com, MailerLite: mailerlite.com, Brevo: brevo.com) за його умовами та політикою конфіденційності."
 
-#: includes/admin.php:261
+#: includes/admin.php:262
 msgid "When the plugin is deleted"
 msgstr "Під час видалення плагіна"
 
-#: includes/admin.php:263
+#: includes/admin.php:264
 msgid "Also delete all bars and settings"
 msgstr "Також видалити всі рядки й налаштування"
 
-#: includes/admin.php:264
+#: includes/admin.php:265
 msgid "Off: your bars stay in the database and come back if you install Runline again."
 msgstr "Якщо вимкнено, рядки залишаються в базі й повернуться, якщо знову встановити Runline."
 
-#: includes/admin.php:270
+#: includes/admin.php:271
 msgid "Shortcode, variables and answers to common questions: Runline → Help"
 msgstr "Шорткод, змінні та відповіді на часті запитання: Runline → Допомога"
 
@@ -125,7 +125,7 @@ msgstr "Увімкнений рядок"
 msgid "%s (off)"
 msgstr "%s (вимк)"
 
-#: includes/class-runline-elementor-widget.php:70 includes/post-type.php:20 includes/signup.php:304 src/block/edit.js:125
+#: includes/class-runline-elementor-widget.php:70 includes/post-type.php:20 includes/signup.php:306 src/block/edit.js:125
 msgid "Bar"
 msgstr "Рядок"
 
@@ -144,6 +144,158 @@ msgstr "Відкрити Runline"
 #: includes/class-runline-elementor-widget.php:102
 msgid "This bar is switched off or has no messages, so the site does not show it. Switch it on in Runline."
 msgstr "Цей рядок вимкнений або в ньому немає повідомлень, тому сайт його не показує. Увімкніть його в Runline."
+
+#: includes/designs-extra.php:20
+msgid "Black Friday gold"
+msgstr "Чорна п'ятниця (золото)"
+
+#: includes/designs-extra.php:38
+msgid "Black Friday: up to −60% on everything"
+msgstr "Чорна п'ятниця: знижки до −60% на все"
+
+#: includes/designs-extra.php:39
+msgid "Only this weekend"
+msgstr "Тільки ці вихідні"
+
+#: includes/designs-extra.php:45
+msgid "Winter sale"
+msgstr "Зимовий розпродаж"
+
+#: includes/designs-extra.php:56
+msgid "See the sale"
+msgstr "До розпродажу"
+
+#: includes/designs-extra.php:63
+msgid "Winter sale: −30% on the whole collection"
+msgstr "Зимовий розпродаж: −30% на всю колекцію"
+
+#: includes/designs-extra.php:64
+msgid "Warm gifts for the whole family"
+msgstr "Теплі подарунки для всієї родини"
+
+#: includes/designs-extra.php:70
+msgid "Free gift with order"
+msgstr "Подарунок до замовлення"
+
+#: includes/designs-extra.php:79
+msgid "A free gift with every order over 200"
+msgstr "Подарунок до кожного замовлення від 200"
+
+#: includes/designs-extra.php:80
+msgid "Gift wrapping and a card for free"
+msgstr "Подарункове пакування та листівка безкоштовно"
+
+#: includes/designs-extra.php:86
+msgid "Back in stock"
+msgstr "Знову в наявності"
+
+#: includes/designs-extra.php:98
+msgid "Back in stock: our bestsellers are here again"
+msgstr "Знову в наявності: наші хіти продажів повернулися"
+
+#: includes/designs-extra.php:99
+msgid "Pre-order the new collection today"
+msgstr "Оформіть передзамовлення нової колекції вже сьогодні"
+
+#: includes/designs-extra.php:106
+msgid "Order before Christmas"
+msgstr "Встигнути до Різдва"
+
+#: includes/designs-extra.php:114 includes/designs.php:129
+msgid "Christmas"
+msgstr "Різдво"
+
+#: includes/designs-extra.php:118
+msgid "Order by December 20 — it arrives before Christmas"
+msgstr "Замовте до 20 грудня — доставимо до Різдва"
+
+#: includes/designs-extra.php:119 includes/designs.php:140
+msgid "Merry Christmas!"
+msgstr "Веселого Різдва!"
+
+#: includes/designs-extra.php:126
+msgid "Loyalty club"
+msgstr "Клуб постійних клієнтів"
+
+#: includes/designs-extra.php:137
+msgid "Join free"
+msgstr "Вступити безкоштовно"
+
+#: includes/designs-extra.php:144
+msgid "Join the club: points on every order"
+msgstr "Вступайте до клубу: бали за кожне замовлення"
+
+#: includes/designs-extra.php:145
+msgid "A birthday gift for members"
+msgstr "Подарунок на день народження для учасників клубу"
+
+#: includes/designs-extra.php:151
+msgid "Refer a friend"
+msgstr "Приведи друга"
+
+#: includes/designs-extra.php:165
+msgid "Bring a friend: you both get −15%"
+msgstr "Приведіть друга — ви обоє отримаєте −15%"
+
+#: includes/designs-extra.php:172
+msgid "We are hiring"
+msgstr "Ми наймаємо"
+
+#: includes/designs-extra.php:180
+msgid "Jobs"
+msgstr "Вакансії"
+
+#: includes/designs-extra.php:184
+msgid "We are hiring — join our team"
+msgstr "Ми наймаємо — приєднуйтеся до команди"
+
+#: includes/designs-extra.php:185
+msgid "Remote and office positions open"
+msgstr "Є вакансії в офісі та на віддаленій роботі"
+
+#: includes/designs-extra.php:192
+msgid "Same-day delivery"
+msgstr "Доставка в день замовлення"
+
+#: includes/designs-extra.php:201
+msgid "Order by 2 pm — delivered today"
+msgstr "Замовте до 14:00 — доставимо сьогодні"
+
+#: includes/designs-extra.php:202
+msgid "Questions? Call us, we answer 7 days a week"
+msgstr "Є питання? Телефонуйте, ми на зв'язку 7 днів на тиждень"
+
+#: includes/designs-extra.php:208
+msgid "Opening hours"
+msgstr "Години роботи"
+
+#: includes/designs-extra.php:217
+msgid "Open Mon–Fri 9:00–18:00, Sat 10:00–14:00"
+msgstr "Працюємо пн–пт 9:00–18:00, сб 10:00–14:00"
+
+#: includes/designs-extra.php:224
+msgid "Aurora"
+msgstr "Північне сяйво"
+
+#: includes/designs-extra.php:237
+msgid "Something new is coming"
+msgstr "Незабаром щось нове"
+
+#: includes/designs-extra.php:238
+msgid "Be the first to see it"
+msgstr "Побачте першими"
+
+#: includes/designs-extra.php:245
+msgid "Minimal pastel"
+msgstr "Мінімалізм пастель"
+
+#: includes/designs-extra.php:257
+msgid "Free delivery from 150"
+msgstr "Безкоштовна доставка від 150"
+
+#: includes/designs-extra.php:258
+msgid "Easy returns within 30 days"
+msgstr "Легке повернення протягом 30 днів"
 
 #: includes/designs-more.php:55
 msgid "Summer sale"
@@ -773,17 +925,9 @@ msgstr "Весняна колекція вже тут"
 msgid "Code WELCOME10: −10% on your first order"
 msgstr "Код WELCOME10: −10% на перше замовлення"
 
-#: includes/designs.php:129
-msgid "Christmas"
-msgstr "Різдво"
-
 #: includes/designs.php:134
 msgid "CHRISTMAS"
 msgstr "РІЗДВО"
-
-#: includes/designs.php:140
-msgid "Merry Christmas!"
-msgstr "Веселого Різдва!"
 
 #: includes/designs.php:141
 msgid "Order gifts by December 20 for delivery before Christmas"
@@ -1037,7 +1181,7 @@ msgstr "Перший рядок за дві хвилини"
 msgid "Add bar"
 msgstr "Додати рядок"
 
-#: includes/help.php:63 src/list.js:238
+#: includes/help.php:63 src/list.js:241
 msgid "Shortcode"
 msgstr "Шорткод"
 
@@ -1125,7 +1269,7 @@ msgstr "Інші плагіни Creonix"
 msgid "Let customers choose the date and time of delivery or pickup — or of an event — right in the WooCommerce checkout."
 msgstr "Покупці обирають дату й час доставки чи самовивозу — або заходу — просто під час оформлення замовлення у WooCommerce."
 
-#: includes/help.php:102 src/editor.js:1262
+#: includes/help.php:102 src/editor.js:1263
 msgid "Learn more"
 msgstr "Докладніше"
 
@@ -1189,7 +1333,7 @@ msgstr "Можливо, пізніше"
 msgid "I already did"
 msgstr "Я вже залишив"
 
-#: includes/help.php:256 includes/signup.php:329 includes/signup.php:354
+#: includes/help.php:256 includes/signup.php:332 includes/signup.php:357
 msgid "You cannot do this."
 msgstr "У вас немає прав на це."
 
@@ -1655,36 +1799,36 @@ msgid "Download CSV"
 msgstr "Завантажити CSV"
 
 #. translators: %d: number of subscribers.
-#: includes/signup.php:297
+#: includes/signup.php:298
 msgid "Addresses left in the signup forms of your bars: %d."
 msgstr "Адрес, залишених у формах підписки ваших рядків: %d."
 
 #. translators: %s: error of the e-mail service.
-#: includes/signup.php:301
+#: includes/signup.php:302
 msgid "Last error of the e-mail service: %s"
 msgstr "Остання помилка сервісу розсилок: %s"
 
-#: includes/signup.php:304 includes/signup.php:400
+#: includes/signup.php:306 includes/signup.php:403
 msgid "E-mail"
 msgstr "E-mail"
 
-#: includes/signup.php:304 includes/signup.php:404
+#: includes/signup.php:306 includes/signup.php:407
 msgid "Date"
 msgstr "Дата"
 
-#: includes/signup.php:304
+#: includes/signup.php:306
 msgid "Sent to"
 msgstr "Надіслано до"
 
-#: includes/signup.php:307
+#: includes/signup.php:309
 msgid "No subscribers yet."
 msgstr "Підписників поки немає."
 
-#: includes/signup.php:315 src/list.js:376 src/list.js:416
+#: includes/signup.php:317 src/list.js:380 src/list.js:420
 msgid "Delete"
 msgstr "Видалити"
 
-#: includes/signup.php:368 includes/signup.php:388 includes/signup.php:396
+#: includes/signup.php:371 includes/signup.php:391 includes/signup.php:399
 msgid "Runline subscribers"
 msgstr "Підписники Runline"
 
@@ -1901,7 +2045,7 @@ msgstr "Назва рядка"
 msgid "On the site"
 msgstr "На сайті"
 
-#: src/editor.js:299 src/editor.js:338
+#: src/editor.js:299 src/editor.js:339
 msgid "Change design"
 msgstr "Змінити дизайн"
 
@@ -1909,659 +2053,659 @@ msgstr "Змінити дизайн"
 msgid "View on site"
 msgstr "Переглянути на сайті"
 
-#: src/editor.js:331
+#: src/editor.js:332
 msgid "Save"
 msgstr "Зберегти"
 
-#: src/editor.js:332
+#: src/editor.js:333
 msgid "Saved"
 msgstr "Збережено"
 
-#: src/editor.js:344
+#: src/editor.js:345
 msgid "Takes the colours, font, size and motion of the design. Your messages, label text, place and pages stay as they are."
 msgstr "Беруться кольори, шрифт, розміри й рух дизайну. Ваші повідомлення, текст мітки, місце й сторінки залишаються як є."
 
 #. translators: %s: design name.
-#: src/editor.js:359
+#: src/editor.js:360
 msgid "Design “%s” applied. Save to keep it."
 msgstr "Дизайн «%s» застосовано. Збережіть, щоб залишити його."
 
-#: src/editor.js:445
+#: src/editor.js:446
 msgid "Messages"
 msgstr "Повідомлення"
 
-#: src/editor.js:450
+#: src/editor.js:451
 msgid "They run one after another in a loop. Simple formatting works in the text: <strong>bold</strong>, <em>italic</em>. Variables: {date}, {site_name}, {coupon}, {countdown}, {free_shipping_left}."
 msgstr "Вони йдуть одне за одним по колу. У тексті працює просте оформлення: <strong>жирний</strong>, <em>курсив</em>. Змінні: {date}, {site_name}, {coupon}, {countdown}, {free_shipping_left}."
 
-#: src/editor.js:476
+#: src/editor.js:477
 msgid "Fixed label"
 msgstr "Нерухома мітка"
 
-#: src/editor.js:479
+#: src/editor.js:480
 msgid "Label on the left"
 msgstr "Мітка зліва"
 
-#: src/editor.js:480
+#: src/editor.js:481
 msgid "Stays in place while the text moves, e.g. NEW or SALE. Empty = no label."
 msgstr "Стоїть на місці, поки текст рухається, напр. НОВЕ або АКЦІЯ. Порожньо = без мітки."
 
-#: src/editor.js:492
+#: src/editor.js:493
 msgid "Label background"
 msgstr "Фон мітки"
 
-#: src/editor.js:497
+#: src/editor.js:498
 msgid "Label text"
 msgstr "Текст мітки"
 
-#: src/editor.js:513
+#: src/editor.js:514
 msgid "Countdown timer"
 msgstr "Зворотний відлік"
 
-#: src/editor.js:515
+#: src/editor.js:516
 msgid "Count down to a date (sales, offers, events)"
 msgstr "Відлік до дати (розпродажі, акції, події)"
 
-#: src/editor.js:528
+#: src/editor.js:529
 msgid "Count down to"
 msgstr "Відлік до"
 
-#: src/editor.js:537
+#: src/editor.js:538
 msgid "Product"
 msgstr "Товар"
 
-#: src/editor.js:551
+#: src/editor.js:552
 msgid "Ends at"
 msgstr "Закінчується"
 
 #. translators: %s: time zone of the site.
-#: src/editor.js:554
+#: src/editor.js:555
 msgid "Time zone of the site: %s"
 msgstr "Часовий пояс сайту: %s"
 
-#: src/editor.js:566
+#: src/editor.js:567
 msgid "Where the timer is"
 msgstr "Де таймер"
 
-#: src/editor.js:574
+#: src/editor.js:575
 msgid "Text before the timer"
 msgstr "Текст перед таймером"
 
-#: src/editor.js:585
+#: src/editor.js:586
 msgid "When the time is over"
 msgstr "Коли час вийшов"
 
-#: src/editor.js:593
+#: src/editor.js:594
 msgid "Text after the end"
 msgstr "Текст після завершення"
 
-#: src/editor.js:604
+#: src/editor.js:605
 msgid "Timer background"
 msgstr "Фон таймера"
 
-#: src/editor.js:609
+#: src/editor.js:610
 msgid "Timer text"
 msgstr "Текст таймера"
 
-#: src/editor.js:616
+#: src/editor.js:617
 msgid "Write {countdown} in any message to show the timer right inside the moving text, e.g. \"Sale ends in {countdown}\"."
 msgstr "Напишіть {countdown} у будь-якому повідомленні, щоб таймер був просто в біжучому тексті, напр. «До кінця акції {countdown}»."
 
-#: src/editor.js:631
+#: src/editor.js:632
 msgid "Choose the end date: without it there is no timer."
 msgstr "Оберіть дату завершення: без неї таймера не буде."
 
-#: src/editor.js:651
+#: src/editor.js:652
 msgid "Mode"
 msgstr "Режим"
 
-#: src/editor.js:659
+#: src/editor.js:660
 msgid "Seconds per message"
 msgstr "Секунд на повідомлення"
 
-#: src/editor.js:670
+#: src/editor.js:671
 msgid "The vertical ticker moves up at a third of the speed below, so every line can be read."
 msgstr "Вертикальна стрічка рухається вгору з третиною швидкості нижче, щоб кожен рядок можна було прочитати."
 
-#: src/editor.js:678
+#: src/editor.js:679
 msgid "Direction"
 msgstr "Напрямок"
 
-#: src/editor.js:684
+#: src/editor.js:685
 msgid "To the left"
 msgstr "Ліворуч"
 
-#: src/editor.js:689
+#: src/editor.js:690
 msgid "To the right"
 msgstr "Праворуч"
 
-#: src/editor.js:697
+#: src/editor.js:698
 msgid "Speed on computers and tablets"
 msgstr "Швидкість на комп'ютерах і планшетах"
 
-#: src/editor.js:698
+#: src/editor.js:699
 msgid "Pixels per second. 40–80 is easy to read."
 msgstr "Пікселів за секунду. 40–80 зручно читати."
 
-#: src/editor.js:709
+#: src/editor.js:710
 msgid "Speed on phones"
 msgstr "Швидкість на телефонах"
 
-#: src/editor.js:710
+#: src/editor.js:711
 msgid "Phones are narrow: a little slower reads better."
 msgstr "Телефони вузькі: трохи повільніше читається краще."
 
-#: src/editor.js:724
+#: src/editor.js:725
 msgid "Stop when the mouse is over the bar"
 msgstr "Зупиняти при наведенні миші"
 
-#: src/editor.js:730
+#: src/editor.js:731
 msgid "The speed is the same for short and long texts. On phones a tap on the bar stops it. Visitors who switched on \"reduce motion\" in their system see one message at a time instead."
 msgstr "Швидкість однакова для короткого й довгого тексту. На телефоні дотик до рядка зупиняє його. Відвідувачі з увімкненим у системі «зменшенням руху» бачать повідомлення по одному."
 
-#: src/editor.js:746
+#: src/editor.js:747
 msgid "Style"
 msgstr "Стиль"
 
-#: src/editor.js:749
+#: src/editor.js:750
 msgid "Messages look like"
 msgstr "Вигляд повідомлень"
 
-#: src/editor.js:755
+#: src/editor.js:756
 msgid "Cards need a taller bar: try 90–140 px in Size below."
 msgstr "Карткам потрібен вищий рядок: спробуйте 90–140 px у розділі «Розмір» нижче."
 
-#: src/editor.js:765
+#: src/editor.js:766
 msgid "Image size (% of the bar height)"
 msgstr "Розмір зображення (% висоти рядка)"
 
-#: src/editor.js:777
+#: src/editor.js:778
 msgid "Colours"
 msgstr "Кольори"
 
-#: src/editor.js:780
+#: src/editor.js:781
 msgid "Background"
 msgstr "Фон"
 
-#: src/editor.js:785 src/editor.js:879
+#: src/editor.js:786 src/editor.js:880
 msgid "Text"
 msgstr "Текст"
 
-#: src/editor.js:790
+#: src/editor.js:791
 msgid "Links"
 msgstr "Посилання"
 
-#: src/editor.js:794
+#: src/editor.js:795
 msgid "Like the text"
 msgstr "Як текст"
 
-#: src/editor.js:797
+#: src/editor.js:798
 msgid "Links under the mouse"
 msgstr "Посилання при наведенні"
 
-#: src/editor.js:801
+#: src/editor.js:802
 msgid "Like the links"
 msgstr "Як посилання"
 
-#: src/editor.js:806
+#: src/editor.js:807
 msgid "Gradient to"
 msgstr "Градієнт до"
 
-#: src/editor.js:810
+#: src/editor.js:811
 msgid "No gradient"
 msgstr "Без градієнта"
 
-#: src/editor.js:814
+#: src/editor.js:815
 msgid "Gradient direction (degrees)"
 msgstr "Напрямок градієнта (градуси)"
 
-#: src/editor.js:826
+#: src/editor.js:827
 msgid "Border (px)"
 msgstr "Рамка (px)"
 
-#: src/editor.js:835
+#: src/editor.js:836
 msgid "Border colour"
 msgstr "Колір рамки"
 
-#: src/editor.js:841
+#: src/editor.js:842
 msgid "Shadow"
 msgstr "Тінь"
 
-#: src/editor.js:848
+#: src/editor.js:849
 msgid "Ribbon"
 msgstr "Стрічка"
 
-#: src/editor.js:851
+#: src/editor.js:852
 msgid "Shape"
 msgstr "Форма"
 
-#: src/editor.js:855
+#: src/editor.js:856
 msgid "Tilted ribbons look best inside a page (block, widget, shortcode), like on landing pages."
 msgstr "Нахилені стрічки найкраще виглядають усередині сторінки (блок, віджет, шорткод), як на лендингах."
 
-#: src/editor.js:863
+#: src/editor.js:864
 msgid "Tilt (degrees)"
 msgstr "Нахил (градуси)"
 
-#: src/editor.js:873
+#: src/editor.js:874
 msgid "Second ribbon"
 msgstr "Друга стрічка"
 
-#: src/editor.js:882
+#: src/editor.js:883
 msgid "Font"
 msgstr "Шрифт"
 
-#: src/editor.js:889
+#: src/editor.js:890
 msgid "Weight"
 msgstr "Товщина"
 
-#: src/editor.js:896
+#: src/editor.js:897
 msgid "Size on computers (px)"
 msgstr "Розмір на комп'ютерах (px)"
 
-#: src/editor.js:904
+#: src/editor.js:905
 msgid "Size on phones (px)"
 msgstr "Розмір на телефонах (px)"
 
-#: src/editor.js:913
+#: src/editor.js:914
 msgid "CAPITAL LETTERS"
 msgstr "ВЕЛИКІ ЛІТЕРИ"
 
-#: src/editor.js:918
+#: src/editor.js:919
 msgid "Size"
 msgstr "Розмір"
 
-#: src/editor.js:921
+#: src/editor.js:922
 msgid "Bar height (px)"
 msgstr "Висота рядка (px)"
 
-#: src/editor.js:929
+#: src/editor.js:930
 msgid "Space between messages (px)"
 msgstr "Відстань між повідомленнями (px)"
 
-#: src/editor.js:937 src/editor.js:940
+#: src/editor.js:938 src/editor.js:941
 msgid "Width"
 msgstr "Ширина"
 
-#: src/editor.js:948
+#: src/editor.js:949
 msgid "Largest width (px)"
 msgstr "Найбільша ширина (px)"
 
-#: src/editor.js:958
+#: src/editor.js:959
 msgid "Alignment"
 msgstr "Вирівнювання"
 
-#: src/editor.js:966
+#: src/editor.js:967
 msgid "Rounded corners (px)"
 msgstr "Заокруглення кутів (px)"
 
-#: src/editor.js:975
+#: src/editor.js:976
 msgid "In a column, a sidebar or any small block the bar takes the width of that place. \"Limited width\" also keeps it narrower on wide screens."
 msgstr "У колонці, сайдбарі чи будь-якому невеликому блоці рядок займає ширину цього місця. «Обмежена ширина» робить його вужчим і на широких екранах."
 
-#: src/editor.js:980
+#: src/editor.js:981
 msgid "For developers"
 msgstr "Для розробників"
 
-#: src/editor.js:983
+#: src/editor.js:984
 msgid "Extra CSS class"
 msgstr "Додатковий CSS-клас"
 
-#: src/editor.js:995
+#: src/editor.js:996
 msgid "Computers"
 msgstr "Комп'ютери"
 
-#: src/editor.js:996
+#: src/editor.js:997
 msgid "Tablets"
 msgstr "Планшети"
 
-#: src/editor.js:997
+#: src/editor.js:998
 msgid "Phones"
 msgstr "Телефони"
 
-#: src/editor.js:1002 src/editor.js:1006 src/list.js:237
+#: src/editor.js:1003 src/editor.js:1007 src/list.js:238
 msgid "Where"
 msgstr "Де"
 
-#: src/editor.js:1035
+#: src/editor.js:1036
 msgid "Keep at the top while scrolling"
 msgstr "Закріпити вгорі під час прокручування"
 
-#: src/editor.js:1043
+#: src/editor.js:1044
 msgid "The bottom bar always stays on the screen; the page gets space at the end so nothing is covered."
 msgstr "Нижній рядок завжди залишається на екрані; унизу сторінки додається відступ, щоб нічого не перекривалося."
 
-#: src/editor.js:1050
+#: src/editor.js:1051
 msgid "Close button"
 msgstr "Кнопка «Закрити»"
 
-#: src/editor.js:1052
+#: src/editor.js:1053
 msgid "Close button (×)"
 msgstr "Кнопка «Закрити» (×)"
 
-#: src/editor.js:1053
+#: src/editor.js:1054
 msgid "Off: visitors cannot close the bar, it always shows."
 msgstr "Вимкнено: відвідувачі не можуть закрити рядок, він показується завжди."
 
-#: src/editor.js:1063
+#: src/editor.js:1064
 msgid "Hide after closing for (days)"
 msgstr "Ховати після закриття (днів)"
 
-#: src/editor.js:1064
+#: src/editor.js:1065
 msgid "0 = until you change the texts of the bar."
 msgstr "0 = доки ви не зміните тексти рядка."
 
-#: src/editor.js:1079
+#: src/editor.js:1080
 msgid "Put the bar into any place — a page, a column, a sidebar, a small block — with the Runline block, the Runline Elementor widget or this shortcode. It takes the width of that place:"
 msgstr "Вставте рядок у будь-яке місце — сторінку, колонку, сайдбар, невеликий блок — блоком Runline, віджетом Runline для Elementor або цим шорткодом. Він займе ширину цього місця:"
 
-#: src/editor.js:1083
+#: src/editor.js:1084
 msgid "You can also put the bar anywhere with the shortcode:"
 msgstr "Рядок також можна вставити будь-куди шорткодом:"
 
-#: src/editor.js:1095
+#: src/editor.js:1096
 msgid "Save the bar to get its shortcode."
 msgstr "Збережіть рядок, щоб отримати його шорткод."
 
-#: src/editor.js:1104
+#: src/editor.js:1105
 msgid "Priority"
 msgstr "Пріоритет"
 
-#: src/editor.js:1105
+#: src/editor.js:1106
 msgid "Several bars in one place: higher priority goes first (on top)."
 msgstr "Кілька рядків в одному місці: рядок з вищим пріоритетом іде першим (згори)."
 
-#: src/editor.js:1115
+#: src/editor.js:1116
 msgid "Pages and visitors"
 msgstr "Сторінки й відвідувачі"
 
-#: src/editor.js:1120
+#: src/editor.js:1121
 msgid "Schedule"
 msgstr "Розклад"
 
-#: src/editor.js:1125
+#: src/editor.js:1126
 msgid "Devices"
 msgstr "Пристрої"
 
-#: src/editor.js:1142
+#: src/editor.js:1143
 msgid "Phones: up to 767 px wide, tablets: 768–1024 px, computers: wider."
 msgstr "Телефони: до 767 px, планшети: 768–1024 px, комп'ютери: ширше."
 
-#: src/editor.js:1148
+#: src/editor.js:1149
 msgid "On a phone: form, button, coupon"
 msgstr "На телефоні: форма, кнопка, купон"
 
-#: src/editor.js:1152
+#: src/editor.js:1153
 msgid "Used when the moving text would get less than about 120 px next to them. See it with \"Phone\" in the preview."
 msgstr "Спрацьовує, коли біжучому тексту поруч із ними лишилося б менше ~120 px. Перегляньте в режимі «Телефон»."
 
-#: src/editor.js:1160 src/stats.js:139
+#: src/editor.js:1161 src/stats.js:139
 msgid "Plugin settings"
 msgstr "Налаштування плагіна"
 
-#: src/editor.js:1253
+#: src/editor.js:1254
 msgid "Shop with deliveries? Dayslot, our plugin, lets customers pick the delivery date and time at checkout."
 msgstr "Магазин із доставкою? Dayslot, наш плагін, дає покупцям обрати дату й час доставки під час оформлення замовлення."
 
-#: src/editor.js:1267
+#: src/editor.js:1268
 msgid "Do not show again"
 msgstr "Більше не показувати"
 
-#: src/editor.js:1293
+#: src/editor.js:1294
 msgid "Messages come from"
 msgstr "Звідки повідомлення"
 
-#: src/editor.js:1301
+#: src/editor.js:1302
 msgid "How many"
 msgstr "Скільки"
 
-#: src/editor.js:1313
+#: src/editor.js:1314
 msgid "Which products"
 msgstr "Які товари"
 
-#: src/editor.js:1322
+#: src/editor.js:1323
 msgid "Text with each product (optional)"
 msgstr "Текст до кожного товару (необов’язково)"
 
-#: src/editor.js:1326
+#: src/editor.js:1327
 msgid "{product} = name, {price} = price. E.g. \"🔥 {product} — only {price}\". Empty = name and price."
 msgstr "{product} — назва, {price} — ціна. Наприклад «🔥 {product} — лише {price}». Порожньо — назва й ціна."
 
-#: src/editor.js:1339
+#: src/editor.js:1340
 msgid "Message"
 msgstr "Повідомлення"
 
-#: src/editor.js:1340
+#: src/editor.js:1341
 msgid "{name} = the buyer (as chosen below), {city}, {product}, {time} = how long ago."
 msgstr "{name} — покупець (як обрано нижче), {city}, {product}, {time} — скільки часу тому."
 
-#: src/editor.js:1350
+#: src/editor.js:1351
 msgid "How to show the name"
 msgstr "Як показувати ім’я"
 
-#: src/editor.js:1357
+#: src/editor.js:1358
 msgid "Show the city of the buyer"
 msgstr "Показувати місто покупця"
 
-#: src/editor.js:1366
+#: src/editor.js:1367
 msgid "Orders of the last days"
 msgstr "Замовлення за останні дні"
 
-#: src/editor.js:1380
+#: src/editor.js:1381
 msgid "Address of the RSS feed"
 msgstr "Адреса RSS-стрічки"
 
-#: src/editor.js:1390
+#: src/editor.js:1391
 msgid "Products (in this order)"
 msgstr "Товари (у цьому порядку)"
 
-#: src/editor.js:1404
+#: src/editor.js:1405
 msgid "Only from this product category (optional)"
 msgstr "Лише з цієї категорії товарів (необов'язково)"
 
-#: src/editor.js:1408
+#: src/editor.js:1409
 msgid "Only from this category (optional)"
 msgstr "Лише з цієї рубрики (необов'язково)"
 
-#: src/editor.js:1423
+#: src/editor.js:1424
 msgid "You show data of your customers. Mention it in the privacy policy of your shop."
 msgstr "Ви показуєте дані покупців. Зазначте це в політиці конфіденційності магазину."
 
-#: src/editor.js:1432
+#: src/editor.js:1433
 msgid "Also show my own messages"
 msgstr "Показувати й мої повідомлення"
 
-#: src/editor.js:1433
+#: src/editor.js:1434
 msgid "Your written messages run after the automatic ones — e.g. a delivery note between the products."
 msgstr "Ваші повідомлення йдуть після автоматичних — наприклад, нагадування про доставку між товарами."
 
-#: src/editor.js:1444
+#: src/editor.js:1445
 msgid "Show pictures"
 msgstr "Показувати зображення"
 
-#: src/editor.js:1452
+#: src/editor.js:1453
 msgid "Show prices"
 msgstr "Показувати ціни"
 
-#: src/editor.js:1460
+#: src/editor.js:1461
 msgid "The messages are made automatically and refreshed every 10 minutes. Each one links to its page."
 msgstr "Повідомлення створюються автоматично й оновлюються кожні 10 хвилин. Кожне веде на свою сторінку."
 
-#: src/editor.js:1483 src/editor.js:1804
+#: src/editor.js:1484 src/editor.js:1805
 msgid "Button"
 msgstr "Кнопка"
 
-#: src/editor.js:1485
+#: src/editor.js:1486
 msgid "A button on the right (e.g. Shop now)"
 msgstr "Кнопка праворуч (напр. «До магазину»)"
 
-#: src/editor.js:1496
+#: src/editor.js:1497
 msgid "Button text"
 msgstr "Текст кнопки"
 
-#: src/editor.js:1504
+#: src/editor.js:1505
 msgid "Button link"
 msgstr "Посилання кнопки"
 
-#: src/editor.js:1511
+#: src/editor.js:1512
 msgid "Open in a new tab"
 msgstr "Відкривати в новій вкладці"
 
-#: src/editor.js:1517
+#: src/editor.js:1518
 msgid "Button background"
 msgstr "Фон кнопки"
 
-#: src/editor.js:1522
+#: src/editor.js:1523
 msgid "Button text colour"
 msgstr "Колір тексту кнопки"
 
-#: src/editor.js:1527
+#: src/editor.js:1528
 msgid "Button corners (px)"
 msgstr "Заокруглення кнопки (px)"
 
-#: src/editor.js:1537
+#: src/editor.js:1538
 msgid "Coupon"
 msgstr "Купон"
 
-#: src/editor.js:1539
+#: src/editor.js:1540
 msgid "A coupon code with a Copy button"
 msgstr "Промокод із кнопкою «Копіювати»"
 
-#: src/editor.js:1548
+#: src/editor.js:1549
 msgid "Code"
 msgstr "Код"
 
-#: src/editor.js:1555
+#: src/editor.js:1556
 msgid "Text before the code"
 msgstr "Текст перед кодом"
 
-#: src/editor.js:1562
+#: src/editor.js:1563
 msgid "Copy button"
 msgstr "Кнопка копіювання"
 
-#: src/editor.js:1569
+#: src/editor.js:1570
 msgid "After copying"
 msgstr "Після копіювання"
 
-#: src/editor.js:1576
+#: src/editor.js:1577
 msgid "Copy button background"
 msgstr "Фон кнопки копіювання"
 
-#: src/editor.js:1581
+#: src/editor.js:1582
 msgid "Copy button text"
 msgstr "Текст кнопки копіювання"
 
-#: src/editor.js:1587
+#: src/editor.js:1588
 msgid "Write {coupon} in a message to show the code inside the moving text too."
 msgstr "Напишіть {coupon} у повідомленні, щоб код був і в біжучому тексті."
 
-#: src/editor.js:1599
+#: src/editor.js:1600
 msgid "Free shipping progress"
 msgstr "Прогрес до безкоштовної доставки"
 
-#: src/editor.js:1601
+#: src/editor.js:1602
 msgid "Show how much is left to free shipping (from the cart of the visitor)"
 msgstr "Показувати, скільки лишилося до безкоштовної доставки (за кошиком відвідувача)"
 
-#: src/editor.js:1616
+#: src/editor.js:1617
 msgid "Free shipping from"
 msgstr "Безкоштовна доставка від"
 
 #. translators: %s: amount found in the WooCommerce shipping settings.
-#: src/editor.js:1624
+#: src/editor.js:1625
 msgid "0 = from WooCommerce (now %s)."
 msgstr "0 = з налаштувань WooCommerce (зараз %s)."
 
 #. translators: %s: amount found in the WooCommerce shipping settings.
-#: src/editor.js:1630
+#: src/editor.js:1631
 msgid "WooCommerce has no free shipping with a minimum amount: enter the amount here."
 msgstr "У WooCommerce немає безкоштовної доставки з мінімальною сумою: вкажіть суму тут."
 
-#: src/editor.js:1644
+#: src/editor.js:1645
 msgid "Text before reaching it"
 msgstr "Текст до досягнення"
 
-#: src/editor.js:1656
+#: src/editor.js:1657
 msgid "Text when it is reached"
 msgstr "Текст, коли досягнуто"
 
-#: src/editor.js:1668
+#: src/editor.js:1669
 msgid "Progress line"
 msgstr "Смуга прогресу"
 
-#: src/editor.js:1676
+#: src/editor.js:1677
 msgid "Progress line at the bottom of the bar"
 msgstr "Смуга прогресу внизу рядка"
 
-#: src/editor.js:1687
+#: src/editor.js:1688
 msgid "{free_shipping_left} is replaced by the amount left. The preview pretends a third of it is already in the cart."
 msgstr "{free_shipping_left} замінюється сумою, що лишилася. У перегляді ніби третина вже в кошику."
 
-#: src/editor.js:1712 src/stats.js:202
+#: src/editor.js:1713 src/stats.js:202
 msgid "A/B test"
 msgstr "A/B-тест"
 
-#: src/editor.js:1714
+#: src/editor.js:1715
 msgid "Test a second set of messages (variant B) against these (variant A)"
 msgstr "Перевірити другий набір повідомлень (варіант B) проти цих (варіант A)"
 
-#: src/editor.js:1737
+#: src/editor.js:1738
 msgid "Visitors who see variant A (%)"
 msgstr "Відвідувачі, що бачать варіант A (%)"
 
-#: src/editor.js:1750
+#: src/editor.js:1751
 msgid "Preview"
 msgstr "Перегляд"
 
-#: src/editor.js:1754
+#: src/editor.js:1755
 msgid "Variant A"
 msgstr "Варіант A"
 
-#: src/editor.js:1755 src/editor.js:1758
+#: src/editor.js:1756 src/editor.js:1759
 msgid "Variant B"
 msgstr "Варіант B"
 
-#: src/editor.js:1765
+#: src/editor.js:1766
 msgid "Each visitor keeps the same variant. Compare the click rate in the Stats tab."
 msgstr "Кожен відвідувач бачить той самий варіант. Порівнюйте CTR на вкладці «Статистика»."
 
-#: src/editor.js:1781
+#: src/editor.js:1782
 msgid "E-mail signup"
 msgstr "Підписка на розсилку"
 
-#: src/editor.js:1783
+#: src/editor.js:1784
 msgid "A field for the e-mail address and a Subscribe button"
 msgstr "Поле для e-mail і кнопка «Підписатися»"
 
-#: src/editor.js:1795
+#: src/editor.js:1796
 msgid "Text in the field"
 msgstr "Текст у полі"
 
-#: src/editor.js:1811
+#: src/editor.js:1812
 msgid "Thank-you text"
 msgstr "Текст подяки"
 
-#: src/editor.js:1818
+#: src/editor.js:1819
 msgid "Consent check box (optional)"
 msgstr "Галочка згоди (необов'язково)"
 
-#: src/editor.js:1822
+#: src/editor.js:1823
 msgid "E.g. \"I agree to get the newsletter\". With a text here, the box must be ticked."
 msgstr "Наприклад «Я згоден отримувати розсилку». Якщо тут є текст, галочку треба позначити."
 
-#: src/editor.js:1832
+#: src/editor.js:1833
 msgid "Send addresses to"
 msgstr "Надсилати адреси до"
 
-#: src/editor.js:1840
+#: src/editor.js:1841
 msgid "List / audience / group ID"
 msgstr "ID списку / аудиторії / групи"
 
-#: src/editor.js:1852
+#: src/editor.js:1853
 msgid "Hide the bar for visitors who subscribed"
 msgstr "Ховати рядок від підписаних відвідувачів"
 
-#: src/editor.js:1861
+#: src/editor.js:1862
 msgid "Every address is kept in Runline → Subscribers (with CSV export). API keys of the services are set in the plugin settings. The colours of the button are taken from the Button section above."
 msgstr "Усі адреси зберігаються в Runline → Підписники (з вивантаженням у CSV). API-ключі сервісів задаються в налаштуваннях плагіна. Кольори кнопки беруться з розділу «Кнопка» вище."
 
@@ -2636,54 +2780,54 @@ msgstr "Створіть рядок, напишіть повідомлення �
 msgid "Name"
 msgstr "Назва"
 
-#: src/list.js:240
+#: src/list.js:244
 msgid "30 days"
 msgstr "30 днів"
 
-#: src/list.js:244
+#: src/list.js:248
 msgid "Actions"
 msgstr "Дії"
 
-#: src/list.js:281
+#: src/list.js:285
 msgid "(no name)"
 msgstr "(без назви)"
 
-#: src/list.js:302
+#: src/list.js:306
 msgid "On"
 msgstr "Увімк"
 
-#: src/list.js:303
+#: src/list.js:307
 msgid "Off"
 msgstr "Вимк"
 
 #. translators: 1: views, 2: clicks.
-#: src/list.js:332
+#: src/list.js:336
 msgid "%1$s views · %2$s clicks"
 msgstr "%1$s показів · %2$s кліків"
 
 #. translators: %s: click rate, e.g. 2.4%.
-#: src/list.js:342
+#: src/list.js:346
 msgid "Click rate %s"
 msgstr "CTR %s"
 
-#: src/list.js:364
+#: src/list.js:368
 msgid "Edit"
 msgstr "Змінити"
 
-#: src/list.js:369
+#: src/list.js:373
 msgid "Duplicate"
 msgstr "Дублювати"
 
-#: src/list.js:390
+#: src/list.js:394
 msgid "Delete this bar?"
 msgstr "Видалити цей рядок?"
 
 #. translators: %s: bar name.
-#: src/list.js:397
+#: src/list.js:401
 msgid "“%s” will be deleted for good. This cannot be undone."
 msgstr "«%s» буде видалено назавжди. Це не можна скасувати."
 
-#: src/list.js:409
+#: src/list.js:413
 msgid "Cancel"
 msgstr "Скасувати"
 

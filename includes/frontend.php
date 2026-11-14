@@ -276,7 +276,8 @@ function runline_print_bars( $position, $move ) {
 			$content = str_replace( $spacers[0], '', $content );
 			$html   .= implode( '', $spacers[0] );
 		}
-		$push  = 'top' === $position && runline_options()['push_header'] ? ' runline-stack--push' : '';
+		// A bar kept at the top always pushes a fixed header of the theme down, or the header would cover it.
+		$push  = 'top' === $position && ( 'sticky' === $stack || runline_options()['push_header'] ) ? ' runline-stack--push' : '';
 		$html .= '<div id="' . esc_attr( $id ) . '" class="runline-stack runline-stack--' . esc_attr( $position . ' runline-stack--' . $stack . $push ) . '">' . $content . '</div>';
 		if ( $move ) {
 			$html .= wp_get_inline_script_tag( '(function(){var s=document.getElementById(' . wp_json_encode( $id ) . ');if(s&&document.body)document.body.insertBefore(s,document.body.firstChild);})();' );

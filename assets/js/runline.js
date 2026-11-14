@@ -266,11 +266,15 @@
 
 	/* The fixed header of the theme goes below the top bars (Settings → "Move the fixed header"). */
 	var headers = null;
+	var scanned = 0;
+	// Many headers (Elementor "Sticky", themes) become fixed only after some scrolling, so the page is looked at
+	// again from time to time; headers found once stay in the list.
 	function findHeaders() {
-		headers = [];
+		headers = headers || [];
+		scanned = Date.now();
 		document.querySelectorAll( 'header, [class*="header"], [class*="sticky"], [id*="header"], nav' ).forEach( function ( el ) {
 			if ( el.closest( '.runline-stack' ) || el.closest( '#wpadminbar' ) || headers.some( function ( h ) {
-				return h.contains( el );
+				return h.contains( el ) || el.contains( h );
 			} ) ) {
 				return;
 			}
@@ -289,7 +293,7 @@
 		if ( ! stack ) {
 			return;
 		}
-		if ( null === headers ) {
+		if ( null === headers || Date.now() - scanned > 500 ) {
 			findHeaders();
 		}
 		var bar = document.getElementById( 'wpadminbar' );
@@ -304,6 +308,73 @@
 			}
 			el.style.setProperty( 'top', below + 'px', 'important' );
 		} );
+	}
+
+	/* "Keep at the top while scrolling" uses position: sticky. Themes that hide overflow on both <html> and <body>
+	   (common with Elementor) turn <body> into a scroll box, and sticky stops working there. Then the stack becomes
+	   fixed, with a placeholder of its height left in the page. */
+	function stickyBroken( stack ) {
+		var root = document.documentElement;
+		var visible = function ( style ) {
+			return /^(visible|clip)$/.test( style.overflowX ) && /^(visible|clip)$/.test( style.overflowY );
+		};
+		for ( var el = stack.parentElement; el && el !== root; el = el.parentElement ) {
+			var style = getComputedStyle( el );
+			// <body> only passes its overflow to the window while <html> keeps the default.
+			if ( ! visible( style ) && ! ( el === document.body && visible( getComputedStyle( root ) ) ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/* A header of the theme with a higher z-index (Elementor uses 9999) would slide over the bar kept at the top while
+	   the page scrolls. The bar is lifted just above such a header — only on those sites, and below the admin bar. */
+	function liftSticky() {
+		var stack = document.querySelector( '.runline-stack--sticky' );
+		if ( ! stack ) {
+			return;
+		}
+		var own = parseInt( getComputedStyle( stack ).zIndex, 10 ) || 0;
+		var top = 0;
+		document.querySelectorAll( 'header, [class*="header"], [class*="sticky"], [id*="header"], nav' ).forEach( function ( el ) {
+			if ( el.closest( '.runline-stack' ) || el.closest( '#wpadminbar' ) ) {
+				return;
+			}
+			var style = getComputedStyle( el );
+			var z = parseInt( style.zIndex, 10 );
+			if ( 'static' === style.position || ! ( z >= own ) ) {
+				return;
+			}
+			var rect = el.getBoundingClientRect();
+			if ( rect.width >= window.innerWidth * 0.6 && rect.top + window.scrollY < 400 ) {
+				top = Math.max( top, z );
+			}
+		} );
+		if ( top ) {
+			stack.style.zIndex = String( Math.min( 99990, top + 1 ) );
+		}
+	}
+
+	function fixSticky() {
+		var stack = document.querySelector( '.runline-stack--sticky' );
+		if ( ! stack || stack.classList.contains( 'runline-stack--fixed' ) || ! stickyBroken( stack ) ) {
+			return;
+		}
+		var place = document.createElement( 'div' );
+		place.className = 'runline-stack-place';
+		place.setAttribute( 'aria-hidden', 'true' );
+		stack.parentNode.insertBefore( place, stack );
+		stack.classList.add( 'runline-stack--fixed' );
+		var size = function () {
+			place.style.height = stack.offsetHeight + 'px';
+		};
+		size();
+		if ( window.ResizeObserver ) {
+			new ResizeObserver( size ).observe( stack );
+		} else {
+			window.addEventListener( 'resize', size );
+		}
 	}
 
 	/* Statistics: a note to the site when a link, the button or the coupon is clicked, and — once per browser session
@@ -544,10 +615,14 @@
 	if ( 'loading' === document.readyState ) {
 		document.addEventListener( 'DOMContentLoaded', function () {
 			init();
+			fixSticky();
+			liftSticky();
 			pushHeaders();
 		} );
 	} else {
 		init();
+		fixSticky();
+		liftSticky();
 		pushHeaders();
 	}
 	// Web fonts change the width of the text.
