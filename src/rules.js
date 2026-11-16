@@ -27,6 +27,9 @@ function emptyValue( kind ) {
 	if ( 'range' === kind ) {
 		return { min: '', max: '' };
 	}
+	if ( 'number' === kind ) {
+		return 2;
+	}
 	return 'none' === kind ? null : [];
 }
 
@@ -265,6 +268,22 @@ function ValueEditor( { rule, onChange } ) {
 					__nextHasNoMarginBottom
 				/>
 			);
+		case 'number':
+			return (
+				<TextControl
+					type="number"
+					min={ 1 }
+					max={ 100 }
+					value={ value }
+					onChange={ ( v ) => onChange( parseInt( v, 10 ) || 1 ) }
+					help={ __(
+						'Counted on the pages of your site where this bar can show.',
+						'runline'
+					) }
+					aria-label={ typeInfo( rule.type ).label }
+					__nextHasNoMarginBottom
+				/>
+			);
 		case 'range':
 			return (
 				<div className="runline-range">
@@ -396,6 +415,33 @@ const DAYS = [
 	[ 6, __( 'Sat', 'runline' ) ],
 	[ 7, __( 'Sun', 'runline' ) ],
 ];
+
+/** Days of the week as check boxes (1 = Monday … 7 = Sunday; none ticked = every day). */
+export function DaysField( { label, value, onChange } ) {
+	const days = value || [];
+	return (
+		<BaseControl __nextHasNoMarginBottom>
+			<BaseControl.VisualLabel>{ label }</BaseControl.VisualLabel>
+			<div className="runline-days">
+				{ DAYS.map( ( [ day, name ] ) => (
+					<CheckboxControl
+						key={ day }
+						label={ name }
+						checked={ days.includes( day ) }
+						onChange={ ( on ) =>
+							onChange(
+								on
+									? [ ...days, day ].sort()
+									: days.filter( ( d ) => d !== day )
+							)
+						}
+						__nextHasNoMarginBottom
+					/>
+				) ) }
+			</div>
+		</BaseControl>
+	);
+}
 
 export function ScheduleEditor( { schedule, onChange } ) {
 	const set = ( changes ) => onChange( { ...schedule, ...changes } );

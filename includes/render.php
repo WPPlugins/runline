@@ -33,13 +33,105 @@ function runline_countdown_span( $settings, $end ) {
 	$left      = $end - time();
 	$after     = 'text' === $countdown['after'] ? $countdown['after_text'] : '';
 	$text      = $left > 0 || '' === $after ? runline_countdown_text( $left ) : $after;
+	$extra = '';
+	if ( 'daily' === $countdown['source'] ) {
+		// The browser moves the end to the next day when the time has passed (cached pages too).
+		$extra = sprintf( ' data-daily="%1$s" data-days="%2$s" data-tzo="%3$d"', esc_attr( $countdown['daily'] ), esc_attr( implode( ',', $countdown['daily_days'] ) ), runline_tz_offset() );
+	} elseif ( 'visitor' === $countdown['source'] ) {
+		$extra = ' data-visitor="' . (int) $countdown['minutes'] . '"';
+	}
 	return sprintf(
-		'<span class="runline__cd" data-end="%1$d" data-d="%2$s" data-after="%3$s">%4$s</span>',
+		'<span class="runline__cd" data-end="%1$d" data-d="%2$s" data-after="%3$s"%5$s>%4$s</span>',
 		$end * 1000,
 		esc_attr( runline_countdown_days_format() ),
 		esc_attr( $after ),
-		esc_html( $text )
+		esc_html( $text ),
+		$extra
 	);
+}
+
+/**
+ * Messages whose dates include today (site time zone). Messages without dates always stay.
+ *
+ * @param array $items Items.
+ * @return array
+ */
+function runline_items_today( $items ) {
+	$today = wp_date( 'Y-m-d' );
+	return array_values(
+		array_filter(
+			$items,
+			function ( $item ) use ( $today ) {
+				return ( empty( $item['from'] ) || $item['from'] <= $today ) && ( empty( $item['to'] ) || $item['to'] >= $today );
+			}
+		)
+	);
+}
+
+/**
+ * The {open_now} element: "Open now" / "Closed now" by the opening hours; runline.js keeps it right every minute.
+ *
+ * @param array $hours Hours settings.
+ */
+function runline_open_span( $hours ) {
+	$offset = runline_tz_offset();
+	$open   = runline_is_open( $hours, time(), $offset );
+	return sprintf(
+		'<span class="runline__open" data-days="%1$s" data-from="%2$s" data-to="%3$s" data-tzo="%4$d" data-open="%5$s" data-closed="%6$s">%7$s</span>',
+		esc_attr( implode( ',', $hours['days'] ) ),
+		esc_attr( $hours['from'] ),
+		esc_attr( $hours['to'] ),
+		$offset,
+		esc_attr( $hours['open'] ),
+		esc_attr( $hours['closed'] ),
+		esc_html( $open ? $hours['open'] : $hours['closed'] )
+	);
+}
+
+/**
+ * Contact buttons: WhatsApp, phone call, Messenger. Icons with a short name (the name is hidden on phones).
+ * The same in render.js (contactHtml).
+ *
+ * @param array $contact Contact settings.
+ */
+function runline_contact_html( $contact ) {
+	if ( empty( $contact['on'] ) ) {
+		return '';
+	}
+	$links = array();
+	if ( '' !== $contact['whatsapp'] ) {
+		$links[] = array( 'whatsapp', 'https://wa.me/' . ltrim( $contact['whatsapp'], '+' ), 'WhatsApp' );
+	}
+	if ( '' !== $contact['phone'] ) {
+		$links[] = array( 'phone', 'tel:' . $contact['phone'], __( 'Call', 'runline' ) );
+	}
+	if ( '' !== $contact['messenger'] ) {
+		$links[] = array( 'messenger', 'https://m.me/' . $contact['messenger'], 'Messenger' );
+	}
+	if ( ! $links ) {
+		return '';
+	}
+	$html = '<div class="runline__contact">';
+	foreach ( $links as $link ) {
+		$html .= '<a class="runline__ct runline__ct--' . $link[0] . '" href="' . esc_url( $link[1], array( 'https', 'tel' ) ) . '"'
+			. ( 'phone' === $link[0] ? '' : ' target="_blank" rel="noopener"' ) . '>'
+			. runline_contact_icon( $link[0] ) . '<span class="runline__ct-name">' . esc_html( $link[2] ) . '</span></a>';
+	}
+	return $html . '</div>';
+}
+
+/**
+ * Icon of a contact button (SVG, the colour of the text).
+ *
+ * @param string $type whatsapp | phone | messenger.
+ */
+function runline_contact_icon( $type ) {
+	$paths = array(
+		'whatsapp'  => 'M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.4A10 10 0 1 0 12 2zm5.3 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.1.3.7 1.1 1.4 1.8 1 .9 1.8 1.1 2.1 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.2 1.4z',
+		'phone'     => 'M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z',
+		'messenger' => 'M12 2C6.5 2 2 6.1 2 11.3c0 2.9 1.4 5.5 3.7 7.2V22l3.4-1.9c.9.3 1.9.4 2.9.4 5.5 0 10-4.1 10-9.2S17.5 2 12 2zm1 12.4-2.6-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7z',
+	);
+	return '<svg class="runline__ct-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="' . $paths[ $type ] . '"/></svg>';
 }
 
 /**
@@ -55,6 +147,10 @@ function runline_render_bar( $post_id, $settings, $place, $gate = null ) {
 	static $count = array();
 
 	$items = runline_items( $settings );
+	if ( 'preview' !== $place ) {
+		$items                   = runline_items_today( $items );
+		$settings['ab']['items'] = runline_items_today( $settings['ab']['items'] );
+	}
 	if ( ! $items ) {
 		return '';
 	}
@@ -95,7 +191,7 @@ function runline_render_bar( $post_id, $settings, $place, $gate = null ) {
 	}
 	$classes = array_merge( $classes, $hide );
 	// Phones: is there room (about 120 px) for the moving text next to the form, the button and the coupon?
-	$stack_parts = $settings['signup']['on'] || ( $settings['button']['on'] && '' !== $settings['button']['text'] && '' !== $settings['button']['url'] ) || ( $settings['coupon']['on'] && '' !== $settings['coupon']['code'] );
+	$stack_parts = $settings['signup']['on'] || ( $settings['button']['on'] && '' !== $settings['button']['text'] && '' !== $settings['button']['url'] ) || ( $settings['coupon']['on'] && '' !== $settings['coupon']['code'] ) || runline_contact_count( $settings['contact'] );
 	$crowded     = $stack_parts && 'inline' !== $settings['mobile_layout'] && runline_mobile_crowded( $settings, $end );
 	if ( $crowded ) {
 		$classes[] = 'runline--m-' . $settings['mobile_layout'];
@@ -166,6 +262,11 @@ function runline_render_bar( $post_id, $settings, $place, $gate = null ) {
 			'{countdown}'          => $cd,
 			'{coupon}'             => $settings['coupon']['on'] ? '<span class="runline__cp-code">' . esc_html( $settings['coupon']['code'] ) . '</span>' : '',
 			'{free_shipping_left}' => $ship ? $ship['left'] : '',
+			// Filled in by runline.js from the WooCommerce cart and from the site (country).
+			'{cart_total}'         => '<span class="runline__cart-total"></span>',
+			'{cart_count}'         => '<span class="runline__cart-count"></span>',
+			'{visitor_country}'    => '<span class="runline__country">' . esc_html__( 'your country', 'runline' ) . '</span>',
+			'{open_now}'           => runline_open_span( $settings['hours'] ),
 		)
 	);
 	$group     = runline_render_group( $items, $settings['separator'], false, $text_vars );
@@ -199,7 +300,10 @@ function runline_render_bar( $post_id, $settings, $place, $gate = null ) {
 		( ! empty( $gate['group'] ) ? ' data-group="' . esc_attr( $gate['group'] ) . '"' : '' )
 		. ( ! $preview && $gate_config ? ' data-gate="' . esc_attr( wp_json_encode( $gate_config ) ) . '"' : '' )
 		. ( $ship && ! $preview ? ' data-ship="' . esc_attr( wp_json_encode( $ship['data'] ) ) . '"' : '' )
-		. ( ! $preview && $post_id && runline_stats_on() ? ' data-bar="' . (int) $post_id . '" data-track="' . esc_url( rest_url( RUNLINE_REST_NS . '/track' ) ) . '"' : '' ),
+		. ( ! $preview && $post_id && runline_stats_on() ? ' data-bar="' . (int) $post_id . '" data-track="' . esc_url( rest_url( RUNLINE_REST_NS . '/track' ) ) . '"' : '' )
+		. ( ! $preview && $post_id && runline_options()['analytics'] ? ' data-ga="' . (int) $post_id . '"' : '' )
+		. ( ! $preview && runline_uses_var( $settings, array( '{cart_total}', '{cart_count}' ) ) && class_exists( 'WooCommerce' ) ? ' data-cart="' . esc_url( rest_url( 'wc/store/v1/cart' ) ) . '"' : '' )
+		. ( ! $preview && runline_uses_var( $settings, array( '{visitor_country}' ) ) ? ' data-country="' . esc_url( rest_url( RUNLINE_REST_NS . '/country' ) ) . '"' : '' ),
 		(int) $settings['interval']
 	);
 	if ( '' !== $settings['label'] ) {
@@ -230,13 +334,14 @@ function runline_render_bar( $post_id, $settings, $place, $gate = null ) {
 		$html .= '<div class="runline__coupon">'
 			. ( '' !== $coupon['prefix'] ? '<span class="runline__cp-prefix">' . esc_html( $coupon['prefix'] ) . '</span> ' : '' )
 			. '<span class="runline__cp-code">' . esc_html( $coupon['code'] ) . '</span> '
-			. '<button type="button" class="runline__copy" data-code="' . esc_attr( $coupon['code'] ) . '" data-copied="' . esc_attr( $coupon['copied'] ) . '">' . esc_html( $coupon['copy'] ) . '</button></div>';
+			. '<button type="button" class="runline__copy" data-code="' . esc_attr( $coupon['code'] ) . '" data-copied="' . esc_attr( $coupon['copied'] ) . '"' . ( $coupon['confetti'] ? ' data-confetti="1"' : '' ) . '>' . esc_html( $coupon['copy'] ) . '</button></div>';
 	}
 	$html  .= runline_signup_form( $post_id, $settings, $preview );
 	$button = $settings['button'];
 	if ( $button['on'] && '' !== $button['text'] && '' !== $button['url'] ) {
-		$html .= '<a class="runline__button" href="' . esc_url( $button['url'] ) . '"' . ( $button['new_tab'] ? ' target="_blank" rel="noopener"' : '' ) . '>' . esc_html( $button['text'] ) . '</a>';
+		$html .= '<a class="runline__button' . ( $button['pulse'] ? ' runline__button--pulse' : '' ) . '" href="' . esc_url( $button['url'] ) . '"' . ( $button['new_tab'] ? ' target="_blank" rel="noopener"' : '' ) . '>' . esc_html( $button['text'] ) . '</a>';
 	}
+	$html .= runline_contact_html( $settings['contact'] );
 	if ( $ship && $settings['shipping']['progress'] ) {
 		$html .= '<span class="runline__progress" aria-hidden="true"><i style="width:' . esc_attr( $ship['percent'] ) . '%"></i></span>';
 	}
@@ -297,7 +402,15 @@ function runline_gate_config( $key, $settings, $gate, $end ) {
 		}
 	}
 	if ( $end && 'hide' === $settings['countdown']['after'] ) {
-		$config['cdEnd'] = $end * 1000;
+		if ( 'visitor' === $settings['countdown']['source'] ) {
+			// Personal timer: ended for this visitor = minutes since the first visit (kept in the browser).
+			$config['cdVisitor'] = (int) $settings['countdown']['minutes'];
+		} elseif ( 'daily' !== $settings['countdown']['source'] ) {
+			$config['cdEnd'] = $end * 1000;
+		}
+	}
+	if ( $settings['appear']['delay'] || $settings['appear']['scroll'] ) {
+		$config['appear'] = array( (int) $settings['appear']['delay'], (int) $settings['appear']['scroll'] );
 	}
 	if ( runline_ab_active( $settings ) ) {
 		$config['ab'] = (int) $settings['ab']['split'];
@@ -353,7 +466,34 @@ function runline_mobile_crowded( $settings, $end ) {
 	if ( $settings['closable'] ) {
 		$width += 40;
 	}
+	$width += 40 * runline_contact_count( $settings['contact'] );
 	return $width > 390 - 120;
+}
+
+/**
+ * How many contact buttons the bar shows.
+ *
+ * @param array $contact Contact settings.
+ */
+function runline_contact_count( $contact ) {
+	return empty( $contact['on'] ) ? 0 : count( array_filter( array( $contact['whatsapp'], $contact['phone'], $contact['messenger'] ), 'strlen' ) );
+}
+
+/**
+ * Whether a message of the bar (or of its A/B variant) uses one of these text variables.
+ *
+ * @param array    $settings Bar settings.
+ * @param string[] $vars     Variables, e.g. "{cart_total}".
+ */
+function runline_uses_var( $settings, $vars ) {
+	foreach ( array_merge( $settings['items'], $settings['ab']['items'] ) as $item ) {
+		foreach ( $vars as $var ) {
+			if ( false !== strpos( (string) $item['text'], $var ) ) {
+				return true;
+			}
+		}
+	}
+	return false;
 }
 
 /**
@@ -391,7 +531,8 @@ function runline_render_group( $items, $separator, $copy, $vars = array() ) {
 		if ( ! empty( $item['author'] ) ) {
 			$text = '<span class="runline__body">' . $text . '<span class="runline__author">' . esc_html( $item['author'] ) . '</span></span>';
 		}
-		$html .= '<li class="runline__item">' . $inner . $text . '</li>';
+		$dates = ( ! empty( $item['from'] ) ? ' data-from="' . esc_attr( $item['from'] ) . '"' : '' ) . ( ! empty( $item['to'] ) ? ' data-to="' . esc_attr( $item['to'] ) . '"' : '' );
+		$html .= '<li class="runline__item"' . $dates . '>' . $inner . $text . '</li>';
 		if ( '' !== $separator ) {
 			$html .= '<li class="runline__sep" aria-hidden="true">' . esc_html( $separator ) . '</li>';
 		}

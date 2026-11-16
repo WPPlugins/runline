@@ -153,7 +153,76 @@ add_action(
 );
 
 /**
- * A note from a visitor's browser. Bars that are off, unknown IDs and repeated IDs are skipped quietly.
+ * Limits of the public /track endpoint, checked on the server (the once-per-session guard of the browser can be
+ * skipped by calling the endpoint directly). For one visitor (address + browser) and one bar: a view counts once per
+ * RUNLINE_TRACK_WINDOW, a click only after a view of that bar and at most RUNLINE_TRACK_CLICKS times per window; one
+ * visitor may send at most RUNLINE_TRACK_MAX notes per window. The state is one transient per visitor (a hash, not the
+ * address), kept for a day.
+ */
+if ( ! defined( 'RUNLINE_TRACK_WINDOW' ) ) {
+	define( 'RUNLINE_TRACK_WINDOW', 30 * MINUTE_IN_SECONDS );
+}
+if ( ! defined( 'RUNLINE_TRACK_CLICKS' ) ) {
+	define( 'RUNLINE_TRACK_CLICKS', 3 );
+}
+if ( ! defined( 'RUNLINE_TRACK_MAX' ) ) {
+	define( 'RUNLINE_TRACK_MAX', 120 );
+}
+// One address whatever the browser says (a changed User-Agent does not get round it).
+if ( ! defined( 'RUNLINE_TRACK_IP_MAX' ) ) {
+	define( 'RUNLINE_TRACK_IP_MAX', 600 );
+}
+
+/**
+ * Transient name of the visitor's /track state.
+ */
+function runline_track_key() {
+	// The browser is part of the key, so people behind one shared address (an office, a mobile network) count apart.
+	$agent = isset( $_SERVER['HTTP_USER_AGENT'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ) : '';
+	return 'runline_track_' . substr( hash_hmac( 'sha256', runline_client_ip() . '|' . $agent, wp_salt( 'nonce' ) ), 0, 32 );
+}
+
+/**
+ * Transient name of the notes count of the visitor's address, whatever the browser.
+ */
+function runline_track_ip_key() {
+	return 'runline_track_ip_' . substr( hash_hmac( 'sha256', runline_client_ip(), wp_salt( 'nonce' ) ), 0, 32 );
+}
+
+/**
+ * Whether a note of this visitor counts, and remembers it. $state is the visitor's state (see runline_track_key()).
+ *
+ * @param array  $state State, changed in place.
+ * @param int    $bar   Bar ID.
+ * @param string $type  "view" or "click".
+ * @param int    $now   Time.
+ */
+function runline_track_allowed( &$state, $bar, $type, $now ) {
+	$fresh = function ( $time ) use ( $now ) {
+		return $time && $now - $time < RUNLINE_TRACK_WINDOW;
+	};
+	if ( 'view' === $type ) {
+		if ( isset( $state['v'][ $bar ] ) && $fresh( $state['v'][ $bar ] ) ) {
+			return false;
+		}
+		$state['v'][ $bar ] = $now;
+		return true;
+	}
+	// A click without a view of the bar from the same address today is not a click of a visitor.
+	if ( empty( $state['v'][ $bar ] ) ) {
+		return false;
+	}
+	$clicks = isset( $state['c'][ $bar ] ) && $fresh( $state['c'][ $bar ][1] ) ? $state['c'][ $bar ] : array( 0, $now );
+	if ( $clicks[0] >= RUNLINE_TRACK_CLICKS ) {
+		return false;
+	}
+	$state['c'][ $bar ] = array( $clicks[0] + 1, $clicks[1] );
+	return true;
+}
+
+/**
+ * A note from a visitor's browser. Bars that are off, unknown IDs, repeated IDs and notes over the limits above are
+ * skipped quietly.
  *
  * @param WP_REST_Request $request Request.
  */
@@ -162,6 +231,29 @@ function runline_rest_track( WP_REST_Request $request ) {
 	if ( ! runline_stats_on() ) {
 		return $done;
 	}
+	$now   = time();
+	$key   = runline_track_key();
+	$state = get_transient( $key );
+	$state = is_array( $state ) ? $state : array();
+	$state = array_merge(
+		array(
+			'n' => array( 0, $now ),
+			'v' => array(),
+			'c' => array(),
+		),
+		$state
+	);
+	if ( $now - $state['n'][1] >= RUNLINE_TRACK_WINDOW ) {
+		$state['n'] = array( 0, $now );
+	}
+	$ip_key = runline_track_ip_key();
+	$by_ip  = get_transient( $ip_key );
+	$by_ip  = is_array( $by_ip ) && $now - $by_ip[1] < RUNLINE_TRACK_WINDOW ? $by_ip : array( 0, $now );
+	if ( $state['n'][0] >= RUNLINE_TRACK_MAX || $by_ip[0] >= RUNLINE_TRACK_IP_MAX ) {
+		return new WP_REST_Response( null, 429 );
+	}
+	++$state['n'][0];
+	set_transient( $ip_key, array( $by_ip[0] + 1, $by_ip[1] ), RUNLINE_TRACK_WINDOW );
 	$list = (array) $request['bars'];
 	if ( 'click' === $request['type'] || ! $list ) {
 		$list = array(
@@ -178,8 +270,11 @@ function runline_rest_track( WP_REST_Request $request ) {
 			continue;
 		}
 		$seen[ $bar ] = true;
-		runline_stats_add( $bar, (string) $request['type'], isset( $item['variant'] ) ? (string) $item['variant'] : 'a' );
+		if ( runline_track_allowed( $state, $bar, (string) $request['type'], $now ) ) {
+			runline_stats_add( $bar, (string) $request['type'], isset( $item['variant'] ) ? (string) $item['variant'] : 'a' );
+		}
 	}
+	set_transient( $key, $state, DAY_IN_SECONDS );
 	return $done;
 }
 

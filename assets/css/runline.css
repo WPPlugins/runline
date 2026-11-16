@@ -922,3 +922,123 @@
 		transform: translate3d(var(--rl-shift), 0, 0);
 	}
 }
+
+/* Comes in after some seconds or some scrolling (gate.js adds .is-waiting, runline.js takes it away). */
+.runline.is-waiting {
+	display: none !important;
+}
+
+.runline.is-appearing {
+	animation: runline-in 0.4s ease-out;
+}
+
+.runline--bottom.is-appearing {
+	animation-name: runline-in-up;
+}
+
+@keyframes runline-in {
+	from {
+		opacity: 0;
+		transform: translateY(-100%);
+	}
+}
+
+@keyframes runline-in-up {
+	from {
+		opacity: 0;
+		transform: translateY(100%);
+	}
+}
+
+/* Button: a soft pulse that draws the eye. */
+.runline .runline__button--pulse {
+	animation: runline-pulse 2s ease-in-out infinite;
+}
+
+@keyframes runline-pulse {
+	0%,
+	100% {
+		box-shadow: 0 0 0 0 color-mix(in srgb, var(--rl-btn-bg, #fff) 60%, transparent);
+		transform: scale(1);
+	}
+
+	50% {
+		box-shadow: 0 0 0 6px transparent;
+		transform: scale(1.05);
+	}
+}
+
+/* Confetti from the coupon's Copy button. */
+.runline-confetti {
+	position: fixed;
+	z-index: 100001;
+	width: 8px;
+	height: 12px;
+	border-radius: 2px;
+	pointer-events: none;
+	animation: runline-confetti 1.2s cubic-bezier(0.2, 0.6, 0.4, 1) forwards;
+}
+
+@keyframes runline-confetti {
+	to {
+		opacity: 0;
+		transform: translate(var(--x), var(--y)) rotate(var(--r));
+	}
+}
+
+/* Contact buttons: WhatsApp, call, Messenger. */
+.runline .runline__contact {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex-shrink: 0;
+	gap: 6px;
+	align-items: center;
+	margin: 0 8px;
+}
+
+.runline .runline__ct {
+	display: inline-flex;
+	gap: 5px;
+	align-items: center;
+	padding: 3px 9px;
+	border: 1px solid currentColor;
+	border-radius: 999px;
+	color: var(--rl-link);
+	font-size: 0.85em;
+	line-height: 1.4;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.runline .runline__ct:hover {
+	color: var(--rl-link-hover);
+}
+
+.runline .runline__ct-icon {
+	flex-shrink: 0;
+	width: 1.2em;
+	height: 1.2em;
+}
+
+@media (max-width: 767px) {
+	.runline .runline__ct {
+		padding: 4px;
+	}
+
+	.runline .runline__ct-name {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.runline.is-appearing,
+	.runline .runline__button--pulse {
+		animation: none;
+	}
+}

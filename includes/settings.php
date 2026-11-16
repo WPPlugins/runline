@@ -87,6 +87,8 @@ function runline_default_settings() {
 			'hide_after'  => true,
 			'service'     => 'local',
 			'list'        => '',
+			// A coupon code shown (with a Copy button) right after subscribing.
+			'coupon'      => '',
 		),
 		'ab'               => array(
 			'on'    => false,
@@ -131,6 +133,11 @@ function runline_default_settings() {
 			'color'      => '#111827',
 			'source'     => 'date',
 			'product'    => 0,
+			// Every day until a time (site time zone), on chosen days (1 = Monday … 7 = Sunday, none = every day).
+			'daily'      => '14:00',
+			'daily_days' => array(),
+			// Personal timer: minutes from the first time this visitor saw the bar.
+			'minutes'    => 15,
 		),
 		'mode'             => 'marquee',
 		'interval'         => 4,
@@ -160,15 +167,17 @@ function runline_default_settings() {
 			'bg'      => '#ffffff',
 			'color'   => '#111827',
 			'radius'  => 4,
+			'pulse'   => false,
 		),
 		'coupon'           => array(
 			'on'     => false,
 			'code'   => 'SALE10',
 			'prefix' => __( 'Code:', 'runline' ),
 			'copy'   => __( 'Copy', 'runline' ),
-			'copied' => __( 'Copied!', 'runline' ),
-			'bg'     => '#ffffff',
-			'color'  => '#111827',
+			'copied'   => __( 'Copied!', 'runline' ),
+			'bg'       => '#ffffff',
+			'color'    => '#111827',
+			'confetti' => false,
 		),
 		'shipping'         => array(
 			'on'        => false,
@@ -177,6 +186,26 @@ function runline_default_settings() {
 			'after'     => __( 'You get free shipping!', 'runline' ),
 			'progress'  => true,
 			'color'     => '#22c55e',
+		),
+		// When the bar comes in: after some seconds and / or after scrolling part of the page (0 = at once).
+		'appear'           => array(
+			'delay'  => 0,
+			'scroll' => 0,
+		),
+		// Contact buttons at the end of the bar.
+		'contact'          => array(
+			'on'        => false,
+			'whatsapp'  => '',
+			'phone'     => '',
+			'messenger' => '',
+		),
+		// Opening hours for the {open_now} variable (site time zone; 1 = Monday … 7 = Sunday).
+		'hours'            => array(
+			'days'   => array( 1, 2, 3, 4, 5 ),
+			'from'   => '09:00',
+			'to'     => '18:00',
+			'open'   => __( 'Open now', 'runline' ),
+			'closed' => __( 'Closed now', 'runline' ),
 		),
 	);
 }
@@ -253,6 +282,8 @@ function runline_choices( $key ) {
 			'date'            => __( 'A date I choose', 'runline' ),
 			'product'         => __( 'End of the sale of a product', 'runline' ),
 			'current_product' => __( 'End of the sale of the product on the page', 'runline' ),
+			'daily'           => __( 'Every day until a time (e.g. order by 14:00)', 'runline' ),
+			'visitor'         => __( 'Personal timer for each visitor (from the first visit)', 'runline' ),
 		),
 		'mode'          => array(
 			'marquee'    => __( 'Scrolling (endless)', 'runline' ),
@@ -392,6 +423,7 @@ function runline_sanitize_settings( $raw ) {
 			'bg'      => 'color',
 			'color'   => 'color',
 			'radius'  => 'int:0:40',
+			'pulse'   => 'bool',
 		)
 	);
 	$out['coupon']      = $group(
@@ -401,9 +433,10 @@ function runline_sanitize_settings( $raw ) {
 			'code'   => 'text:40',
 			'prefix' => 'text:40',
 			'copy'   => 'text:30',
-			'copied' => 'text:30',
-			'bg'     => 'color',
-			'color'  => 'color',
+			'copied'   => 'text:30',
+			'bg'       => 'color',
+			'color'    => 'color',
+			'confetti' => 'bool',
 		)
 	);
 	$out['signup']      = $group(
@@ -416,7 +449,36 @@ function runline_sanitize_settings( $raw ) {
 			'consent'     => 'text:200',
 			'hide_after'  => 'bool',
 			'service'     => 'choice:service',
-			'list'        => 'text:60',
+			'list'        => 'text:200',
+			'coupon'      => 'text:40',
+		)
+	);
+	$out['appear']      = $group(
+		'appear',
+		array(
+			'delay'  => 'int:0:120',
+			'scroll' => 'int:0:100',
+		)
+	);
+	$out['contact']     = $group(
+		'contact',
+		array(
+			'on'        => 'bool',
+			'whatsapp'  => 'phone',
+			'phone'     => 'phone',
+			'messenger' => 'text:60',
+		)
+	);
+	// Messenger: a page or user name (m.me/<name>).
+	$out['contact']['messenger'] = preg_replace( '/[^A-Za-z0-9.]/', '', $out['contact']['messenger'] );
+	$out['hours']                = $group(
+		'hours',
+		array(
+			'days'   => 'days',
+			'from'   => 'time',
+			'to'     => 'time',
+			'open'   => 'text:60',
+			'closed' => 'text:60',
 		)
 	);
 	$out['shipping']    = $group(
@@ -523,6 +585,13 @@ function runline_sanitize_items( $raw ) {
 			'image'   => $image,
 			'author'  => isset( $item['author'] ) ? mb_substr( trim( sanitize_text_field( (string) $item['author'] ) ), 0, 80 ) : '',
 		);
+		// Dates of this message (site time zone, both days included); none = always.
+		foreach ( array( 'from', 'to' ) as $key ) {
+			$date = isset( $item[ $key ] ) ? (string) $item[ $key ] : '';
+			if ( preg_match( '/^\d{4}-\d{2}-\d{2}$/', $date ) ) {
+				$items[ count( $items ) - 1 ][ $key ] = $date;
+			}
+		}
 		if ( count( $items ) >= runline_max_items() ) {
 			break;
 		}
@@ -556,12 +625,37 @@ function runline_sanitize_countdown( $raw ) {
 		'color'      => $color( 'color' ),
 		'source'     => $pick( 'source', 'cd_source' ),
 		'product'    => isset( $raw['product'] ) ? absint( $raw['product'] ) : 0,
+		'daily'      => isset( $raw['daily'] ) && preg_match( '/^([01]\d|2[0-3]):[0-5]\d$/', (string) $raw['daily'] ) ? (string) $raw['daily'] : $defaults['daily'],
+		'daily_days' => runline_sanitize_days( isset( $raw['daily_days'] ) ? $raw['daily_days'] : array() ),
+		'minutes'    => isset( $raw['minutes'] ) && is_numeric( $raw['minutes'] ) ? min( 10080, max( 1, (int) $raw['minutes'] ) ) : $defaults['minutes'],
 	);
 }
 
 /**
+ * Days of the week from the editor: unique numbers 1 (Monday) … 7 (Sunday), sorted.
+ *
+ * @param mixed $raw Days.
+ * @return int[]
+ */
+function runline_sanitize_days( $raw ) {
+	$days = array_values(
+		array_unique(
+			array_filter(
+				array_map( 'intval', (array) $raw ),
+				function ( $day ) {
+					return $day >= 1 && $day <= 7;
+				}
+			)
+		)
+	);
+	sort( $days );
+	return $days;
+}
+
+/**
  * Cleans a group of settings by a schema: key => bool | text:<max> | url | color | float | int:<min>:<max> |
- * choice:<runline_choices key> | term ("taxonomy:id" or "") | ids:<max> (list of post IDs). Missing keys take the defaults (check boxes: off).
+ * choice:<runline_choices key> | term ("taxonomy:id" or "") | ids:<max> (list of post IDs) | time ("HH:MM" or "") |
+ * days (1–7) | phone (digits, a leading +). Missing keys take the defaults (check boxes: off).
  *
  * @param mixed $raw      Values from the editor.
  * @param array $defaults Defaults of the group.
@@ -603,6 +697,17 @@ function runline_sanitize_group( $raw, $defaults, $schema ) {
 			case 'ids':
 				$out[ $key ] = array_slice( array_values( array_unique( array_filter( array_map( 'absint', (array) $value ) ) ) ), 0, (int) $parts[1] );
 				break;
+			case 'time':
+				$out[ $key ] = null === $value ? $defaults[ $key ] : ( preg_match( '/^([01]\d|2[0-3]):[0-5]\d$/', (string) $value ) ? (string) $value : '' );
+				break;
+			case 'days':
+				$out[ $key ] = null === $value ? $defaults[ $key ] : runline_sanitize_days( $value );
+				break;
+			case 'phone':
+				// Digits, and a + only at the start: "+48 600 100 200" → "+48600100200".
+				$phone       = null === $value ? $defaults[ $key ] : preg_replace( '/[^\d+]/', '', (string) $value );
+				$out[ $key ] = substr( preg_replace( '/(?!^)\+/', '', $phone ), 0, 20 );
+				break;
 		}
 	}
 	return $out;
@@ -622,11 +727,64 @@ function runline_countdown_end( $settings ) {
 	if ( 'current_product' === $countdown['source'] ) {
 		return is_singular( 'product' ) ? runline_sale_end( get_queried_object_id() ) : 0;
 	}
+	if ( 'daily' === $countdown['source'] ) {
+		return runline_daily_end( $countdown['daily'], $countdown['daily_days'], time(), runline_tz_offset() );
+	}
+	if ( 'visitor' === $countdown['source'] ) {
+		// The browser counts from the first visit of each visitor (see gate.js and runline.js).
+		return time() + 60 * (int) $countdown['minutes'];
+	}
 	if ( '' === $countdown['end'] ) {
 		return 0;
 	}
 	$date = date_create_immutable( $countdown['end'], wp_timezone() );
 	return $date ? $date->getTimestamp() : 0;
+}
+
+/**
+ * Site time zone offset now, in minutes.
+ */
+function runline_tz_offset() {
+	return (int) round( wp_timezone()->getOffset( new DateTime( 'now', new DateTimeZone( 'UTC' ) ) ) / 60 );
+}
+
+/**
+ * Next time "HH:MM" on one of the days (1 = Monday … 7 = Sunday, none = every day) after $now, as a Unix timestamp.
+ * The same in runline.js and render.js (dailyEnd).
+ *
+ * @param string $time   "HH:MM" in the site time zone.
+ * @param int[]  $days   Days.
+ * @param int    $now    Now (Unix time).
+ * @param int    $offset Site time zone offset in minutes.
+ */
+function runline_daily_end( $time, $days, $now, $offset ) {
+	list( $hour, $minute ) = array_map( 'intval', explode( ':', $time ) );
+	$local                 = $now + $offset * 60;
+	$midnight              = $local - $local % 86400;
+	for ( $i = 0; $i < 8; $i++ ) {
+		$at  = $midnight + $i * 86400 + $hour * 3600 + $minute * 60;
+		$day = (int) gmdate( 'N', $at );
+		if ( $at > $local && ( ! $days || in_array( $day, $days, true ) ) ) {
+			return $at - $offset * 60;
+		}
+	}
+	return 0;
+}
+
+/**
+ * Whether the place is open by the opening hours ({open_now}). The same in runline.js and render.js (isOpen).
+ *
+ * @param array $hours  Hours settings.
+ * @param int   $now    Now (Unix time).
+ * @param int   $offset Site time zone offset in minutes.
+ */
+function runline_is_open( $hours, $now, $offset ) {
+	$local   = $now + $offset * 60;
+	$day     = (int) gmdate( 'N', $local );
+	$minutes = (int) floor( ( $local % 86400 ) / 60 );
+	$from    = '' !== $hours['from'] ? (int) substr( $hours['from'], 0, 2 ) * 60 + (int) substr( $hours['from'], 3 ) : 0;
+	$to      = '' !== $hours['to'] ? (int) substr( $hours['to'], 0, 2 ) * 60 + (int) substr( $hours['to'], 3 ) : 1440;
+	return ( ! $hours['days'] || in_array( $day, $hours['days'], true ) ) && $minutes >= $from && $minutes < $to;
 }
 
 /**
@@ -656,7 +814,7 @@ function runline_get_settings( $post_id ) {
 	unset( $settings['show_on'] );
 	$defaults = runline_default_settings();
 	$settings = array_merge( $defaults, $settings );
-	foreach ( array( 'devices', 'rules', 'schedule', 'countdown', 'source', 'button', 'coupon', 'shipping', 'ab', 'signup' ) as $key ) {
+	foreach ( array( 'devices', 'rules', 'schedule', 'countdown', 'source', 'button', 'coupon', 'shipping', 'ab', 'signup', 'appear', 'contact', 'hours' ) as $key ) {
 		$settings[ $key ] = array_merge( $defaults[ $key ], (array) $settings[ $key ] );
 	}
 	return $settings;

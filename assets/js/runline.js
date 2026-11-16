@@ -3,8 +3,10 @@
  * - scrolling: as many copies as the screen needs, speed in pixels per second (the same for short and long texts);
  * - vertical ticker: the same, upwards, at a third of the speed;
  * - one by one (fade, slide up, typewriter): a message every few seconds;
- * - close button, pause on touch, countdown timers, coupon "Copy" button, free shipping progress (WooCommerce cart),
- *   moving the fixed header of the theme below the bars;
+ * - close button, pause on touch, countdown timers (a date, every day until a time, a personal timer for each visitor),
+ *   coupon "Copy" button (with confetti), free shipping progress and {cart_total} / {cart_count} (WooCommerce cart),
+ *   {visitor_country}, {open_now}, messages with dates, bars that come in after some seconds or some scrolling,
+ *   events for Google Analytics / Tag Manager / Meta Pixel, moving the fixed header of the theme below the bars;
  * - visitors who asked for less motion see one message at a time, without animation.
  * No jQuery. window.runlineInit( root ) sets up the bars inside root (used by the previews).
  */
@@ -197,6 +199,23 @@
 		done();
 	}
 
+	function bindCopy( copy ) {
+		copy.addEventListener( 'click', function () {
+			var label = copy.textContent;
+			copyText( copy.getAttribute( 'data-code' ), function () {
+				copy.textContent = copy.getAttribute( 'data-copied' ) || label;
+				copy.classList.add( 'is-copied' );
+				if ( copy.getAttribute( 'data-confetti' ) && ! isPreview( copy.closest( '.runline' ) ) ) {
+					confetti( copy );
+				}
+				setTimeout( function () {
+					copy.textContent = label;
+					copy.classList.remove( 'is-copied' );
+				}, 2000 );
+			} );
+		} );
+	}
+
 	/* Free shipping: how much is left, from the WooCommerce cart (Store API). One request per page. */
 	var cartRequest = null;
 	function cart( url, fresh ) {
@@ -259,8 +278,16 @@
 	}
 
 	function refreshShipping() {
-		document.querySelectorAll( '.runline[data-ship]' ).forEach( function ( bar, i ) {
-			shipping( bar, 0 === i );
+		var fresh = true;
+		document.querySelectorAll( '.runline[data-ship], .runline[data-cart]' ).forEach( function ( bar ) {
+			if ( bar.hasAttribute( 'data-ship' ) ) {
+				shipping( bar, fresh );
+				fresh = false;
+			}
+			if ( bar.hasAttribute( 'data-cart' ) ) {
+				fillVars( bar, fresh );
+				fresh = false;
+			}
 		} );
 	}
 
@@ -423,18 +450,202 @@
 		}, 300 );
 	}
 
+	/* Events for Google Analytics 4 (gtag), Google Tag Manager (dataLayer) and Meta Pixel, when the site has them. */
+	function gaEvent( bar, name ) {
+		var id = bar.getAttribute( 'data-ga' );
+		if ( ! id || isPreview( bar ) ) {
+			return;
+		}
+		var params = { bar_id: parseInt( id, 10 ), variant: bar.getAttribute( 'data-variant' ) || 'a' };
+		try {
+			if ( 'function' === typeof window.gtag ) {
+				window.gtag( 'event', name, params );
+			} else if ( window.dataLayer && window.dataLayer.push ) {
+				window.dataLayer.push( Object.assign( { event: name }, params ) );
+			}
+			if ( 'function' === typeof window.fbq ) {
+				window.fbq( 'trackCustom', name, params );
+			}
+		} catch ( e ) {}
+	}
+
+	function viewEvent( bar ) {
+		try {
+			var key = 'runline-ga-' + bar.getAttribute( 'data-ga' );
+			if ( sessionStorage.getItem( key ) ) {
+				return;
+			}
+			sessionStorage.setItem( key, '1' );
+		} catch ( e ) {
+			return;
+		}
+		gaEvent( bar, 'runline_view' );
+	}
+
+	/* A little confetti from the Copy button (not for visitors who asked for less motion). */
+	function confetti( from ) {
+		if ( calm.matches ) {
+			return;
+		}
+		var box = from.getBoundingClientRect();
+		var colors = [ '#f43f5e', '#f59e0b', '#22c55e', '#3b82f6', '#a855f7', '#facc15' ];
+		for ( var i = 0; i < 28; i++ ) {
+			var bit = document.createElement( 'span' );
+			bit.className = 'runline-confetti';
+			bit.style.left = box.left + box.width / 2 + 'px';
+			bit.style.top = box.top + box.height / 2 + 'px';
+			bit.style.background = colors[ i % colors.length ];
+			bit.style.setProperty( '--x', Math.round( ( Math.random() - 0.5 ) * 260 ) + 'px' );
+			bit.style.setProperty( '--y', Math.round( 60 + Math.random() * 140 ) + 'px' );
+			bit.style.setProperty( '--r', Math.round( Math.random() * 720 - 360 ) + 'deg' );
+			document.body.appendChild( bit );
+			setTimeout( bit.remove.bind( bit ), 1300 );
+		}
+	}
+
+	/* Messages with dates: on cached pages the site may still show yesterday's list. */
+	function dropOldItems( bar ) {
+		var d = new Date();
+		var pad = function ( n ) {
+			return ( n < 10 ? '0' : '' ) + n;
+		};
+		var today = d.getFullYear() + '-' + pad( d.getMonth() + 1 ) + '-' + pad( d.getDate() );
+		var dropped = false;
+		bar.querySelectorAll( '.runline__item[data-from], .runline__item[data-to]' ).forEach( function ( item ) {
+			var from = item.getAttribute( 'data-from' );
+			var to = item.getAttribute( 'data-to' );
+			if ( ( from && from > today ) || ( to && to < today ) ) {
+				var sep = item.nextElementSibling;
+				if ( sep && sep.classList.contains( 'runline__sep' ) ) {
+					sep.remove();
+				}
+				item.remove();
+				dropped = true;
+			}
+		} );
+		if ( dropped && ! bar.querySelector( '.runline__track .runline__item' ) ) {
+			hideBar( bar );
+		}
+	}
+
+	/* {cart_total}, {cart_count} from the WooCommerce cart and {visitor_country} from the site. */
+	function fillVars( bar, fresh ) {
+		var url = bar.getAttribute( 'data-cart' );
+		if ( url ) {
+			cart( url, fresh )
+				.then( function ( c ) {
+					var t = c.totals;
+					var minor = t.currency_minor_unit;
+					var amount = ( parseInt( t.total_items, 10 ) + parseInt( t.total_items_tax || 0, 10 ) ) / Math.pow( 10, minor );
+					var text = money( amount, {
+						decimals: minor,
+						dec: t.currency_decimal_separator,
+						thou: t.currency_thousand_separator,
+						symbol: '',
+						format: ( t.currency_prefix || '' ) + '%2$s' + ( t.currency_suffix || '' ),
+					} );
+					bar.querySelectorAll( '.runline__cart-total' ).forEach( function ( span ) {
+						span.textContent = text;
+					} );
+					bar.querySelectorAll( '.runline__cart-count' ).forEach( function ( span ) {
+						span.textContent = String( c.items_count || 0 );
+					} );
+				} )
+				.catch( function () {} );
+		}
+		var countryUrl = bar.getAttribute( 'data-country' );
+		if ( countryUrl && window.fetch && ! fresh ) {
+			fetch( countryUrl, { credentials: 'same-origin' } )
+				.then( function ( r ) {
+					return r.json();
+				} )
+				.then( function ( data ) {
+					var code = data && data.country;
+					var name = code || '';
+					try {
+						if ( code && window.Intl && Intl.DisplayNames ) {
+							name = new Intl.DisplayNames( [ document.documentElement.lang || 'en' ], { type: 'region' } ).of( code ) || code;
+						}
+					} catch ( e ) {}
+					// Unknown country: the words "your country" stay.
+					if ( name ) {
+						bar.querySelectorAll( '.runline__country' ).forEach( function ( span ) {
+							span.textContent = name;
+						} );
+					}
+				} )
+				.catch( function () {} );
+		}
+	}
+
+	/* "Comes in after N seconds and / or after scrolling N % of the page" (the gate added .is-waiting). */
+	function appear( bar ) {
+		var c = {};
+		try {
+			c = JSON.parse( bar.getAttribute( 'data-gate' ) || '{}' );
+		} catch ( e ) {}
+		var wait = c.appear || [ 0, 0 ];
+		var timeOk = ! wait[ 0 ];
+		var scrollOk = ! wait[ 1 ];
+		var done = false;
+		var reveal = function () {
+			if ( done || ! timeOk || ! scrollOk ) {
+				return;
+			}
+			done = true;
+			window.removeEventListener( 'scroll', onScroll );
+			bar.classList.remove( 'is-waiting' );
+			bar.classList.add( 'is-appearing' );
+			var spacer = document.getElementById( bar.id + '-spacer' );
+			if ( spacer ) {
+				spacer.hidden = bar.hidden;
+			}
+			layout( bar );
+			if ( ! bar.hidden ) {
+				note( bar, 'view' );
+				viewEvent( bar );
+			}
+			pushHeaders();
+		};
+		var onScroll = function () {
+			var room = document.documentElement.scrollHeight - window.innerHeight;
+			if ( room <= 0 || ( 100 * window.scrollY ) / room >= wait[ 1 ] ) {
+				scrollOk = true;
+				reveal();
+			}
+		};
+		if ( ! scrollOk ) {
+			window.addEventListener( 'scroll', onScroll, { passive: true } );
+			onScroll();
+		}
+		if ( ! timeOk ) {
+			setTimeout( function () {
+				timeOk = true;
+				reveal();
+			}, wait[ 0 ] * 1000 );
+		}
+		reveal();
+	}
+
 	function setup( bar ) {
 		if ( bar.runlineReady ) {
 			layout( bar );
 			return;
 		}
 		bar.runlineReady = true;
-		if ( ! bar.hidden ) {
-			note( bar, 'view' );
+		if ( ! isPreview( bar ) ) {
+			dropOldItems( bar );
 		}
-		bar.addEventListener( 'click', function ( event ) {
-			if ( event.target.closest( 'a, .runline__copy' ) ) {
+		if ( bar.classList.contains( 'is-waiting' ) && ! isPreview( bar ) ) {
+			appear( bar );
+		} else if ( ! bar.hidden ) {
+			note( bar, 'view' );
+			viewEvent( bar );
+		}
+		bar.addEventListener( 'click', function ( e ) {
+			if ( e.target.closest( 'a, .runline__copy' ) ) {
 				note( bar, 'click' );
+				gaEvent( bar, e.target.closest( '.runline__copy' ) ? 'runline_coupon_copy' : 'runline_click' );
 			}
 		} );
 
@@ -491,8 +702,28 @@
 							return;
 						}
 						msg.textContent = msg.getAttribute( 'data-ok' );
+						var code = res.data && res.data.coupon;
+						if ( code ) {
+							// The coupon for subscribing, with its own Copy button.
+							var codeEl = document.createElement( 'span' );
+							codeEl.className = 'runline__cp-code';
+							codeEl.textContent = code;
+							var btn = document.createElement( 'button' );
+							btn.type = 'button';
+							btn.className = 'runline__copy';
+							btn.textContent = msg.getAttribute( 'data-copy' ) || 'Copy';
+							btn.setAttribute( 'data-code', code );
+							btn.setAttribute( 'data-copied', msg.getAttribute( 'data-copied' ) || '' );
+							msg.appendChild( document.createTextNode( ' ' ) );
+							msg.appendChild( codeEl );
+							msg.appendChild( document.createTextNode( ' ' ) );
+							msg.appendChild( btn );
+							bindCopy( btn );
+							form.classList.add( 'has-coupon' );
+						}
 						form.classList.add( 'is-done' );
 						note( bar, 'click' );
+						gaEvent( bar, 'runline_signup' );
 						try {
 							localStorage.setItem( 'runline-subscribed-' + form.getAttribute( 'data-bar' ), '1' );
 						} catch ( e ) {}
@@ -503,19 +734,9 @@
 			} );
 		}
 
-		var copy = bar.querySelector( '.runline__copy' );
+		var copy = bar.querySelector( '.runline__coupon .runline__copy' );
 		if ( copy ) {
-			copy.addEventListener( 'click', function () {
-				var label = copy.textContent;
-				copyText( copy.getAttribute( 'data-code' ), function () {
-					copy.textContent = copy.getAttribute( 'data-copied' ) || label;
-					copy.classList.add( 'is-copied' );
-					setTimeout( function () {
-						copy.textContent = label;
-						copy.classList.remove( 'is-copied' );
-					}, 2000 );
-				} );
-			} );
+			bindCopy( copy );
 		}
 
 		// Touch screens have no hover: a tap on the bar (not on a link or button) stops and starts it.
@@ -541,6 +762,9 @@
 		}
 		layout( bar );
 		shipping( bar, false );
+		if ( ! isPreview( bar ) ) {
+			fillVars( bar, false );
+		}
 	}
 
 	function init( root ) {
@@ -576,25 +800,79 @@
 	var docs = [ document ];
 	var timer = 0;
 
+	/* Next "HH:MM" on one of the days (1 = Monday … 7 = Sunday, none = every day), like runline_daily_end(). */
+	function dailyEnd( time, days, now, tzo ) {
+		var parts = time.split( ':' );
+		var local = now + tzo * 60000;
+		var midnight = local - ( local % 864e5 );
+		for ( var i = 0; i < 8; i++ ) {
+			var at = midnight + i * 864e5 + ( parseInt( parts[ 0 ], 10 ) * 60 + parseInt( parts[ 1 ], 10 ) ) * 60000;
+			var day = new Date( at ).getUTCDay() || 7;
+			if ( at > local && ( ! days.length || -1 !== days.indexOf( day ) ) ) {
+				return at - tzo * 60000;
+			}
+		}
+		return 0;
+	}
+
+	function dayList( text ) {
+		return ( text || '' ).split( ',' ).filter( Boolean ).map( Number );
+	}
+
+	/* {open_now}: like runline_is_open(). */
+	function isOpen( el, now ) {
+		var local = new Date( now + parseInt( el.getAttribute( 'data-tzo' ), 10 ) * 60000 );
+		var day = local.getUTCDay() || 7;
+		var minutes = local.getUTCHours() * 60 + local.getUTCMinutes();
+		var mins = function ( t, fallback ) {
+			return t ? parseInt( t.slice( 0, 2 ), 10 ) * 60 + parseInt( t.slice( 3 ), 10 ) : fallback;
+		};
+		var days = dayList( el.getAttribute( 'data-days' ) );
+		return ( ! days.length || -1 !== days.indexOf( day ) ) && minutes >= mins( el.getAttribute( 'data-from' ), 0 ) && minutes < mins( el.getAttribute( 'data-to' ), 1440 );
+	}
+
 	function tick() {
 		var now = Date.now();
 		var timers = [];
+		var opens = [];
 		docs.forEach( function ( doc ) {
 			timers = timers.concat( Array.prototype.slice.call( doc.querySelectorAll( '.runline__cd[data-end]' ) ) );
+			opens = opens.concat( Array.prototype.slice.call( doc.querySelectorAll( '.runline__open' ) ) );
+		} );
+		opens.forEach( function ( el ) {
+			var text = el.getAttribute( isOpen( el, now ) ? 'data-open' : 'data-closed' );
+			el.classList.toggle( 'is-open', isOpen( el, now ) );
+			if ( el.textContent !== text ) {
+				el.textContent = text;
+			}
 		} );
 		timers.forEach( function ( cd ) {
+			var bar = cd.closest( '.runline' );
+			var preview = ! bar || isPreview( bar );
+			if ( cd.hasAttribute( 'data-daily' ) && parseInt( cd.getAttribute( 'data-end' ), 10 ) <= now ) {
+				// Every day: the next time (cached pages show the server's one first).
+				cd.setAttribute( 'data-end', dailyEnd( cd.getAttribute( 'data-daily' ), dayList( cd.getAttribute( 'data-days' ) ), now, parseInt( cd.getAttribute( 'data-tzo' ), 10 ) || 0 ) );
+			}
+			if ( cd.hasAttribute( 'data-visitor' ) && ! preview && ! cd.runlineStart ) {
+				// Personal timer: from the first time this visitor saw the bar (the gate wrote it).
+				var key = 'runline-cd-' + bar.getAttribute( 'data-key' );
+				var start = now;
+				try {
+					start = parseInt( localStorage.getItem( key ), 10 ) || now;
+					localStorage.setItem( key, String( start ) );
+				} catch ( e ) {}
+				cd.runlineStart = start;
+				cd.setAttribute( 'data-end', start + parseInt( cd.getAttribute( 'data-visitor' ), 10 ) * 60000 );
+			}
 			var left = Math.max( 0, Math.floor( ( parseInt( cd.getAttribute( 'data-end' ), 10 ) - now ) / 1000 ) );
 			var after = cd.getAttribute( 'data-after' );
 			var text = left > 0 || ! after ? countdownText( left, cd.getAttribute( 'data-d' ) ) : after;
 			if ( cd.textContent !== text ) {
 				cd.textContent = text;
 			}
-			if ( ! left && ! after ) {
+			if ( ! left && ! after && ! cd.hasAttribute( 'data-daily' ) && ! preview ) {
 				// Ended and "hide the bar" chosen (never in the previews).
-				var bar = cd.closest( '.runline' );
-				if ( bar && ! isPreview( bar ) ) {
-					hideBar( bar );
-				}
+				hideBar( bar );
 			}
 		} );
 	}
@@ -604,7 +882,7 @@
 		if ( -1 === docs.indexOf( doc ) ) {
 			docs.push( doc );
 		}
-		if ( ! timer && root.querySelector( '.runline__cd' ) ) {
+		if ( ! timer && root.querySelector( '.runline__cd, .runline__open' ) ) {
 			tick();
 			timer = setInterval( tick, 1000 );
 		}

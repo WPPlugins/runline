@@ -4,11 +4,11 @@ Tags: marquee, news ticker, announcement bar, countdown, scrolling text
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-100% free scrolling bar & news ticker: countdown, e-mail signup, click stats, A/B tests, 60+ designs. No Pro version, nothing locked.
+100% free scrolling bar & news ticker: countdowns, e-mail signup, click stats, A/B tests, 100+ designs. No Pro version, nothing locked.
 
 == Description ==
 
@@ -21,11 +21,11 @@ Runline adds scrolling text bars to your site in two minutes: free shipping, sal
 Most announcement bar plugins keep the countdown, the e-mail signup, the statistics or the A/B tests for a paid Pro version. Runline does not have one:
 
 * **No Pro version**, no trial, no license key, no "upgrade" buttons, no ads in your dashboard.
-* **Every feature on this page is in the free plugin** — countdown, signup, recent sales, click stats, A/B tests, display rules, schedule, all 60+ designs.
+* **Every feature on this page is in the free plugin** — countdown, signup, recent sales, click stats, A/B tests, display rules, schedule, all 100+ designs.
 * **Unlimited bars**, unlimited messages, on unlimited sites.
 * No account with us, nothing sent to our servers.
 
-Pick one of 60+ ready designs — Black Friday, free shipping, Christmas, newsletter, reviews, breaking news, tilted landing-page ribbons and more — or start from scratch. Type your messages, pick colours and watch the live preview change with every key you press — on a computer or phone screen, on a light or dark page. Save without reloading, and the bar is on your site.
+Pick one of 100+ ready designs — Black Friday, free shipping, Christmas, newsletter, reviews, breaking news, tilted landing-page ribbons and more — or start from scratch. Type your messages, pick colours and watch the live preview change with every key you press — on a computer or phone screen, on a light or dark page. Save without reloading, and the bar is on your site.
 
 = Light and fast =
 
@@ -36,24 +36,34 @@ Pick one of 60+ ready designs — Black Friday, free shipping, Christmas, newsle
 
 = Countdown timer =
 
-Count down to the end of a sale or the start of an event: "Ends in 2d 14:05:33". The timer can stand still on the left or the right while the text moves, or sit right inside a message with `{countdown}`. When the time is over, the bar hides itself or shows your text.
+Three kinds of timers, all free:
+
+* **To a date**: the end of a sale or the start of an event — "Ends in 2d 14:05:33".
+* **Every day until a time**: "Order in 02:15:30 — we ship today". It starts again every day by itself, and you choose the days (for example Monday to Friday).
+* **Personal timer for each visitor**: "Your offer ends in 14:59" — it starts when a visitor sees the bar for the first time and runs out for that visitor alone.
+
+The timer can stand still on the left or the right while the text moves, or sit right inside a message with `{countdown}`. When the time is over, the bar hides itself or shows your text.
 
 = More than text =
 
-* **Button** on the right ("Shop now") and a **coupon code with a Copy button**.
+* **Button** on the right ("Shop now"), with a soft pulse if you like, and a **coupon code with a Copy button** (with a little confetti when copied).
+* **Contact buttons**: WhatsApp, call and Messenger, right in the bar.
+* **Messages with their own dates**: "Order before Christmas" shows from December 1 to 20 and disappears by itself, while the other messages keep running.
 * **Images and logos** in messages — make a scrolling **logo strip** of your clients or partners.
 * **Review cards**: a photo, the review and the name ("Anna, Kraków").
 * **Modes**: endless scrolling, one by one (fade, slide up, typewriter), vertical ticker, or still.
 * **Automatic messages** from your latest posts, your WooCommerce products (newest, on sale, featured, best selling, or exactly the products you pick — with prices and your own text like "🔥 {product} — only {price}") or any RSS feed. Your own messages can run between them.
-* **Variables** in texts: {date}, {site_name}, {coupon}, {countdown}, {free_shipping_left}.
+* **Variables** in texts: {date}, {site_name}, {coupon}, {countdown}, {free_shipping_left}, {cart_total}, {cart_count}, {visitor_country} and {open_now} ("Open now" / "Closed now" by your opening hours).
 * **WPML and Polylang**: the texts of the bars are translated with your multilingual plugin.
 
 = Grow your list, prove your sales =
 
-* **E-mail signup right in the bar**: a field and a Subscribe button. Addresses are kept on your site (Runline → Subscribers, CSV export) and can also go to **Mailchimp, MailerLite or Brevo**. Optional consent check box, spam protection, and the bar can hide itself for visitors who subscribed.
+* **E-mail signup right in the bar**: a field and a Subscribe button. Addresses are kept on your site (Runline → Subscribers, CSV export) and can also go to **Mailchimp, MailerLite, Brevo, Kit (ConvertKit), Klaviyo, Omnisend, FluentCRM, MailPoet** or any **webhook** (Zapier, Make, n8n). Optional consent check box, spam protection, and the bar can hide itself for visitors who subscribed.
+* **A coupon for subscribing**: the visitor gets the code with a Copy button right after subscribing — it is not in the page before that.
 * **Recent sales** (WooCommerce): "A. bought Red balloons 5 minutes ago" — real orders as social proof. By default only the first letter of the name and no city; you choose what to show.
-* **Click statistics**: views, clicks and click rate per day for every bar, with charts. No cookies, no IP addresses, nothing about the visitor.
+* **Click statistics**: views, clicks and click rate per day for every bar, with charts. No cookies, no IP addresses stored; fake views and clicks are filtered out on the server.
 * **A/B test**: show a second set of messages to part of the visitors and see which one gets more clicks.
+* **Google Analytics 4, Google Tag Manager and Meta Pixel**: views, clicks, coupon copies and signups of the bars go to your analytics as events (runline_view, runline_click, runline_coupon_copy, runline_signup) — when these tools are already on your site.
 
 = Make it look your way =
 
@@ -73,14 +83,15 @@ Runline works on any WordPress site. When WooCommerce is active, you also get:
 = Show it exactly where you want =
 
 * **Any number of bars** at the same time, each with its own place and priority — two at the top stand one under another, or let only the most important one show.
-* **Display rules**: "Show on…" and "Do not show on…" — home page, chosen pages, posts and products, post types, categories and tags, search, 404, addresses containing a text; WooCommerce shop, product pages, cart, checkout, my account, cart total; logged-in visitors, guests, user roles, site language (WPML, Polylang); visitors who came with a UTM tag or from a certain site; country of the visitor (with Cloudflare or a hosting that tells the country).
+* **Display rules**: "Show on…" and "Do not show on…" — home page, chosen pages, posts and products, post types, categories and tags, search, 404, addresses containing a text; WooCommerce shop, product pages, cart, checkout, my account, cart total; logged-in visitors, guests, user roles, site language (WPML, Polylang); visitors who came with a UTM tag or from a certain site (Google, Facebook, Instagram…); first visit or returning visitor; visitors who have seen at least a number of pages; country of the visitor (with Cloudflare or a hosting that tells the country).
+* **When it comes in**: at once, after some seconds, or after the visitor scrolls part of the page — with a short slide.
 * **Schedule**: from / until a date and time, days of the week, hours of the day — in the time zone of your site.
 * **Any container**: top of the site, bottom of the screen, or any place with the block, the Elementor widget or the shortcode — a column, a sidebar, a small box. The bar takes the width of that place; "limited width", alignment and rounded corners for more.
 * Works with page caching: rules about the visitor and the time are checked in the browser.
 
 = Features =
 
-* 60+ free ready designs in eight groups: shop, marketing, coupons & signups, reviews & trust, holidays, news, landing pages, minimal and more — all with readable colours (WCAG AA contrast)
+* 100+ free ready designs in eight groups: shop, marketing, coupons & signups, reviews & trust, holidays (also Grandparents' Day, Women's Day, Children's Day, Advent), news, landing pages, minimal, and trades — balloons and parties, flowers, cafés, gyms, salons, real estate, schools — all with readable colours (WCAG AA contrast)
 * "Change design" takes the look of another design and keeps your texts
 * Top of the site, bottom of the screen, or anywhere with the Runline block (Gutenberg), the Runline Elementor widget or the `[runline]` shortcode
 * Up to 50 messages per bar, each with an emoji (quick picker) and an optional link (same or new tab); drag to reorder
@@ -115,7 +126,7 @@ Runline works on any WordPress site. When WooCommerce is active, you also get:
 
 = Is Runline really free? Is there a Pro version? =
 
-Yes, it is completely free, and there is no Pro version. All features — countdown, e-mail signup, Mailchimp / MailerLite / Brevo, recent sales, click statistics, A/B tests, display rules, schedule and all 60+ designs — are in the plugin you download from WordPress.org. No license key, no limits on bars or sites, no upgrade notices.
+Yes, it is completely free, and there is no Pro version. All features — the three kinds of timers, e-mail signup with nine e-mail services, a coupon for subscribing, contact buttons, recent sales, click statistics, A/B tests, Google Analytics events, display rules, schedule and all 100+ designs — are in the plugin you download from WordPress.org. No license key, no limits on bars or sites, no upgrade notices.
 
 = Why is it free? =
 
@@ -145,21 +156,29 @@ No. Runline is for any WordPress site. The shop features (free shipping progress
 
 Switch on Runline → Settings → "Move a fixed (sticky) header of the theme below the top bars", or put the bar into the header with the block or the Elementor widget.
 
+= How does the "every day until 14:00" timer work? =
+
+Choose Offers → Countdown timer → "Every day until a time", set the time and, if you like, the days. The timer always counts to the next such time in the time zone of your site; after 14:00 it counts to 14:00 of the next chosen day. Write `{countdown}` in a message, e.g. "Order in {countdown} — we ship today".
+
+= How do I send bar clicks to Google Analytics? =
+
+If Google Analytics 4 (gtag.js), Google Tag Manager or Meta Pixel is on your site, it already works: Runline sends the events runline_view, runline_click, runline_coupon_copy and runline_signup with the bar ID. You can switch this off in Runline → Settings. Runline adds no tracking code of its own.
+
 = Does it work with page caching? =
 
-Yes. Rules about pages are decided by the page; rules about the visitor (UTM tag, referrer, cart total) and the schedule are checked in the browser before the page is shown.
+Yes. Rules about pages are decided by the page; rules about the visitor (UTM tag, referrer, cart total, first or returning visit, pages seen), the schedule, the daily and personal timers and messages with dates are checked in the browser before the page is shown.
 
 = Do the statistics use cookies or personal data? =
 
-No. Runline only adds up numbers per bar and per day. The browser sends a small note when a bar is shown and when it is clicked; nothing about the visitor is stored. You can switch the statistics off in Runline → Settings.
+No cookies. Runline adds up numbers per bar and per day. The browser sends a small note when a bar is shown and when it is clicked. Against fake views and clicks, the site keeps for one day a scrambled code (a keyed hash) of the visitor's IP address and browser name — not the address itself — so a view counts once per visitor in 30 minutes, a click counts only after a view, and one visitor cannot send hundreds of notes. You can switch the statistics off in Runline → Settings.
 
 = Where do the e-mail addresses go? =
 
-Into a table on your own site (Runline → Subscribers), with a CSV export. If you choose Mailchimp, MailerLite or Brevo for a bar, the address is also sent to that service. Runline adds the subscribers to the WordPress tools for exporting and erasing personal data.
+Into a table on your own site (Runline → Subscribers), with a CSV export. If you choose an e-mail service for a bar (Mailchimp, MailerLite, Brevo, Kit, Klaviyo, Omnisend or a webhook), the address is also sent to that service; FluentCRM and MailPoet are plugins on your own site. Runline adds the subscribers to the WordPress tools for exporting and erasing personal data.
 
 = My site is behind Cloudflare or another proxy. Does the signup form still work? =
 
-Yes. Against spam the form allows 5 tries per e-mail address and 30 tries per IP address in 10 minutes. Runline does not trust forwarded IP headers, because they can be faked. If you know your proxy, you can pass the real visitor IP with the `runline_client_ip` filter.
+Yes. Against spam the form allows 5 tries per e-mail address and 30 tries per IP address in 10 minutes. Runline reads the forwarded IP header (X-Forwarded-For) only when the request comes from a private address (a proxy on your own server or network), because from the internet it can be faked. The same rules count views and clicks in the statistics. If you know your proxy, you can pass the real visitor IP with the `runline_client_ip` filter.
 
 = Will it slow down my site? =
 
@@ -168,7 +187,7 @@ No. The bar is a few kilobytes of CSS and JavaScript, loaded only on pages that 
 == Screenshots ==
 
 1. A sale bar with a countdown and a button at the top of a shop, the free shipping progress at the bottom.
-2. 60+ ready designs in eight groups, with live thumbnails.
+2. 100+ ready designs in eight groups, with live thumbnails.
 3. The bar editor with the live preview: your messages.
 4. Appearance: tilted and crossed ribbons, gradients, borders, shadows and fonts.
 5. Display rules and schedule: where, when and for whom the bar shows.
@@ -177,6 +196,8 @@ No. The bar is a few kilobytes of CSS and JavaScript, loaded only on pages that 
 8. The list of bars with 30-day statistics, export and import.
 9. On phones: the sale bar, ribbons, reviews and a signup form in a page, free shipping progress in the cart.
 10. The Runline block in the block editor.
+11. New in 1.1: a timer every day until a time ("order by 14:00") and WhatsApp, call and Messenger buttons.
+12. New designs for the holidays of the year: Grandparents' Day, Women's Day, Children's Day, Advent and more.
 
 == Source code / Build ==
 
@@ -192,10 +213,26 @@ The scripts and styles of the bar on the site (`assets/js/*.js`, `assets/css/run
 
 Runline works without any external service. Two optional features connect to one:
 
-* **E-mail services** — only when you choose Mailchimp, MailerLite or Brevo in the signup form of a bar and add its API key in Runline → Settings. When a visitor subscribes, their e-mail address is sent from your server to that service to add them to your list. Mailchimp: [terms](https://mailchimp.com/legal/terms/), [privacy](https://www.intuit.com/privacy/statement/). MailerLite: [terms](https://www.mailerlite.com/legal/terms-of-service), [privacy](https://www.mailerlite.com/legal/privacy-policy). Brevo: [terms](https://www.brevo.com/legal/termsofuse/), [privacy](https://www.brevo.com/legal/privacypolicy/).
+* **E-mail services** — only when you choose one in the signup form of a bar and add its API key (or webhook address) in Runline → Settings. When a visitor subscribes, their e-mail address is sent from your server to that service to add them to your list. Mailchimp (us*.api.mailchimp.com): [terms](https://mailchimp.com/legal/terms/), [privacy](https://www.intuit.com/privacy/statement/). MailerLite (connect.mailerlite.com): [terms](https://www.mailerlite.com/legal/terms-of-service), [privacy](https://www.mailerlite.com/legal/privacy-policy). Brevo (api.brevo.com): [terms](https://www.brevo.com/legal/termsofuse/), [privacy](https://www.brevo.com/legal/privacypolicy/). Kit (api.kit.com): [terms](https://kit.com/terms), [privacy](https://kit.com/privacy). Klaviyo (a.klaviyo.com): [terms](https://www.klaviyo.com/legal/terms-of-service), [privacy](https://www.klaviyo.com/legal/privacy-notice). Omnisend (api.omnisend.com): [terms](https://www.omnisend.com/terms/), [privacy](https://www.omnisend.com/privacy-policy/). Webhook: the e-mail address, the optional text of the bar, your site address and the date go to the address you enter (for example Zapier, Make or n8n) under that service's terms. FluentCRM and MailPoet are plugins on your own site: nothing leaves it.
+* **Google Analytics, Google Tag Manager, Meta Pixel** — Runline loads none of them. When your site already has them, the bars pass their events to them in the browser (they then send them to Google or Meta under their terms). Switch it off in Runline → Settings.
 * **Google Fonts** — only when you choose a Google font for a bar. Your server downloads the font once from fonts.googleapis.com and fonts.gstatic.com and keeps it in your uploads folder; visitors get it from your site, so no visitor data goes to Google. [Google Fonts terms](https://developers.google.com/fonts/terms), [privacy](https://policies.google.com/privacy).
 
 == Changelog ==
+
+= 1.1.0 =
+* New: "Every day until a time" timer ("Order in 02:15:30 — we ship today"), on the days you choose.
+* New: a personal timer for each visitor, from their first visit ("Your offer ends in 14:59").
+* New: a coupon shown right after subscribing, with a Copy button.
+* New: e-mail services Kit (ConvertKit), Klaviyo, Omnisend, FluentCRM, MailPoet and any webhook (Zapier, Make, n8n).
+* New: the bar can come in after some seconds or after scrolling part of the page.
+* New: display rules "First visit", "Returning visitor" and "Viewed at least N pages".
+* New: messages with their own dates — they show and hide by themselves.
+* New: contact buttons for WhatsApp, call and Messenger.
+* New: variables {cart_total}, {cart_count}, {visitor_country} and {open_now} with opening hours.
+* New: events for Google Analytics 4, Google Tag Manager and Meta Pixel (views, clicks, coupon copies, signups).
+* New: a soft pulse for the button and confetti when the coupon is copied.
+* New: 39 designs. Ten of them are ready-made uses of the new features: write to us on WhatsApp, open now / closed, holidays all year (messages with dates), first-visit coupon, welcome back, offer after scrolling, newsletter after 10 seconds, a push after 3 pages, cart reminder, we ship to your country. And Grandparents' Day, Women's Day, Children's Day, Teacher's Day, Advent, Cyber Week, after-Christmas sale, birthday, baby shower, gender reveal, wedding season, graduation, gym, appointments, real estate, courses, maintenance, holiday delivery, newspaper, stock ticker, cinema marquee, retro pixel, glass, handwritten, pastel confetti, eco shop and more. Now 100+ designs.
+* Security: the statistics endpoint now has limits on the server. A view counts once per visitor and bar in 30 minutes, a click only after a view (at most 3 in 30 minutes), and one visitor or address cannot send hundreds of notes. Before, the counters and A/B results could be inflated by calling the endpoint directly. Thanks to Ali Attia for the private report.
 
 = 1.0.2 =
 * Fix: "Keep at the top while scrolling" now also works in themes that hide overflow on the whole page (common with Elementor and Hello Elementor).

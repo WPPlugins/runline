@@ -306,6 +306,7 @@ export function ImagePicker( { value, onChange } ) {
  */
 export function ItemsEditor( { items, onChange, max } ) {
 	const [ dragging, setDragging ] = useState( null );
+	const [ dated, setDated ] = useState( [] );
 	const [ over, setOver ] = useState( null );
 	const listId = useId( 'runline-items' );
 	const update = ( index, changes ) =>
@@ -471,8 +472,53 @@ export function ItemsEditor( { items, onChange, max } ) {
 								maxLength={ 80 }
 								__nextHasNoMarginBottom
 							/>
+							{ ( item.from ||
+								item.to ||
+								dated.includes( index ) ) && (
+								<div className="runline-item__dates">
+									<TextControl
+										type="date"
+										label={ __( 'Show from', 'runline' ) }
+										value={ item.from || '' }
+										onChange={ ( from ) =>
+											update( index, { from } )
+										}
+										__nextHasNoMarginBottom
+									/>
+									<TextControl
+										type="date"
+										label={ __(
+											'Until (including)',
+											'runline'
+										) }
+										value={ item.to || '' }
+										onChange={ ( to ) =>
+											update( index, { to } )
+										}
+										__nextHasNoMarginBottom
+									/>
+								</div>
+							) }
 						</div>
 						<div className="runline-item__actions">
+							<Button
+								size="small"
+								icon="calendar-alt"
+								label={ __(
+									'Dates of this message',
+									'runline'
+								) }
+								isPressed={ !! ( item.from || item.to ) }
+								onClick={ () =>
+									setDated(
+										dated.includes( index )
+											? dated.filter(
+													( i ) => i !== index
+												)
+											: [ ...dated, index ]
+									)
+								}
+							/>
 							<Button
 								size="small"
 								icon="arrow-up-alt2"

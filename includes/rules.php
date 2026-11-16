@@ -12,7 +12,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Rule types: type => { label, group, value: none|ids|terms|post_types|text|roles|languages|range, side }.
+ * Rule types: type => { label, group, value: none|ids|terms|post_types|text|roles|languages|range|number, side }.
  */
 function runline_rules_types() {
 	$types = array(
@@ -31,6 +31,9 @@ function runline_rules_types() {
 		'utm'        => array( __( 'Came with a UTM tag containing', 'runline' ), 'visitor', 'text', 'client' ),
 		'referrer'   => array( __( 'Came from a site containing', 'runline' ), 'visitor', 'text', 'client' ),
 		'country'    => array( __( 'Country of the visitor', 'runline' ), 'visitor', 'countries', 'client' ),
+		'new_visit'  => array( __( 'First visit to the site', 'runline' ), 'visitor', 'none', 'client' ),
+		'returning'  => array( __( 'Returning visitor', 'runline' ), 'visitor', 'none', 'client' ),
+		'pages_seen' => array( __( 'Viewed at least this many pages in this visit', 'runline' ), 'visitor', 'number', 'client' ),
 	);
 	if ( class_exists( 'WooCommerce' ) ) {
 		$types += array(
@@ -114,6 +117,9 @@ function runline_rules_sanitize_list( $rules ) {
 			case 'countries':
 				preg_match_all( '/\b[A-Za-z]{2}\b/', (string) $value, $codes );
 				$value = implode( ', ', array_unique( array_map( 'strtoupper', $codes[0] ) ) );
+				break;
+			case 'number':
+				$value = isset( $value ) && is_numeric( $value ) ? min( 100, max( 1, (int) $value ) ) : 2;
 				break;
 			case 'range':
 				$value = array(

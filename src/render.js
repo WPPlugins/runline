@@ -175,13 +175,61 @@ export function countdownText( seconds, daysFormat ) {
 		: time;
 }
 
+/** Next "HH:MM" on one of the days (1 = Monday … 7 = Sunday, none = every day), in ms; like runline_daily_end(). */
+export function dailyEnd( time, days, now, tzOffset ) {
+	const parts = String( time || '00:00' ).split( ':' );
+	const local = Math.floor( now / 1000 ) * 1000 + tzOffset * 60000;
+	const midnight = local - ( local % 86400000 );
+	for ( let i = 0; i < 8; i++ ) {
+		const at =
+			midnight +
+			i * 86400000 +
+			( parseInt( parts[ 0 ], 10 ) * 60 + parseInt( parts[ 1 ], 10 ) ) *
+				60000;
+		const day = new Date( at ).getUTCDay() || 7;
+		if ( at > local && ( ! days.length || days.includes( day ) ) ) {
+			return at - tzOffset * 60000;
+		}
+	}
+	return 0;
+}
+
+/** {open_now}: like runline_is_open(). */
+export function isOpen( hours, now, tzOffset ) {
+	const local = new Date( now + tzOffset * 60000 );
+	const day = local.getUTCDay() || 7;
+	const minutes = local.getUTCHours() * 60 + local.getUTCMinutes();
+	const mins = ( t, fallback ) =>
+		t
+			? parseInt( t.slice( 0, 2 ), 10 ) * 60 +
+				parseInt( t.slice( 3 ), 10 )
+			: fallback;
+	const days = hours.days || [];
+	return (
+		( ! days.length || days.includes( day ) ) &&
+		minutes >= mins( hours.from, 0 ) &&
+		minutes < mins( hours.to, 1440 )
+	);
+}
+
 /** End of the countdown in ms; "YYYY-MM-DDTHH:MM" is in the site time zone (offset in minutes). 0 = none. */
-export function countdownEnd( countdown, tzOffset, saleEnd ) {
-	if (
-		countdown &&
-		countdown.on &&
-		'date' !== ( countdown.source || 'date' )
-	) {
+export function countdownEnd( countdown, tzOffset, saleEnd, now ) {
+	const source = ( countdown && countdown.source ) || 'date';
+	const at = now || Date.now();
+	if ( countdown && countdown.on && 'daily' === source ) {
+		return dailyEnd(
+			countdown.daily,
+			countdown.daily_days || [],
+			at,
+			tzOffset || 0
+		);
+	}
+	if ( countdown && countdown.on && 'visitor' === source ) {
+		return (
+			Math.floor( at / 1000 ) * 1000 + ( countdown.minutes || 15 ) * 60000
+		);
+	}
+	if ( countdown && countdown.on && 'date' !== source ) {
 		return saleEnd || 0;
 	}
 	const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(
@@ -204,6 +252,19 @@ function countdownSpan( s, end, options ) {
 		left > 0 || '' === after
 			? countdownText( left, options.daysFormat )
 			: after;
+	let extra = '';
+	if ( 'daily' === cd.source ) {
+		extra =
+			' data-daily="' +
+			esc( cd.daily ) +
+			'" data-days="' +
+			esc( ( cd.daily_days || [] ).join( ',' ) ) +
+			'" data-tzo="' +
+			( options.tzOffset || 0 ) +
+			'"';
+	} else if ( 'visitor' === cd.source ) {
+		extra = ' data-visitor="' + parseInt( cd.minutes, 10 ) + '"';
+	}
 	return (
 		'<span class="runline__cd" data-end="' +
 		end +
@@ -211,9 +272,102 @@ function countdownSpan( s, end, options ) {
 		esc( options.daysFormat || '%dd' ) +
 		'" data-after="' +
 		esc( after ) +
-		'">' +
+		'"' +
+		extra +
+		'>' +
 		esc( text ) +
 		'</span>'
+	);
+}
+
+function openSpan( hours, options ) {
+	const h = hours || {};
+	const tzo = options.tzOffset || 0;
+	const open = isOpen( h, options.now || Date.now(), tzo );
+	return (
+		'<span class="runline__open" data-days="' +
+		esc( ( h.days || [] ).join( ',' ) ) +
+		'" data-from="' +
+		esc( h.from || '' ) +
+		'" data-to="' +
+		esc( h.to || '' ) +
+		'" data-tzo="' +
+		tzo +
+		'" data-open="' +
+		esc( plainText( h.open || '' ) ) +
+		'" data-closed="' +
+		esc( plainText( h.closed || '' ) ) +
+		'">' +
+		esc( plainText( ( open ? h.open : h.closed ) || '' ) ) +
+		'</span>'
+	);
+}
+
+const CONTACT_ICONS = {
+	whatsapp:
+		'M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.4A10 10 0 1 0 12 2zm5.3 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.1.3.7 1.1 1.4 1.8 1 .9 1.8 1.1 2.1 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.2 1.4z',
+	phone: 'M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z',
+	messenger:
+		'M12 2C6.5 2 2 6.1 2 11.3c0 2.9 1.4 5.5 3.7 7.2V22l3.4-1.9c.9.3 1.9.4 2.9.4 5.5 0 10-4.1 10-9.2S17.5 2 12 2zm1 12.4-2.6-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7z',
+};
+
+/** Contact settings with only the characters the site keeps (like the "phone" schema in PHP). */
+function contactParts( c ) {
+	const phone = ( v ) =>
+		String( v || '' )
+			.replace( /[^\d+]/g, '' )
+			.replace( /(?!^)\+/g, '' )
+			.slice( 0, 20 );
+	const links = [];
+	if ( ! c || ! c.on ) {
+		return links;
+	}
+	const wa = phone( c.whatsapp );
+	const tel = phone( c.phone );
+	const ms = String( c.messenger || '' ).replace( /[^A-Za-z0-9.]/g, '' );
+	if ( wa ) {
+		links.push( [
+			'whatsapp',
+			'https://wa.me/' + wa.replace( /^\+/, '' ),
+			'WhatsApp',
+		] );
+	}
+	if ( tel ) {
+		links.push( [ 'phone', 'tel:' + tel, null ] );
+	}
+	if ( ms ) {
+		links.push( [ 'messenger', 'https://m.me/' + ms, 'Messenger' ] );
+	}
+	return links;
+}
+
+/** Like runline_contact_html(). */
+function contactHtml( c, options ) {
+	const links = contactParts( c );
+	if ( ! links.length ) {
+		return '';
+	}
+	return (
+		'<div class="runline__contact">' +
+		links
+			.map(
+				( [ type, url, name ] ) =>
+					'<a class="runline__ct runline__ct--' +
+					type +
+					'" href="' +
+					esc( url ) +
+					'"' +
+					( 'phone' === type
+						? ''
+						: ' target="_blank" rel="noopener"' ) +
+					'><svg class="runline__ct-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="' +
+					CONTACT_ICONS[ type ] +
+					'"/></svg><span class="runline__ct-name">' +
+					esc( name || options.call || 'Call' ) +
+					'</span></a>'
+			)
+			.join( '' ) +
+		'</div>'
 	);
 }
 
@@ -263,7 +417,13 @@ function group( items, separator, copy, vars ) {
 				esc( item.author ) +
 				'</span></span>';
 		}
-		html += '<li class="runline__item">' + inner + text + '</li>';
+		const date = ( v ) =>
+			/^\d{4}-\d{2}-\d{2}$/.test( v || '' ) ? v : '';
+		const dates =
+			( date( item.from ) ? ' data-from="' + item.from + '"' : '' ) +
+			( date( item.to ) ? ' data-to="' + item.to + '"' : '' );
+		html +=
+			'<li class="runline__item"' + dates + '>' + inner + text + '</li>';
 		if ( '' !== separator ) {
 			html +=
 				'<li class="runline__sep" aria-hidden="true">' +
@@ -299,6 +459,7 @@ function mobileCrowded( s, end, hasButton, hasCoupon ) {
 	if ( s.closable ) {
 		width += 40;
 	}
+	width += 40 * contactParts( s.contact ).length;
 	return width > 390 - 120;
 }
 
@@ -346,7 +507,12 @@ export function renderBar( s, options ) {
 	if ( 'boxed' === s.width ) {
 		classes.push( 'runline--boxed', 'runline--align-' + s.align );
 	}
-	const end = countdownEnd( s.countdown, options.tzOffset, options.saleEnd );
+	const end = countdownEnd(
+		s.countdown,
+		options.tzOffset,
+		options.saleEnd,
+		options.now
+	);
 	// Phones: the same rough measure as runline_mobile_crowded() in render.php.
 	const mobile = s.mobile_layout || 'stack';
 	const btn = s.button || {};
@@ -358,7 +524,10 @@ export function renderBar( s, options ) {
 	const hasCoupon = cp.on && '' !== plainText( cp.code || '' );
 	const hasForm = !! ( s.signup && s.signup.on );
 	const crowded =
-		( hasForm || hasButton || hasCoupon ) &&
+		( hasForm ||
+			hasButton ||
+			hasCoupon ||
+			contactParts( s.contact ).length > 0 ) &&
 		'inline' !== mobile &&
 		mobileCrowded( s, end, hasButton, hasCoupon );
 	if ( crowded ) {
@@ -482,6 +651,13 @@ export function renderBar( s, options ) {
 				'</span>'
 			: '',
 		'{free_shipping_left}': ship ? ship.left : '',
+		'{cart_total}': '<span class="runline__cart-total"></span>',
+		'{cart_count}': '<span class="runline__cart-count"></span>',
+		'{visitor_country}':
+			'<span class="runline__country">' +
+			esc( options.yourCountry || 'your country' ) +
+			'</span>',
+		'{open_now}': openSpan( s.hours, options ),
 	};
 	const trackB =
 		ab.on &&
@@ -539,7 +715,9 @@ export function renderBar( s, options ) {
 			esc( code ) +
 			'" data-copied="' +
 			esc( plainText( coupon.copied || '' ) ) +
-			'">' +
+			'"' +
+			( coupon.confetti ? ' data-confetti="1"' : '' ) +
+			'>' +
 			esc( plainText( coupon.copy || '' ) ) +
 			'</button></div>';
 	}
@@ -565,13 +743,23 @@ export function renderBar( s, options ) {
 			'</button>' +
 			'<span class="runline__signup-msg" aria-live="polite" data-ok="' +
 			esc( plainText( signup.success || '' ) ) +
-			'"></span></form>';
+			'"' +
+			( '' !== plainText( signup.coupon || '' )
+				? ' data-copy="' +
+					esc( plainText( coupon.copy || '' ) ) +
+					'" data-copied="' +
+					esc( plainText( coupon.copied || '' ) ) +
+					'"'
+				: '' ) +
+			'></span></form>';
 	}
 	const buttonText = plainText( button.text || '' );
 	const buttonUrl = cleanUrl( button.url || '' );
 	if ( button.on && '' !== buttonText && '' !== buttonUrl ) {
 		html +=
-			'<a class="runline__button" href="' +
+			'<a class="runline__button' +
+			( button.pulse ? ' runline__button--pulse' : '' ) +
+			'" href="' +
 			buttonUrl +
 			'"' +
 			( button.new_tab ? ' target="_blank" rel="noopener"' : '' ) +
@@ -579,6 +767,7 @@ export function renderBar( s, options ) {
 			esc( buttonText ) +
 			'</a>';
 	}
+	html += contactHtml( s.contact, options );
 	if ( ship && shipping.progress ) {
 		html +=
 			'<span class="runline__progress" aria-hidden="true"><i style="width:' +

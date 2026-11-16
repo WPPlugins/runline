@@ -31,6 +31,8 @@ export default function Preview( { settings, extra = {} } ) {
 				maxItems: config.maxItems,
 				announcements: __( 'Announcements', 'runline' ),
 				close: __( 'Close', 'runline' ),
+				call: __( 'Call', 'runline' ),
+				yourCountry: __( 'your country', 'runline' ),
 				tzOffset: config.tzOffset,
 				daysFormat: config.daysFormat,
 				vars: config.vars,

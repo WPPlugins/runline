@@ -180,6 +180,11 @@ add_action(
 						'mailchimp_key'  => isset( $value['mailchimp_key'] ) ? sanitize_text_field( $value['mailchimp_key'] ) : '',
 						'mailerlite_key' => isset( $value['mailerlite_key'] ) ? sanitize_text_field( $value['mailerlite_key'] ) : '',
 						'brevo_key'      => isset( $value['brevo_key'] ) ? sanitize_text_field( $value['brevo_key'] ) : '',
+						'kit_key'        => isset( $value['kit_key'] ) ? sanitize_text_field( $value['kit_key'] ) : '',
+						'klaviyo_key'    => isset( $value['klaviyo_key'] ) ? sanitize_text_field( $value['klaviyo_key'] ) : '',
+						'omnisend_key'   => isset( $value['omnisend_key'] ) ? sanitize_text_field( $value['omnisend_key'] ) : '',
+						'webhook_key'    => isset( $value['webhook_key'] ) ? esc_url_raw( trim( $value['webhook_key'] ), array( 'https', 'http' ) ) : '',
+						'analytics'      => ! empty( $value['analytics'] ),
 						'language'       => isset( $value['language'] ) && isset( runline_languages()[ $value['language'] ] ) ? $value['language'] : '',
 					);
 				},
@@ -188,6 +193,7 @@ add_action(
 					'one_per_place' => false,
 					'push_header'   => false,
 					'stats'         => true,
+					'analytics'     => true,
 				),
 			)
 		);
@@ -232,7 +238,14 @@ function runline_settings_page() {
 					<th scope="row"><?php esc_html_e( 'Statistics', 'runline' ); ?></th>
 					<td>
 						<label><input type="checkbox" name="runline_options[stats]" value="1" <?php checked( $options['stats'] ); ?>> <?php esc_html_e( 'Count views and clicks of the bars', 'runline' ); ?></label>
-						<p class="description"><?php esc_html_e( 'Only numbers per day are stored: no cookies, no IP addresses, nothing about the visitor.', 'runline' ); ?> <?php esc_html_e( 'The browser sends one small request to your site the first time a visitor sees the bars in a session (all bars of the page together), and one for each click.', 'runline' ); ?></p>
+						<p class="description"><?php esc_html_e( 'Only numbers per day are stored, without cookies. Against fake views and clicks the site keeps a scrambled code of each visitor (not the IP address) for one day.', 'runline' ); ?> <?php esc_html_e( 'The browser sends one small request to your site the first time a visitor sees the bars in a session (all bars of the page together), and one for each click.', 'runline' ); ?></p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Google Analytics and Meta Pixel', 'runline' ); ?></th>
+					<td>
+						<label><input type="checkbox" name="runline_options[analytics]" value="1" <?php checked( $options['analytics'] ); ?>> <?php esc_html_e( 'Send views, clicks, coupon copies and signups of the bars as events to Google Analytics 4, Google Tag Manager and Meta Pixel', 'runline' ); ?></label>
+						<p class="description"><?php esc_html_e( 'Only on sites where these tools are already installed (Runline adds no tracking code of its own). Events: runline_view, runline_click, runline_coupon_copy, runline_signup, with the bar ID.', 'runline' ); ?></p>
 					</td>
 				</tr>
 				<tr>
@@ -243,6 +256,9 @@ function runline_settings_page() {
 							'mailchimp'  => 'Mailchimp',
 							'mailerlite' => 'MailerLite',
 							'brevo'      => 'Brevo',
+							'kit'        => 'Kit (ConvertKit)',
+							'klaviyo'    => 'Klaviyo',
+							'omnisend'   => 'Omnisend',
 						) as $service => $service_name ) :
 							?>
 							<p>
@@ -255,7 +271,13 @@ function runline_settings_page() {
 								</label>
 							</p>
 						<?php endforeach; ?>
-						<p class="description"><?php esc_html_e( 'Needed only if the signup form of a bar sends addresses to that service. When a visitor subscribes, the address is sent from your site to the chosen service (Mailchimp: mailchimp.com, MailerLite: mailerlite.com, Brevo: brevo.com) under its terms and privacy policy.', 'runline' ); ?></p>
+						<p>
+							<label>
+								<?php esc_html_e( 'Webhook address (Zapier, Make, n8n…)', 'runline' ); ?>
+								<br><input type="url" class="regular-text" autocomplete="off" placeholder="https://hooks.zapier.com/…" name="runline_options[webhook_key]" value="<?php echo esc_attr( $options['webhook_key'] ); ?>">
+							</label>
+						</p>
+						<p class="description"><?php esc_html_e( 'Needed only if the signup form of a bar sends addresses to that service. When a visitor subscribes, the address is sent from your site to the chosen service (Mailchimp: mailchimp.com, MailerLite: mailerlite.com, Brevo: brevo.com) under its terms and privacy policy.', 'runline' ); ?> <?php esc_html_e( 'Kit: kit.com, Klaviyo: klaviyo.com, Omnisend: omnisend.com, webhook: the address you enter. FluentCRM and MailPoet are WordPress plugins: the address stays on your site.', 'runline' ); ?></p>
 					</td>
 				</tr>
 				<tr>

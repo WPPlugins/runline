@@ -65,7 +65,12 @@ function runline_options() {
 			'mailchimp_key'  => '',
 			'mailerlite_key' => '',
 			'brevo_key'      => '',
+			'kit_key'        => '',
+			'klaviyo_key'    => '',
+			'omnisend_key'   => '',
+			'webhook_key'    => '',
 			'language'       => '',
+			'analytics'      => true,
 		)
 	);
 }

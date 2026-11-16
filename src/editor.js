@@ -24,7 +24,7 @@ import {
 	Segmented,
 	SeparatorField,
 } from './controls';
-import { RulesEditor, ScheduleEditor, Picker } from './rules';
+import { RulesEditor, ScheduleEditor, Picker, DaysField } from './rules';
 import apiFetch from '@wordpress/api-fetch';
 import { decodeText } from './render';
 import Preview from './preview';
@@ -449,7 +449,7 @@ function ContentTab( { settings, set, previewB, setPreviewB } ) {
 				<>
 					<p className="runline-help">
 						{ __(
-							'They run one after another in a loop. Simple formatting works in the text: <strong>bold</strong>, <em>italic</em>. Variables: {date}, {site_name}, {coupon}, {countdown}, {free_shipping_left}.',
+							'They run one after another in a loop. Simple formatting works in the text: <strong>bold</strong>, <em>italic</em>. Variables: {date}, {site_name}, {coupon}, {countdown}, {free_shipping_left}, {cart_total}, {cart_count}, {visitor_country}, {open_now}. The calendar button gives a message its own dates.',
 							'runline'
 						) }
 					</p>
@@ -474,6 +474,9 @@ function ContentTab( { settings, set, previewB, setPreviewB } ) {
 					onChange={ ( separator ) => set( { separator } ) }
 				/>
 			</div>
+			{ usesVar( settings, '{open_now}' ) && (
+				<HoursSection settings={ settings } set={ set } />
+			) }
 			<h2>{ __( 'Fixed label', 'runline' ) }</h2>
 			<div className="runline-grid">
 				<TextControl
@@ -506,6 +509,68 @@ function ContentTab( { settings, set, previewB, setPreviewB } ) {
 	);
 }
 
+/** Whether a message (or its A/B variant) uses a text variable. */
+function usesVar( settings, name ) {
+	return [ ...settings.items, ...( settings.ab.items || [] ) ].some(
+		( item ) => ( item.text || '' ).includes( name )
+	);
+}
+
+function HoursSection( { settings, set } ) {
+	const hours = settings.hours;
+	const setHours = ( changes ) => set( { hours: { ...hours, ...changes } } );
+	return (
+		<>
+			<h2>{ __( 'Opening hours for {open_now}', 'runline' ) }</h2>
+			<DaysField
+				label={ __( 'Open on', 'runline' ) }
+				value={ hours.days }
+				onChange={ ( days ) => setHours( { days } ) }
+			/>
+			<div className="runline-grid">
+				<TextControl
+					type="time"
+					label={ __( 'From', 'runline' ) }
+					value={ hours.from }
+					onChange={ ( from ) => setHours( { from } ) }
+					__nextHasNoMarginBottom
+				/>
+				<TextControl
+					type="time"
+					label={ __( 'To', 'runline' ) }
+					value={ hours.to }
+					onChange={ ( to ) => setHours( { to } ) }
+					__nextHasNoMarginBottom
+				/>
+				<TextControl
+					label={ __( 'Text when open', 'runline' ) }
+					value={ hours.open }
+					onChange={ ( open ) => setHours( { open } ) }
+					maxLength={ 60 }
+					__nextHasNoMarginBottom
+				/>
+				<TextControl
+					label={ __( 'Text when closed', 'runline' ) }
+					value={ hours.closed }
+					onChange={ ( closed ) => setHours( { closed } ) }
+					maxLength={ 60 }
+					__nextHasNoMarginBottom
+				/>
+			</div>
+			<p className="runline-help">
+				{ sprintf(
+					/* translators: %s: time zone of the site. */
+					__(
+						'No day ticked = every day. Time zone of the site: %s',
+						'runline'
+					),
+					config.timezone
+				) }
+			</p>
+		</>
+	);
+}
+
 function CountdownSection( { settings, set } ) {
 	const cd = settings.countdown;
 	const setCd = ( changes ) => set( { countdown: { ...cd, ...changes } } );
@@ -524,12 +589,52 @@ function CountdownSection( { settings, set } ) {
 			{ cd.on && (
 				<>
 					<div className="runline-grid">
-						{ config.woo && (
-							<SelectControl
-								label={ __( 'Count down to', 'runline' ) }
-								value={ cd.source }
-								options={ config.choices.cd_source }
-								onChange={ ( source ) => setCd( { source } ) }
+						<SelectControl
+							label={ __( 'Count down to', 'runline' ) }
+							value={ cd.source }
+							options={ config.choices.cd_source.filter(
+								( o ) =>
+									config.woo ||
+									! [ 'product', 'current_product' ].includes(
+										o.value
+									)
+							) }
+							onChange={ ( source ) => setCd( { source } ) }
+							__nextHasNoMarginBottom
+						/>
+						{ 'daily' === cd.source && (
+							<TextControl
+								type="time"
+								label={ __( 'Every day until', 'runline' ) }
+								help={ sprintf(
+									/* translators: %s: time zone of the site. */
+									__(
+										'Time zone of the site: %s',
+										'runline'
+									),
+									config.timezone
+								) }
+								value={ cd.daily }
+								onChange={ ( daily ) => setCd( { daily } ) }
+								__nextHasNoMarginBottom
+							/>
+						) }
+						{ 'visitor' === cd.source && (
+							<RangeControl
+								label={ __(
+									'Minutes for each visitor',
+									'runline'
+								) }
+								help={ __(
+									'Starts when a visitor sees the bar for the first time and runs out for them alone.',
+									'runline'
+								) }
+								value={ cd.minutes }
+								onChange={ ( v ) =>
+									setCd( { minutes: v || 15 } )
+								}
+								min={ 1 }
+								max={ 1440 }
 								__nextHasNoMarginBottom
 							/>
 						) }
@@ -582,14 +687,19 @@ function CountdownSection( { settings, set } ) {
 								__nextHasNoMarginBottom
 							/>
 						) }
-						<SelectControl
-							label={ __( 'When the time is over', 'runline' ) }
-							value={ cd.after }
-							options={ config.choices.cd_after }
-							onChange={ ( after ) => setCd( { after } ) }
-							__nextHasNoMarginBottom
-						/>
-						{ 'text' === cd.after && (
+						{ 'daily' !== cd.source && (
+							<SelectControl
+								label={ __(
+									'When the time is over',
+									'runline'
+								) }
+								value={ cd.after }
+								options={ config.choices.cd_after }
+								onChange={ ( after ) => setCd( { after } ) }
+								__nextHasNoMarginBottom
+							/>
+						) }
+						{ 'text' === cd.after && 'daily' !== cd.source && (
 							<TextControl
 								label={ __( 'Text after the end', 'runline' ) }
 								value={ cd.after_text }
@@ -599,6 +709,16 @@ function CountdownSection( { settings, set } ) {
 							/>
 						) }
 					</div>
+					{ 'daily' === cd.source && (
+						<DaysField
+							label={ __(
+								'On these days (none ticked = every day)',
+								'runline'
+							) }
+							value={ cd.daily_days }
+							onChange={ ( v ) => setCd( { daily_days: v } ) }
+						/>
+					) }
 					{ 'text' !== cd.place && (
 						<div className="runline-grid runline-grid--colors">
 							<ColorField
@@ -1047,6 +1167,41 @@ function DisplayTab( { settings, set, id, notify } ) {
 					) }
 				</p>
 			) }
+
+			<h2>{ __( 'When it comes in', 'runline' ) }</h2>
+			<div className="runline-grid">
+				<RangeControl
+					label={ __( 'After this many seconds', 'runline' ) }
+					value={ settings.appear.delay }
+					onChange={ ( v ) =>
+						set( { appear: { ...settings.appear, delay: v || 0 } } )
+					}
+					min={ 0 }
+					max={ 120 }
+					__nextHasNoMarginBottom
+				/>
+				<RangeControl
+					label={ __(
+						'After scrolling this part of the page (%)',
+						'runline'
+					) }
+					value={ settings.appear.scroll }
+					onChange={ ( v ) =>
+						set( {
+							appear: { ...settings.appear, scroll: v || 0 },
+						} )
+					}
+					min={ 0 }
+					max={ 100 }
+					__nextHasNoMarginBottom
+				/>
+			</div>
+			<p className="runline-help">
+				{ __(
+					'0 = at once. With both set, the bar comes in when both have happened, with a short slide.',
+					'runline'
+				) }
+			</p>
 
 			<h2>{ __( 'Close button', 'runline' ) }</h2>
 			<ToggleControl
@@ -1532,6 +1687,12 @@ function OffersTab( { settings, set } ) {
 						max={ 40 }
 						__nextHasNoMarginBottom
 					/>
+					<ToggleControl
+						label={ __( 'Soft pulse to draw the eye', 'runline' ) }
+						checked={ !! button.pulse }
+						onChange={ ( pulse ) => setButton( { pulse } ) }
+						__nextHasNoMarginBottom
+					/>
 				</div>
 			) }
 
@@ -1583,6 +1744,14 @@ function OffersTab( { settings, set } ) {
 							value={ coupon.color }
 							onChange={ ( color ) => setCoupon( { color } ) }
 						/>
+						<ToggleControl
+							label={ __( 'Confetti when copied', 'runline' ) }
+							checked={ !! coupon.confetti }
+							onChange={ ( confetti ) =>
+								setCoupon( { confetti } )
+							}
+							__nextHasNoMarginBottom
+						/>
 					</div>
 					<p className="runline-help">
 						{ __(
@@ -1594,6 +1763,8 @@ function OffersTab( { settings, set } ) {
 			) }
 
 			<SignupSection settings={ settings } set={ set } />
+
+			<ContactSection settings={ settings } set={ set } />
 
 			{ config.woo && (
 				<>
@@ -1774,6 +1945,68 @@ function AbSection( { settings, set, previewB, setPreviewB } ) {
 	);
 }
 
+function ContactSection( { settings, set } ) {
+	const contact = settings.contact;
+	const setContact = ( changes ) =>
+		set( { contact: { ...contact, ...changes } } );
+	return (
+		<>
+			<h2>{ __( 'Contact buttons', 'runline' ) }</h2>
+			<ToggleControl
+				label={ __(
+					'WhatsApp, call and Messenger buttons',
+					'runline'
+				) }
+				checked={ contact.on }
+				onChange={ ( on ) => setContact( { on } ) }
+				__nextHasNoMarginBottom
+			/>
+			{ contact.on && (
+				<>
+					<div className="runline-grid">
+						<TextControl
+							type="tel"
+							label={ __( 'WhatsApp number', 'runline' ) }
+							value={ contact.whatsapp }
+							onChange={ ( whatsapp ) =>
+								setContact( { whatsapp } )
+							}
+							placeholder="+48 600 100 200"
+							__nextHasNoMarginBottom
+						/>
+						<TextControl
+							type="tel"
+							label={ __( 'Phone number to call', 'runline' ) }
+							value={ contact.phone }
+							onChange={ ( phone ) => setContact( { phone } ) }
+							placeholder="+48 600 100 200"
+							__nextHasNoMarginBottom
+						/>
+						<TextControl
+							label={ __(
+								'Messenger: page or user name',
+								'runline'
+							) }
+							value={ contact.messenger }
+							onChange={ ( messenger ) =>
+								setContact( { messenger } )
+							}
+							placeholder="yourpage"
+							__nextHasNoMarginBottom
+						/>
+					</div>
+					<p className="runline-help">
+						{ __(
+							'Empty fields are not shown. WhatsApp: the number with the country code. On phones the buttons show only their icons.',
+							'runline'
+						) }
+					</p>
+				</>
+			) }
+		</>
+	);
+}
+
 function SignupSection( { settings, set } ) {
 	const su = settings.signup;
 	const setSu = ( changes ) => set( { signup: { ...su, ...changes } } );
@@ -1838,16 +2071,61 @@ function SignupSection( { settings, set } ) {
 						/>
 						{ 'local' !== su.service && (
 							<TextControl
-								label={ __(
-									'List / audience / group ID',
-									'runline'
-								) }
+								label={
+									'webhook' === su.service
+										? __(
+												'Extra text sent with each address (optional)',
+												'runline'
+											)
+										: __(
+												'List / audience / group ID',
+												'runline'
+											)
+								}
+								help={
+									{
+										kit: __(
+											'Kit: the ID of a form (optional).',
+											'runline'
+										),
+										omnisend: __(
+											'Omnisend: a tag for the new contacts (optional).',
+											'runline'
+										),
+										fluentcrm: __(
+											'FluentCRM: the ID of a list (optional). FluentCRM sends its confirmation e-mail.',
+											'runline'
+										),
+										mailpoet: __(
+											'MailPoet: the ID of a list (empty = the first list).',
+											'runline'
+										),
+										webhook: __(
+											'The address of the webhook is set in Runline → Settings.',
+											'runline'
+										),
+									}[ su.service ]
+								}
 								value={ su.list }
 								onChange={ ( list ) => setSu( { list } ) }
-								maxLength={ 60 }
+								maxLength={ 200 }
 								__nextHasNoMarginBottom
 							/>
 						) }
+						<TextControl
+							label={ __(
+								'Coupon code shown after subscribing',
+								'runline'
+							) }
+							help={ __(
+								'Optional: the visitor sees it with a Copy button right after subscribing. It is not in the page before that.',
+								'runline'
+							) }
+							value={ su.coupon || '' }
+							onChange={ ( coupon ) => setSu( { coupon } ) }
+							maxLength={ 40 }
+							__nextHasNoMarginBottom
+						/>
 					</div>
 					<ToggleControl
 						label={ __(

@@ -2,7 +2,8 @@
  * Runline gate — printed inline once per page (in <head>, or before runline.js in the footer) and called right after
  * each bar: runlineGate( id ). The bar's data-gate attribute holds what to check. It decides before the first paint whether this visitor sees the bar, so cached pages
  * stay right: closed by the visitor (for closeDays, 0 = until the texts change), visitor rules (UTM tag, referrer,
- * cart total), schedule in the site time zone, ended countdown, and "one bar per place" (group).
+ * cart total, first or returning visit, pages seen), schedule in the site time zone, ended countdown (also the
+ * personal timer of each visitor), "comes in later" (appear), and "one bar per place" (group).
  * No dependencies; old browsers without these APIs simply see the bar.
  */
 window.runlineGate = function ( id ) {
@@ -24,7 +25,7 @@ window.runlineGate = function ( id ) {
 	function set( on ) {
 		bar.hidden = ! on;
 		if ( spacer ) {
-			spacer.hidden = ! on;
+			spacer.hidden = ! on || bar.classList.contains( 'is-waiting' );
 		}
 		bar.classList.toggle( 'is-on', on );
 	}
@@ -65,6 +66,27 @@ window.runlineGate = function ( id ) {
 		}
 		return remember( 'runline-ref', ref );
 	}
+	// This visit: first visit to the site or a returning visitor, and pages seen so far (counted once per page).
+	function visit() {
+		if ( window.runlineVisit ) {
+			return window.runlineVisit;
+		}
+		var v = { returning: false, pages: 1 };
+		try {
+			if ( ! sessionStorage.getItem( 'runline-visit' ) ) {
+				v.returning = !! localStorage.getItem( 'runline-first' );
+				sessionStorage.setItem( 'runline-visit', v.returning ? 'r' : 'n' );
+				if ( ! v.returning ) {
+					localStorage.setItem( 'runline-first', String( now ) );
+				}
+			}
+			v.returning = 'r' === sessionStorage.getItem( 'runline-visit' );
+			v.pages = ( parseInt( sessionStorage.getItem( 'runline-pages' ), 10 ) || 0 ) + 1;
+			sessionStorage.setItem( 'runline-pages', String( v.pages ) );
+		} catch ( e ) {}
+		window.runlineVisit = v;
+		return v;
+	}
 	function has( text, part ) {
 		return !! part && -1 !== text.toLowerCase().indexOf( String( part ).toLowerCase() );
 	}
@@ -78,6 +100,15 @@ window.runlineGate = function ( id ) {
 		}
 		if ( 'referrer' === rule.type ) {
 			return has( referrer(), v );
+		}
+		if ( 'new_visit' === rule.type ) {
+			return ! visit().returning;
+		}
+		if ( 'returning' === rule.type ) {
+			return visit().returning;
+		}
+		if ( 'pages_seen' === rule.type ) {
+			return visit().pages >= ( parseInt( v, 10 ) || 1 );
 		}
 		if ( 'country' === rule.type ) {
 			if ( undefined === data.country ) {
@@ -183,8 +214,26 @@ window.runlineGate = function ( id ) {
 			tracks[ 'a' === variant ? 1 : 0 ].remove();
 		}
 	}
+	// Personal timer: minutes from the first time this visitor saw the bar.
+	if ( c.cdVisitor ) {
+		var start = 0;
+		try {
+			start = parseInt( localStorage.getItem( 'runline-cd-' + c.key ), 10 ) || 0;
+			if ( ! start ) {
+				start = now;
+				localStorage.setItem( 'runline-cd-' + c.key, String( now ) );
+			}
+		} catch ( e ) {}
+		if ( start && now >= start + c.cdVisitor * 60000 ) {
+			return set( false );
+		}
+	}
 	if ( ( c.cdEnd && now >= c.cdEnd ) || ( c.sched && ! inSchedule( c.sched ) ) ) {
 		return set( false );
+	}
+	// "Comes in after N seconds / after scrolling": runline.js shows it then.
+	if ( c.appear ) {
+		bar.classList.add( 'is-waiting' );
 	}
 
 	function decide( data ) {

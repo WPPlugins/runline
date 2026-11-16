@@ -79,6 +79,9 @@ function runline_help_page() {
 			<li><code>{coupon}</code> — <?php esc_html_e( 'the coupon code of the bar (Offers tab)', 'runline' ); ?></li>
 			<li><code>{countdown}</code> — <?php esc_html_e( 'the countdown timer of the bar (Offers tab)', 'runline' ); ?></li>
 			<li><code>{free_shipping_left}</code> — <?php esc_html_e( 'how much is left to free shipping (WooCommerce)', 'runline' ); ?></li>
+			<li><code>{cart_total}</code>, <code>{cart_count}</code> — <?php esc_html_e( 'the total and the number of products in the cart of the visitor (WooCommerce)', 'runline' ); ?></li>
+			<li><code>{visitor_country}</code> — <?php esc_html_e( 'the country of the visitor (with Cloudflare or a hosting that tells the country)', 'runline' ); ?></li>
+			<li><code>{open_now}</code> — <?php esc_html_e( '"Open now" or "Closed now" by the opening hours you set in the Content tab', 'runline' ); ?></li>
 		</ul>
 
 		<h2><?php esc_html_e( 'Questions', 'runline' ); ?></h2>
@@ -116,6 +119,7 @@ add_action(
 			. '<p><strong class="privacy-policy-tutorial">' . esc_html__( 'Suggested text:', 'runline' ) . '</strong> '
 			. esc_html__( 'When you subscribe with the form in an announcement bar, we keep your e-mail address, the date and the bar you used. If the form is connected to an e-mail service (Mailchimp, MailerLite or Brevo), your address is also sent to that service.', 'runline' ) . '</p>'
 			. '<p>' . esc_html__( 'We count how many times each announcement bar is shown and clicked, per day. These numbers contain no cookies, no IP addresses and nothing that identifies you. To count a view only once, your browser keeps a note for the length of your visit (session storage).', 'runline' ) . '</p>'
+			. '<p>' . esc_html__( 'Against fake clicks and views, the site keeps for one day a scrambled code made from your IP address and browser name (not the address itself), with the times you saw or clicked a bar.', 'runline' ) . '</p>'
 			. '<p>' . esc_html__( 'A bar can remember in your browser that you closed it, so it stays hidden.', 'runline' ) . '</p>'
 			. '<p>' . esc_html__( 'If the "Recent orders" messages are on, the bar shows recent orders of our shop: the product, how long ago, and — as set by us — the first letter of the first name, the first name, or the city of the buyer.', 'runline' ) . '</p>';
 		wp_add_privacy_policy_content( 'Runline', wp_kses_post( $text ) );
@@ -225,7 +229,7 @@ add_action(
 		if ( 'welcome' === $notice ) {
 			?>
 			<div class="notice notice-success runline-notice">
-				<p><strong><?php esc_html_e( 'Runline is ready.', 'runline' ); ?></strong> <?php esc_html_e( 'Pick one of 60+ designs and put your first bar on the site in two minutes.', 'runline' ); ?></p>
+				<p><strong><?php esc_html_e( 'Runline is ready.', 'runline' ); ?></strong> <?php esc_html_e( 'Pick one of 100+ designs and put your first bar on the site in two minutes.', 'runline' ); ?></p>
 				<p>
 					<a class="button button-primary" href="<?php echo esc_url( runline_admin_url( 'new' ) ); ?>"><?php esc_html_e( 'Create your first bar', 'runline' ); ?></a>
 					<a class="button-link" href="<?php echo esc_url( $answer( 'welcome' ) ); ?>"><?php esc_html_e( 'Close', 'runline' ); ?></a>

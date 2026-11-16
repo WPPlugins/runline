@@ -41,6 +41,12 @@ function runline_signup_services() {
 		'mailchimp'  => 'Mailchimp',
 		'mailerlite' => 'MailerLite',
 		'brevo'      => 'Brevo',
+		'kit'        => 'Kit (ConvertKit)',
+		'klaviyo'    => 'Klaviyo',
+		'omnisend'   => 'Omnisend',
+		'fluentcrm'  => __( 'FluentCRM (plugin)', 'runline' ),
+		'mailpoet'   => __( 'MailPoet (plugin)', 'runline' ),
+		'webhook'    => __( 'Webhook (Zapier, Make…)', 'runline' ),
 	);
 }
 
@@ -87,6 +93,9 @@ function runline_signup_add( $bar_id, $email, $signup ) {
  * @return true|WP_Error
  */
 function runline_signup_send( $service, $list_id, $email ) {
+	if ( 'fluentcrm' === $service || 'mailpoet' === $service ) {
+		return runline_signup_send_plugin( $service, $list_id, $email );
+	}
 	$options = runline_options();
 	$key     = isset( $options[ $service . '_key' ] ) ? $options[ $service . '_key' ] : '';
 	if ( '' === $key ) {
@@ -144,6 +153,116 @@ function runline_signup_send( $service, $list_id, $email ) {
 			);
 			$ok       = array( 200, 201, 204 );
 			break;
+		case 'kit':
+			// Kit API v4: the subscriber first, then (optional) the form to add them to.
+			$headers  = $json + array( 'X-Kit-Api-Key' => $key );
+			$response = wp_remote_post(
+				'https://api.kit.com/v4/subscribers',
+				array(
+					'timeout' => 10,
+					'headers' => $headers,
+					'body'    => wp_json_encode( array( 'email_address' => $email ) ),
+				)
+			);
+			if ( ! is_wp_error( $response ) && '' !== $list_id && in_array( (int) wp_remote_retrieve_response_code( $response ), array( 200, 201, 202 ), true ) ) {
+				$response = wp_remote_post(
+					'https://api.kit.com/v4/forms/' . rawurlencode( $list_id ) . '/subscribers',
+					array(
+						'timeout' => 10,
+						'headers' => $headers,
+						'body'    => wp_json_encode( array( 'email_address' => $email ) ),
+					)
+				);
+			}
+			$ok = array( 200, 201, 202 );
+			break;
+		case 'klaviyo':
+			$job = array(
+				'type'       => 'profile-subscription-bulk-create-job',
+				'attributes' => array(
+					'profiles' => array(
+						'data' => array(
+							array(
+								'type'       => 'profile',
+								'attributes' => array(
+									'email'         => $email,
+									'subscriptions' => array( 'email' => array( 'marketing' => array( 'consent' => 'SUBSCRIBED' ) ) ),
+								),
+							),
+						),
+					),
+				),
+			);
+			if ( '' !== $list_id ) {
+				$job['relationships'] = array(
+					'list' => array(
+						'data' => array(
+							'type' => 'list',
+							'id'   => $list_id,
+						),
+					),
+				);
+			}
+			$response = wp_remote_post(
+				'https://a.klaviyo.com/api/profile-subscription-bulk-create-jobs',
+				array(
+					'timeout' => 10,
+					'headers' => $json + array(
+						'Authorization' => 'Klaviyo-API-Key ' . $key,
+						'revision'      => '2024-10-15',
+						'Accept'        => 'application/vnd.api+json',
+					),
+					'body'    => wp_json_encode( array( 'data' => $job ) ),
+				)
+			);
+			$ok       = array( 200, 201, 202 );
+			break;
+		case 'omnisend':
+			$response = wp_remote_post(
+				'https://api.omnisend.com/v3/contacts',
+				array(
+					'timeout' => 10,
+					'headers' => $json + array( 'X-API-KEY' => $key ),
+					'body'    => wp_json_encode(
+						array(
+							'identifiers' => array(
+								array(
+									'type'     => 'email',
+									'id'       => $email,
+									'channels' => array(
+										'email' => array(
+											'status'     => 'subscribed',
+											'statusDate' => gmdate( 'c' ),
+										),
+									),
+								),
+							),
+							'tags'        => '' !== $list_id ? array( $list_id ) : array( 'runline' ),
+						)
+					),
+				)
+			);
+			$ok       = array( 200, 201 );
+			break;
+		case 'webhook':
+			// $key is the address entered in Runline → Settings.
+			$response = wp_remote_post(
+				$key,
+				array(
+					'timeout' => 10,
+					'headers' => $json,
+					'body'    => wp_json_encode(
+						array(
+							'email' => $email,
+							'list'  => $list_id,
+							'site'  => home_url( '/' ),
+							'date'  => gmdate( 'c' ),
+						)
+					),
+				)
+			);
+			$ok       = range( 200, 299 );
+			break;
 		default:
 			return true;
 	}
@@ -159,6 +278,52 @@ function runline_signup_send( $service, $list_id, $email ) {
 		}
 	}
 	return in_array( $code, $ok, true ) ? true : new WP_Error( 'runline_service', 'HTTP ' . $code . ' ' . wp_strip_all_tags( wp_remote_retrieve_body( $response ) ) );
+}
+
+/**
+ * Sends a subscriber to an e-mail plugin on this site (FluentCRM, MailPoet).
+ *
+ * @param string $service fluentcrm | mailpoet.
+ * @param string $list_id List ID (or empty).
+ * @param string $email   E-mail address.
+ * @return true|WP_Error
+ */
+function runline_signup_send_plugin( $service, $list_id, $email ) {
+	$lists = '' !== $list_id ? array( (int) $list_id ) : array();
+	if ( 'fluentcrm' === $service ) {
+		if ( ! function_exists( 'FluentCrmApi' ) ) {
+			return new WP_Error( 'runline_plugin', __( 'FluentCRM is not active.', 'runline' ) );
+		}
+		$contact = FluentCrmApi( 'contacts' )->createOrUpdate(
+			array(
+				'email'  => $email,
+				'status' => 'pending', // FluentCRM sends its double opt-in e-mail.
+				'lists'  => $lists,
+			)
+		);
+		return $contact ? true : new WP_Error( 'runline_plugin', 'FluentCRM' );
+	}
+	if ( ! class_exists( '\MailPoet\API\API' ) ) {
+		return new WP_Error( 'runline_plugin', __( 'MailPoet is not active.', 'runline' ) );
+	}
+	try {
+		$api = \MailPoet\API\API::MP( 'v1' );
+		if ( ! $lists ) {
+			$all   = $api->getLists();
+			$lists = $all ? array( (int) $all[0]['id'] ) : array();
+		}
+		$api->addSubscriber( array( 'email' => $email ), $lists );
+	} catch ( Exception $e ) {
+		// Already a subscriber: add them to the list instead.
+		try {
+			if ( $lists ) {
+				\MailPoet\API\API::MP( 'v1' )->subscribeToLists( $email, $lists );
+			}
+		} catch ( Exception $e2 ) {
+			return new WP_Error( 'runline_plugin', 'MailPoet: ' . $e2->getMessage() );
+		}
+	}
+	return true;
 }
 
 add_action(
@@ -235,16 +400,31 @@ function runline_rest_subscribe( WP_REST_Request $request ) {
 		return new WP_Error( 'runline_consent', __( 'Please tick the box to agree.', 'runline' ), array( 'status' => 400 ) );
 	}
 	runline_signup_add( $bar, $email, $signup );
-	return rest_ensure_response( array( 'ok' => true ) );
+	// A coupon for subscribing, shown only now (it is not in the page).
+	return rest_ensure_response(
+		array(
+			'ok'     => true,
+			'coupon' => $signup['coupon'],
+		)
+	);
 }
 
 /**
- * IP address of the visitor for the signup limits: REMOTE_ADDR. Headers such as X-Forwarded-For or CF-Connecting-IP
- * can be faked, so they are not trusted; a site behind a proxy it trusts can use the filter:
+ * IP address of the visitor for the signup and statistics limits: REMOTE_ADDR, or X-Forwarded-For when the request
+ * comes from a private address (a proxy on the same server or network). From the internet such headers can be faked,
+ * so they are not trusted then; a site behind a proxy it trusts (Cloudflare…) can use the filter:
  *   add_filter( 'runline_client_ip', fn() => $_SERVER['HTTP_CF_CONNECTING_IP'] ?? $_SERVER['REMOTE_ADDR'] );
  */
 function runline_client_ip() {
 	$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+	// A reverse proxy on the same server or network (private address): the visitor is in X-Forwarded-For. Only then —
+	// from a public address the header could be made up.
+	if ( isset( $_SERVER['HTTP_X_FORWARDED_FOR'] ) && $ip && ! filter_var( $ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE ) ) {
+		$first = trim( explode( ',', sanitize_text_field( wp_unslash( $_SERVER['HTTP_X_FORWARDED_FOR'] ) ) )[0] );
+		if ( filter_var( $first, FILTER_VALIDATE_IP ) ) {
+			$ip = $first;
+		}
+	}
 	return (string) apply_filters( 'runline_client_ip', $ip );
 }
 
@@ -269,7 +449,8 @@ function runline_signup_form( $bar_id, $settings, $preview ) {
 		. $consent
 		. '<input type="text" name="website" class="runline__hp" tabindex="-1" autocomplete="off" aria-hidden="true">'
 		. '<button type="submit">' . esc_html( $s['button'] ) . '</button>'
-		. '<span class="runline__signup-msg" aria-live="polite" data-ok="' . esc_attr( $s['success'] ) . '"></span>'
+		. '<span class="runline__signup-msg" aria-live="polite" data-ok="' . esc_attr( $s['success'] ) . '"'
+		. ( '' !== $s['coupon'] ? ' data-copy="' . esc_attr( $settings['coupon']['copy'] ) . '" data-copied="' . esc_attr( $settings['coupon']['copied'] ) . '"' : '' ) . '></span>'
 		. '</form>';
 }
 
