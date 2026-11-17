@@ -3,7 +3,7 @@
  * Plugin Name:       Runline – Marquee, News Ticker & Announcement Bar
  * Plugin URI:        https://creonix.pl/
  * Description:       100% free, no Pro version. A scrolling announcement bar for the top or bottom of your site, or anywhere with a block, an Elementor widget or a shortcode. 100+ ready designs, countdown, e-mail signup, click stats and A/B tests — every feature included. Without jQuery.
- * Version:           1.2.0
+ * Version:           1.2.1
  * Author:            Creonix
  * Author URI:        https://creonix.pl
  * Requires at least: 6.6
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'RUNLINE_VERSION', '1.2.0' );
+define( 'RUNLINE_VERSION', '1.2.1' );
 define( 'RUNLINE_FILE', __FILE__ );
 define( 'RUNLINE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'RUNLINE_URL', plugin_dir_url( __FILE__ ) );
@@ -50,6 +50,12 @@ if ( is_admin() ) {
 // Translations: a language pack from translate.wordpress.org wins (WordPress loads it by itself);
 // without one, the translation shipped in languages/ is used (10 languages, see tools/translations/).
 register_activation_hook( RUNLINE_FILE, 'runline_stats_install' );
+register_deactivation_hook(
+	RUNLINE_FILE,
+	function () {
+		wp_clear_scheduled_hook( 'runline_signup_retry' );
+	}
+);
 
 add_action(
 	'init',

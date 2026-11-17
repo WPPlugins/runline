@@ -72,10 +72,13 @@ add_action(
 			array(
 				'post_type'      => RUNLINE_POST_TYPE,
 				'post_status'    => 'publish',
-				'posts_per_page' => 100,
+				'posts_per_page' => 500,
 				'fields'         => 'ids',
 			)
 		);
+		if ( $ids ) {
+			update_meta_cache( 'post', $ids );
+		}
 		foreach ( $ids as $id ) {
 			foreach ( runline_translatable_texts( $id, runline_get_settings( $id ) ) as $name => $value ) {
 				pll_register_string( $name, $value, RUNLINE_STRINGS_CONTEXT, false );

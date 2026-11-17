@@ -63,6 +63,10 @@ function runline_fonts_dir() {
 	);
 }
 
+if ( ! defined( 'RUNLINE_FONT_MAX_BYTES' ) ) {
+	define( 'RUNLINE_FONT_MAX_BYTES', 2 * MB_IN_BYTES ); // One woff2 file of Google Fonts is 10–150 KB.
+}
+
 /**
  * URL of the local CSS of a font ("" while it is not downloaded).
  */
@@ -94,8 +98,9 @@ function runline_font_download( $family ) {
 	$answer = wp_remote_get(
 		$url,
 		array(
-			'timeout'    => 20,
-			'user-agent' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36',
+			'timeout'             => 20,
+			'limit_response_size' => MB_IN_BYTES,
+			'user-agent'          => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36',
 		)
 	);
 	if ( is_wp_error( $answer ) || 200 !== wp_remote_retrieve_response_code( $answer ) ) {
@@ -103,8 +108,9 @@ function runline_font_download( $family ) {
 		$answer = wp_remote_get(
 			str_replace( ':wght@400;500;600;700;800', '', $url ),
 			array(
-				'timeout'    => 20,
-				'user-agent' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36',
+				'timeout'             => 20,
+				'limit_response_size' => MB_IN_BYTES,
+				'user-agent'          => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36',
 			)
 		);
 		if ( is_wp_error( $answer ) || 200 !== wp_remote_retrieve_response_code( $answer ) ) {
@@ -118,16 +124,45 @@ function runline_font_download( $family ) {
 	if ( ! wp_mkdir_p( $folder ) ) {
 		return '';
 	}
-	foreach ( array_unique( $files[1] ) as $i => $remote ) {
-		$name = $slug . '-' . $i . '.woff2';
-		$file = wp_remote_get( $remote, array( 'timeout' => 20 ) );
-		if ( is_wp_error( $file ) || 200 !== wp_remote_retrieve_response_code( $file ) ) {
-			return '';
+	// font.css is written last and only when every file is there: it is the sign that the font is ready. On any
+	// error the folder is emptied, so the next save of a bar tries again.
+	$written = array();
+	$fail    = function () use ( &$written ) {
+		foreach ( $written as $path ) {
+			wp_delete_file( $path );
 		}
-		file_put_contents( $folder . '/' . $name, wp_remote_retrieve_body( $file ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- a font file into uploads.
+		return '';
+	};
+	$remotes = array_unique( $files[1] );
+	if ( count( $remotes ) > 200 ) {
+		return ''; // Not an answer of Google Fonts (one family has a few dozen files).
+	}
+	foreach ( $remotes as $i => $remote ) {
+		$name = $slug . '-' . $i . '.woff2';
+		$file = wp_remote_get(
+			$remote,
+			array(
+				'timeout'             => 20,
+				'limit_response_size' => RUNLINE_FONT_MAX_BYTES,
+			)
+		);
+		$body = is_wp_error( $file ) ? '' : (string) wp_remote_retrieve_body( $file );
+		// A woff2 file starts with "wOF2"; a cut answer (over the size limit) or an error page is not a font.
+		if ( 200 !== (int) wp_remote_retrieve_response_code( $file ) || 'wOF2' !== substr( $body, 0, 4 ) || strlen( $body ) >= RUNLINE_FONT_MAX_BYTES ) {
+			return $fail();
+		}
+		$path      = $folder . '/' . $name;
+		$written[] = $path;
+		if ( strlen( $body ) !== file_put_contents( $path, $body ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- a font file into uploads.
+			return $fail();
+		}
 		$css = str_replace( $remote, $name, $css );
 	}
-	file_put_contents( $folder . '/font.css', $css ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- the font CSS into uploads.
+	$path      = $folder . '/font.css';
+	$written[] = $path;
+	if ( strlen( $css ) !== file_put_contents( $path, $css ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- the font CSS into uploads.
+		return $fail();
+	}
 	return runline_font_css_url( $family );
 }
 

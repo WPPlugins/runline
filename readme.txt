@@ -4,7 +4,7 @@ Tags: marquee, news ticker, announcement bar, countdown, scrolling text
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -179,7 +179,9 @@ Into a table on your own site (Runline → Subscribers), with a CSV export. If y
 
 = My site is behind Cloudflare or another proxy. Does the signup form still work? =
 
-Yes. Against spam the form allows 5 tries per e-mail address and 30 tries per IP address in 10 minutes. Runline reads the forwarded IP header (X-Forwarded-For) only when the request comes from a private address (a proxy on your own server or network), because from the internet it can be faked. The same rules count views and clicks in the statistics. If you know your proxy, you can pass the real visitor IP with the `runline_client_ip` filter.
+Yes. Against spam the form allows 5 tries per e-mail address and 30 tries per IP address in 10 minutes. Runline finds the real visitor behind Cloudflare (by its official address ranges) and behind a proxy on your own server or network, and reads only the part of X-Forwarded-For that your proxy wrote, so a visitor cannot fake it. The same rules count views and clicks in the statistics. Another proxy of yours: list it in `define( 'RUNLINE_TRUSTED_PROXIES', '203.0.113.5, 2001:db8::/32' );` in wp-config.php or with the `runline_trusted_proxies` filter.
+
+These limits slow down bots without a cache server; with Redis or Memcached they are exact. Against big floods of requests, a limit on the server is stronger: a rate limiting rule of Cloudflare or of your hosting for `/wp-json/runline/v1/subscribe` and `/wp-json/runline/v1/track`.
 
 = Will it slow down my site? =
 
@@ -219,6 +221,19 @@ Runline works without any external service. Two optional features connect to one
 * **Google Fonts** — only when you choose a Google font for a bar. Your server downloads the font once from fonts.googleapis.com and fonts.gstatic.com and keeps it in your uploads folder; visitors get it from your site, so no visitor data goes to Google. [Google Fonts terms](https://developers.google.com/fonts/terms), [privacy](https://policies.google.com/privacy).
 
 == Changelog ==
+
+= 1.2.1 =
+Safer e-mail signup and more exact limits against bots.
+
+* Signup: when the e-mail service (Mailchimp…) is down, the address is kept in Runline → Subscribers and sent again every hour (6 tries, or "Send them now"). The list shows which addresses are still waiting, and says so when WP-Cron of the site seems to be off.
+* Signup: if the address could be kept nowhere, the visitor sees an error and gets no coupon (before, "Thank you" always showed).
+* Signup: the text of the consent box and the time it was ticked are kept with the address (also in the CSV and in Tools → Export Personal Data).
+* Limits per visitor: the real address behind Cloudflare and behind a proxy of the host, which a visitor can no longer fake with a header. Own proxies: the constant RUNLINE_TRUSTED_PROXIES or the filter runline_trusted_proxies. The same on every PHP version (IPv4 and IPv6).
+* Limits are exact with an object cache (Redis, Memcached).
+* Webhook: no addresses of the server or the local network (filter runline_webhook_local to allow them).
+* More than 100 bars switched on: all of them count, in the order of their priority. Faster with many bars.
+* Deleting the plugin (with "Also delete all bars and settings") also removes its counters and planned tasks.
+* Google Fonts: a font is marked as ready only when all its files were saved; a failed download (full disk…) is cleaned up and tried again on the next save. Downloads have a size limit.
 
 = 1.2.0 =
 Delivery dates in the bar, with Dayslot — our free plugin for WooCommerce delivery dates. Without Dayslot nothing changes.

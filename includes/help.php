@@ -120,7 +120,7 @@ add_action(
 		}
 		$text = '<p class="privacy-policy-tutorial">' . esc_html__( 'Runline adds announcement bars to the site. Here is what it stores and shows; copy what fits your site.', 'runline' ) . '</p>'
 			. '<p><strong class="privacy-policy-tutorial">' . esc_html__( 'Suggested text:', 'runline' ) . '</strong> '
-			. esc_html__( 'When you subscribe with the form in an announcement bar, we keep your e-mail address, the date and the bar you used. If the form is connected to an e-mail service (Mailchimp, MailerLite or Brevo), your address is also sent to that service.', 'runline' ) . '</p>'
+			. esc_html__( 'When you subscribe with the form in an announcement bar, we keep your e-mail address, the date, the bar you used and, if the form asks for your consent, its text and the time you gave it. If the form is connected to an e-mail service (such as Mailchimp, MailerLite or Brevo), your address is also sent to that service.', 'runline' ) . '</p>'
 			. '<p>' . esc_html__( 'We count how many times each announcement bar is shown and clicked, per day. These numbers contain no cookies, no IP addresses and nothing that identifies you. To count a view only once, your browser keeps a note for the length of your visit (session storage).', 'runline' ) . '</p>'
 			. '<p>' . esc_html__( 'Against fake clicks and views, the site keeps for one day a scrambled code made from your IP address and browser name (not the address itself), with the times you saw or clicked a bar.', 'runline' ) . '</p>'
 			. '<p>' . esc_html__( 'A bar can remember in your browser that you closed it, so it stays hidden.', 'runline' ) . '</p>'

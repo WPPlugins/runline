@@ -732,14 +732,20 @@
 					} ),
 				} )
 					.then( function ( r ) {
-						return r.json().then( function ( data ) {
-							return { ok: r.ok, data: data };
-						} );
+						return r.json().then(
+							function ( data ) {
+								return { ok: r.ok, data: data };
+							},
+							function () {
+								return { ok: false, data: null };
+							}
+						);
 					} )
 					.then( function ( res ) {
 						form.classList.remove( 'is-busy' );
-						if ( ! res.ok ) {
-							msg.textContent = ( res.data && res.data.message ) || '';
+						// Success only with the site's confirmation (ok: true); anything else is an error, without coupon.
+						if ( ! res.ok || ! res.data || true !== res.data.ok ) {
+							msg.textContent = ( res.data && res.data.message ) || form.getAttribute( 'data-err' ) || '';
 							return;
 						}
 						msg.textContent = msg.getAttribute( 'data-ok' );
@@ -771,6 +777,7 @@
 					} )
 					.catch( function () {
 						form.classList.remove( 'is-busy' );
+						msg.textContent = form.getAttribute( 'data-err' ) || '';
 					} );
 			} );
 		}

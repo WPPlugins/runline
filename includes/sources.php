@@ -151,6 +151,10 @@ function runline_source_items( $source ) {
 			if ( ! $line ) {
 				continue;
 			}
+			$created = $order->get_date_created();
+			if ( ! $created ) {
+				continue;
+			}
 			$product = $line->get_product();
 			// Personal data as little as possible: the first letter of the name by default, the city only when asked for.
 			$city     = $source['city'] ? trim( $order->get_billing_city() ) : '';
@@ -175,7 +179,7 @@ function runline_source_items( $source ) {
 					'{city}'    => $city,
 					'{product}' => $line->get_name(),
 					/* translators: %s: time, e.g. "5 minutes". */
-					'{time}'    => sprintf( __( '%s ago', 'runline' ), human_time_diff( $order->get_date_created()->getTimestamp() ) ),
+					'{time}'    => sprintf( __( '%s ago', 'runline' ), human_time_diff( $created->getTimestamp() ) ),
 				)
 			);
 			$image = $source['images'] && $product ? wp_get_attachment_image_url( $product->get_image_id(), 'thumbnail' ) : '';

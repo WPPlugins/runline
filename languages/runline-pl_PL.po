@@ -11,7 +11,7 @@ msgstr ""
 msgid "Runline"
 msgstr "Runline"
 
-#: includes/admin.php:23 includes/post-type.php:19 runline.php:71
+#: includes/admin.php:23 includes/post-type.php:19 runline.php:77
 msgid "Bars"
 msgstr "Paski"
 
@@ -145,7 +145,7 @@ msgstr "Włączony pasek"
 msgid "%s (off)"
 msgstr "%s (wył.)"
 
-#: includes/class-runline-elementor-widget.php:70 includes/post-type.php:20 includes/signup.php:487 src/block/edit.js:125
+#: includes/class-runline-elementor-widget.php:70 includes/post-type.php:20 includes/signup.php:778 src/block/edit.js:125
 msgid "Bar"
 msgstr "Pasek"
 
@@ -1890,8 +1890,8 @@ msgid "Suggested text:"
 msgstr "Sugerowany tekst:"
 
 #: includes/help.php:123
-msgid "When you subscribe with the form in an announcement bar, we keep your e-mail address, the date and the bar you used. If the form is connected to an e-mail service (Mailchimp, MailerLite or Brevo), your address is also sent to that service."
-msgstr "Gdy zapisujesz się przez formularz w pasku ogłoszeń, przechowujemy Twój adres e-mail, datę i pasek, z którego skorzystano. Jeśli formularz jest połączony z usługą e-mail (Mailchimp, MailerLite lub Brevo), adres trafia też do tej usługi."
+msgid "When you subscribe with the form in an announcement bar, we keep your e-mail address, the date, the bar you used and, if the form asks for your consent, its text and the time you gave it. If the form is connected to an e-mail service (such as Mailchimp, MailerLite or Brevo), your address is also sent to that service."
+msgstr "Gdy zapisujesz się przez formularz w pasku ogłoszeń, przechowujemy Twój adres e-mail, datę, pasek, z którego się zapisałeś, a jeśli formularz prosi o zgodę — jej treść i czas jej wyrażenia. Jeśli formularz jest połączony z usługą e-mail (np. Mailchimp, MailerLite lub Brevo), Twój adres jest też wysyłany do tej usługi."
 
 #: includes/help.php:124
 msgid "We count how many times each announcement bar is shown and clicked, per day. These numbers contain no cookies, no IP addresses and nothing that identifies you. To count a view only once, your browser keeps a note for the length of your visit (session storage)."
@@ -1945,7 +1945,7 @@ msgstr "Może później"
 msgid "I already did"
 msgstr "Już to zrobiłem"
 
-#: includes/help.php:263 includes/signup.php:513 includes/signup.php:538
+#: includes/help.php:263 includes/signup.php:821 includes/signup.php:848 includes/signup.php:865
 msgid "You cannot do this."
 msgstr "Nie masz do tego uprawnień."
 
@@ -1953,7 +1953,7 @@ msgstr "Nie masz do tego uprawnień."
 msgid "Edit bar"
 msgstr "Edytuj pasek"
 
-#: includes/post-type.php:26 includes/rest.php:331 includes/rest.php:349 includes/rest.php:446
+#: includes/post-type.php:26 includes/rest.php:335 includes/rest.php:353 includes/rest.php:450
 msgid "New bar"
 msgstr "Nowy pasek"
 
@@ -1992,7 +1992,7 @@ msgid "Announcements"
 msgstr "Ogłoszenia"
 
 #. translators: %s: name of the copied bar.
-#: includes/rest.php:370
+#: includes/rest.php:374
 msgid "%s (copy)"
 msgstr "%s (kopia)"
 
@@ -2414,102 +2414,133 @@ msgstr "Produkty, które wybiorę"
 msgid "%s (Google Fonts, from your site)"
 msgstr "%s (Google Fonts, z Twojej strony)"
 
-#: includes/signup.php:40
+#: includes/signup.php:51
 msgid "Only in WordPress"
 msgstr "Tylko w WordPressie"
 
-#: includes/signup.php:47
+#: includes/signup.php:58
 msgid "FluentCRM (plugin)"
 msgstr "FluentCRM (wtyczka)"
 
-#: includes/signup.php:48
+#: includes/signup.php:59
 msgid "MailPoet (plugin)"
 msgstr "MailPoet (wtyczka)"
 
-#: includes/signup.php:49
+#: includes/signup.php:60
 msgid "Webhook (Zapier, Make…)"
 msgstr "Webhook (Zapier, Make…)"
 
-#: includes/signup.php:102
+#: includes/signup.php:207
 msgid "No API key in Runline → Settings."
 msgstr "Brak klucza API w Runline → Ustawienia."
 
-#: includes/signup.php:295
+#: includes/signup.php:414
 msgid "FluentCRM is not active."
 msgstr "FluentCRM nie jest włączony."
 
-#: includes/signup.php:307
+#: includes/signup.php:426
 msgid "MailPoet is not active."
 msgstr "MailPoet nie jest włączony."
 
-#: includes/signup.php:369 includes/signup.php:374
+#: includes/signup.php:488 includes/signup.php:493
 msgid "This form is not available."
 msgstr "Ten formularz jest niedostępny."
 
-#: includes/signup.php:390
+#: includes/signup.php:510
 msgid "Too many tries. Please wait a few minutes."
 msgstr "Zbyt wiele prób. Odczekaj kilka minut."
 
-#: includes/signup.php:397
+#: includes/signup.php:514
 msgid "Please enter a valid e-mail address."
 msgstr "Wpisz poprawny adres e-mail."
 
-#: includes/signup.php:400
+#: includes/signup.php:517
 msgid "Please tick the box to agree."
 msgstr "Zaznacz pole zgody."
 
-#: includes/signup.php:461 includes/signup.php:461 includes/signup.php:473
+#: includes/signup.php:522 includes/signup.php:719
+msgid "Sorry, the signup did not work. Please try again later."
+msgstr "Nie udało się zapisać. Spróbuj ponownie później."
+
+#: includes/signup.php:733 includes/signup.php:733 includes/signup.php:747
 msgid "Subscribers"
 msgstr "Subskrybenci"
 
-#: includes/signup.php:474
+#: includes/signup.php:748
 msgid "Download CSV"
 msgstr "Pobierz CSV"
 
 #. translators: %d: number of subscribers.
-#: includes/signup.php:479
+#: includes/signup.php:753
 msgid "Addresses left in the signup forms of your bars: %d."
 msgstr "Adresy zostawione w formularzach zapisu Twoich pasków: %d."
 
 #. translators: %s: error of the e-mail service.
-#: includes/signup.php:483
+#: includes/signup.php:757
 msgid "Last error of the e-mail service: %s"
 msgstr "Ostatni błąd usługi e-mail: %s"
 
-#: includes/signup.php:487 includes/signup.php:584
+#. translators: %d: number of addresses.
+#: includes/signup.php:763
+msgid "Addresses not yet in the e-mail service: %d. They are kept here and sent again every hour (6 tries)."
+msgstr "Adresy, których jeszcze nie ma w usłudze e-mail: %d. Są przechowywane tutaj i wysyłane ponownie co godzinę (6 prób)."
+
+#: includes/signup.php:765
+msgid "Send them now"
+msgstr "Wyślij teraz"
+
+#: includes/signup.php:773
+msgid "The automatic tries seem to be late: WP-Cron of this site may be switched off. Use \"Send them now\"."
+msgstr "Automatyczne próby wydają się opóźnione: WP-Cron tej witryny może być wyłączony. Użyj „Wyślij teraz”."
+
+#: includes/signup.php:778 includes/signup.php:911
 msgid "E-mail"
 msgstr "E-mail"
 
-#: includes/signup.php:487 includes/signup.php:588
+#: includes/signup.php:778 includes/signup.php:915
 msgid "Date"
 msgstr "Data"
 
-#: includes/signup.php:487
+#: includes/signup.php:778
 msgid "Sent to"
 msgstr "Wysłano do"
 
-#: includes/signup.php:490
+#: includes/signup.php:781
 msgid "No subscribers yet."
 msgstr "Brak subskrybentów."
 
-#: includes/signup.php:498 src/list.js:380 src/list.js:420
+#. translators: %s: name of an e-mail service.
+#: includes/signup.php:795
+msgid "Waiting: %s did not take it yet"
+msgstr "Czeka: %s jeszcze go nie przyjął"
+
+#. translators: %s: name of an e-mail service.
+#: includes/signup.php:797
+msgid "Not sent: %s did not take it"
+msgstr "Nie wysłano: %s go nie przyjął"
+
+#: includes/signup.php:806 src/list.js:380 src/list.js:420
 msgid "Delete"
 msgstr "Usuń"
 
-#: includes/signup.php:552 includes/signup.php:572 includes/signup.php:580
+#: includes/signup.php:879 includes/signup.php:899 includes/signup.php:907
 msgid "Runline subscribers"
 msgstr "Subskrybenci Runline"
 
-#: includes/sources.php:159
+#: includes/signup.php:919
+msgid "Consent"
+msgstr "Zgoda"
+
+#: includes/sources.php:163
 msgid "{name} from {city} bought {product} {time}"
 msgstr "{name} z {city} kupił(a) {product} {time}"
 
-#: includes/sources.php:165
+#: includes/sources.php:169
 msgid "Someone"
 msgstr "Ktoś"
 
 #. translators: %s: time, e.g. "5 minutes".
-#: includes/sources.php:178
+#: includes/sources.php:182
 msgid "%s ago"
 msgstr "%s temu"
 

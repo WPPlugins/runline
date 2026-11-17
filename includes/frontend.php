@@ -17,11 +17,14 @@ function runline_active_bars( $refresh = false ) {
 		return $bars;
 	}
 
+	// All switched-on bars (IDs only, one query) up to the filter runline_active_limit (500): the priority is in the
+	// settings, so the order can only be made after reading them — a limit in the query could drop a bar with a high
+	// priority. Their settings are then read in one query too (update_meta_cache).
 	$ids = get_posts(
 		array(
 			'post_type'      => RUNLINE_POST_TYPE,
 			'post_status'    => 'publish',
-			'posts_per_page' => 100,
+			'posts_per_page' => max( 1, (int) apply_filters( 'runline_active_limit', 500 ) ),
 			'fields'         => 'ids',
 			'meta_key'       => RUNLINE_ACTIVE_META, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
 			'meta_value'     => '1', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
@@ -31,6 +34,9 @@ function runline_active_bars( $refresh = false ) {
 		)
 	);
 
+	if ( $ids ) {
+		update_meta_cache( 'post', $ids );
+	}
 	$list = array();
 	foreach ( $ids as $i => $id ) {
 		$settings = runline_translate_settings( $id, runline_get_settings( $id ) );
@@ -217,12 +223,13 @@ function runline_enqueue_assets() {
 add_action(
 	'wp_enqueue_scripts',
 	function () {
-		$needed = runline_bars_at( 'top' ) || runline_bars_at( 'bottom' );
+		$placed = array_merge( runline_bars_at( 'top' ), runline_bars_at( 'bottom' ) );
+		$needed = (bool) $placed;
 		if ( ! $needed && is_singular() ) {
 			// A shortcode or block of a bar that is on: load the style in <head> so the bar does not jump.
 			$needed = runline_content_has_bar( get_post() );
 		}
-		foreach ( array_merge( runline_bars_at( 'top' ), runline_bars_at( 'bottom' ) ) as $bar ) {
+		foreach ( $placed as $bar ) {
 			runline_enqueue_font( $bar[1] );
 		}
 		if ( $needed ) {

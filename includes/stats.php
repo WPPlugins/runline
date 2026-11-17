@@ -6,7 +6,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'RUNLINE_DB_VERSION', '2' );
+define( 'RUNLINE_DB_VERSION', '3' ); // 3 = subscribers: retry, tries, consent (1.2.1).
 
 function runline_stats_table() {
 	global $wpdb;

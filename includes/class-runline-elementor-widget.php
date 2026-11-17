@@ -47,7 +47,7 @@ class Runline_Elementor_Widget extends \Elementor\Widget_Base {
 			array(
 				'post_type'      => RUNLINE_POST_TYPE,
 				'post_status'    => 'publish',
-				'posts_per_page' => 100,
+				'posts_per_page' => 500,
 				'fields'         => 'ids',
 				'orderby'        => 'date',
 				'order'          => 'DESC',

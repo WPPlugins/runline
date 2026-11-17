@@ -257,6 +257,10 @@ function runline_rest_list() {
 			'order'          => 'DESC',
 		)
 	);
+	if ( $ids ) {
+		// Posts and their settings in two queries instead of two per bar.
+		_prime_post_caches( $ids );
+	}
 	$totals = runline_stats_totals();
 	$bars   = array_map( 'runline_rest_bar', $ids );
 	foreach ( $bars as &$bar ) {
