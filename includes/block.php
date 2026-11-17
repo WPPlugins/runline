@@ -50,7 +50,7 @@ function runline_register_block() {
 				'maxItems'   => runline_max_items(),
 				'tzOffset'   => (int) ( wp_timezone()->getOffset( new DateTime( 'now', wp_timezone() ) ) / 60 ),
 				'daysFormat' => runline_countdown_days_format(),
-				'vars'       => runline_text_vars(),
+				'vars'       => runline_text_vars( true ),
 				'shipping'   => array(
 					'auto' => runline_free_shipping_threshold( runline_default_settings() ),
 					'fmt'  => runline_price_format(),

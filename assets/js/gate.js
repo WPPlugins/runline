@@ -107,6 +107,17 @@ window.runlineGate = function ( id ) {
 		if ( 'returning' === rule.type ) {
 			return visit().returning;
 		}
+		if ( 'ds_off_today' === rule.type || 'ds_off_tomorrow' === rule.type ) {
+			// Days without delivery of Dayslot, in the site time zone.
+			if ( ! c.dsOff || ! c.dsOff.d ) {
+				return false;
+			}
+			var day = new Date( now + c.dsOff.o * 60000 + ( 'ds_off_tomorrow' === rule.type ? 864e5 : 0 ) );
+			var two = function ( n ) {
+				return ( n < 10 ? '0' : '' ) + n;
+			};
+			return -1 !== c.dsOff.d.indexOf( day.getUTCFullYear() + '-' + two( day.getUTCMonth() + 1 ) + '-' + two( day.getUTCDate() ) );
+		}
 		if ( 'pages_seen' === rule.type ) {
 			return visit().pages >= ( parseInt( v, 10 ) || 1 );
 		}

@@ -10,7 +10,7 @@ define( 'RUNLINE_SUPPORT_URL', 'https://wordpress.org/support/plugin/runline/' )
 define( 'RUNLINE_REVIEW_URL', 'https://wordpress.org/support/plugin/runline/reviews/#new-post' );
 define( 'RUNLINE_SITE_URL', 'https://creonix.pl/' );
 if ( ! defined( 'RUNLINE_DAYSLOT_URL' ) ) {
-	define( 'RUNLINE_DAYSLOT_URL', 'https://creonix.pl/dayslot' );
+	define( 'RUNLINE_DAYSLOT_URL', 'https://wordpress.org/plugins/dayslot/' );
 }
 
 /**
@@ -82,6 +82,9 @@ function runline_help_page() {
 			<li><code>{cart_total}</code>, <code>{cart_count}</code> — <?php esc_html_e( 'the total and the number of products in the cart of the visitor (WooCommerce)', 'runline' ); ?></li>
 			<li><code>{visitor_country}</code> — <?php esc_html_e( 'the country of the visitor (with Cloudflare or a hosting that tells the country)', 'runline' ); ?></li>
 			<li><code>{open_now}</code> — <?php esc_html_e( '"Open now" or "Closed now" by the opening hours you set in the Content tab', 'runline' ); ?></li>
+			<li><code>{delivery_date}</code> — <?php esc_html_e( 'the next delivery date: "today", "tomorrow" or the date (with Dayslot, our free plugin for WooCommerce delivery dates)', 'runline' ); ?></li>
+			<li><code>{pickup_date}</code> — <?php esc_html_e( 'the next pickup date (with Dayslot)', 'runline' ); ?></li>
+			<li><code>{places_left}</code> — <?php esc_html_e( 'delivery places left on the next delivery date, shown only when there are 5 or fewer (with Dayslot)', 'runline' ); ?></li>
 		</ul>
 
 		<h2><?php esc_html_e( 'Questions', 'runline' ); ?></h2>

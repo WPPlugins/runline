@@ -131,7 +131,10 @@ add_action(
 					'timezone'    => wp_timezone_string(),
 					'tzOffset'    => (int) ( wp_timezone()->getOffset( new DateTime( 'now', wp_timezone() ) ) / 60 ),
 					'daysFormat'  => runline_countdown_days_format(),
-					'vars'        => runline_text_vars(),
+					'vars'        => runline_text_vars( true ),
+					'dayslotOn'   => runline_dayslot_on(),
+					'dayslotEnd'  => runline_dayslot_deadline(),
+					'dayslotUrl'  => RUNLINE_DAYSLOT_URL,
 					'shipping'    => array(
 						'auto' => runline_free_shipping_threshold( runline_default_settings() ),
 						'fmt'  => runline_price_format(),

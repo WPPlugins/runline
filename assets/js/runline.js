@@ -523,9 +523,50 @@
 				dropped = true;
 			}
 		} );
+		dropped = dayslotDates( bar ) || dropped;
 		if ( dropped && ! bar.querySelector( '.runline__track .runline__item' ) ) {
 			hideBar( bar );
 		}
+	}
+
+	/*
+	 * Dates of Dayslot ({delivery_date}, {pickup_date}, {places_left}) on cached pages: "today" / "tomorrow" again
+	 * for the day of the visit (site time zone), and messages whose date has passed are dropped. True = dropped one.
+	 */
+	function dayslotDates( bar ) {
+		var dropped = false;
+		var pad = function ( n ) {
+			return ( n < 10 ? '0' : '' ) + n;
+		};
+		var day = function ( offset, plus ) {
+			var d = new Date( Date.now() + offset * 60000 + plus * 864e5 );
+			return d.getUTCFullYear() + '-' + pad( d.getUTCMonth() + 1 ) + '-' + pad( d.getUTCDate() );
+		};
+		bar.querySelectorAll( '.runline__ds, .runline__ds-places' ).forEach( function ( el ) {
+			var date = el.getAttribute( 'data-ds' );
+			var offset = parseInt( el.getAttribute( 'data-o' ), 10 ) || 0;
+			var today = day( offset, 0 );
+			var item = el.closest( '.runline__item' );
+			if ( date && date < today && item && item.parentNode ) {
+				var sep = item.nextElementSibling;
+				if ( sep && sep.classList.contains( 'runline__sep' ) ) {
+					sep.remove();
+				}
+				item.remove();
+				dropped = true;
+				return;
+			}
+			if ( el.classList.contains( 'runline__ds' ) ) {
+				if ( date === today ) {
+					el.textContent = el.getAttribute( 'data-today' );
+				} else if ( date === day( offset, 1 ) ) {
+					el.textContent = el.getAttribute( 'data-tomorrow' );
+				} else {
+					el.textContent = el.getAttribute( 'data-full' );
+				}
+			}
+		} );
+		return dropped;
 	}
 
 	/* {cart_total}, {cart_count} from the WooCommerce cart and {visitor_country} from the site. */

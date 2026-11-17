@@ -284,6 +284,7 @@ function runline_choices( $key ) {
 			'current_product' => __( 'End of the sale of the product on the page', 'runline' ),
 			'daily'           => __( 'Every day until a time (e.g. order by 14:00)', 'runline' ),
 			'visitor'         => __( 'Personal timer for each visitor (from the first visit)', 'runline' ),
+			'dayslot'         => __( 'Until the next delivery date changes (Dayslot)', 'runline' ),
 		),
 		'mode'          => array(
 			'marquee'    => __( 'Scrolling (endless)', 'runline' ),
@@ -715,8 +716,11 @@ function runline_sanitize_group( $raw, $defaults, $schema ) {
 
 /**
  * End of the countdown as a Unix timestamp (0 = no countdown).
+ *
+ * @param array $settings Bar settings.
+ * @param bool  $preview  For the preview: an example end when Dayslot has none.
  */
-function runline_countdown_end( $settings ) {
+function runline_countdown_end( $settings, $preview = false ) {
 	$countdown = $settings['countdown'];
 	if ( empty( $countdown['on'] ) ) {
 		return 0;
@@ -729,6 +733,10 @@ function runline_countdown_end( $settings ) {
 	}
 	if ( 'daily' === $countdown['source'] ) {
 		return runline_daily_end( $countdown['daily'], $countdown['daily_days'], time(), runline_tz_offset() );
+	}
+	if ( 'dayslot' === $countdown['source'] ) {
+		$end = runline_dayslot_deadline();
+		return $end || ! $preview ? $end : time() + 2 * HOUR_IN_SECONDS + 15 * MINUTE_IN_SECONDS;
 	}
 	if ( 'visitor' === $countdown['source'] ) {
 		// The browser counts from the first visit of each visitor (see gate.js and runline.js).

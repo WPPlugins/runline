@@ -723,6 +723,11 @@
 	display: none;
 }
 
+/* No separator after the last message of a still bar. */
+.runline--mode-static .runline__sep:last-child {
+	display: none;
+}
+
 /* Vertical ticker: messages go up, one line each. */
 .runline--mode-vertical .runline__viewport {
 	align-items: flex-start;

@@ -4,7 +4,7 @@ Tags: marquee, news ticker, announcement bar, countdown, scrolling text
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -53,7 +53,7 @@ The timer can stand still on the left or the right while the text moves, or sit 
 * **Review cards**: a photo, the review and the name ("Anna, Kraków").
 * **Modes**: endless scrolling, one by one (fade, slide up, typewriter), vertical ticker, or still.
 * **Automatic messages** from your latest posts, your WooCommerce products (newest, on sale, featured, best selling, or exactly the products you pick — with prices and your own text like "🔥 {product} — only {price}") or any RSS feed. Your own messages can run between them.
-* **Variables** in texts: {date}, {site_name}, {coupon}, {countdown}, {free_shipping_left}, {cart_total}, {cart_count}, {visitor_country} and {open_now} ("Open now" / "Closed now" by your opening hours).
+* **Variables** in texts: {date}, {site_name}, {coupon}, {countdown}, {free_shipping_left}, {cart_total}, {cart_count}, {visitor_country}, {open_now} ("Open now" / "Closed now" by your opening hours), and {delivery_date}, {pickup_date} and {places_left} with the free plugin Dayslot.
 * **WPML and Polylang**: the texts of the bars are translated with your multilingual plugin.
 
 = Grow your list, prove your sales =
@@ -79,6 +79,7 @@ Runline works on any WordPress site. When WooCommerce is active, you also get:
 * **Free shipping progress**: "Add 37,00 zł more for free shipping" with a progress line, from the visitor's cart, updated when products are added.
 * **Countdown to the end of a product sale** — taken from the product itself, nothing to type twice.
 * Products as messages, and display rules for the shop, product pages, cart, checkout and cart total.
+* **Delivery dates** with Dayslot, our free plugin for WooCommerce delivery dates: "Next delivery: tomorrow", "Order in 02:15:30 — delivery tomorrow", "Delivery places left for Saturday: 3", the next pickup day, a bar that shows only before a day without delivery, and its free delivery amount for the free shipping progress.
 
 = Show it exactly where you want =
 
@@ -113,7 +114,7 @@ Runline works on any WordPress site. When WooCommerce is active, you also get:
 
 = More from Creonix =
 
-* [Dayslot](https://creonix.pl/dayslot) — customers choose the delivery or pickup date and time (or the date of an event) right in the WooCommerce checkout.
+* [Dayslot](https://wordpress.org/plugins/dayslot/) — customers choose the delivery or pickup date and time (or the date of an event) right in the WooCommerce checkout. Free; with it, Runline can show the next delivery date, a timer until it changes and the places left.
 
 == Installation ==
 
@@ -219,20 +220,30 @@ Runline works without any external service. Two optional features connect to one
 
 == Changelog ==
 
+= 1.2.0 =
+Delivery dates in the bar, with Dayslot — our free plugin for WooCommerce delivery dates. Without Dayslot nothing changes.
+
+* New variables: {delivery_date} ("Next delivery: tomorrow"), {pickup_date} and {places_left} ("Delivery places left for Saturday: 3", shown only when 5 or fewer are left).
+* New timer: "until the next delivery date changes" — "Order in 02:15:30 — delivery tomorrow".
+* New display rules: "No delivery today" and "No delivery tomorrow", from the days off in Dayslot.
+* The free shipping progress also takes the "free delivery from" amount of Dayslot.
+* The dates stay right on cached pages: "today" and "tomorrow" are written again in the browser.
+* 5 new designs for deliveries, 116 in all.
+* Fix: a still bar no longer shows a separator after its last message.
+
 = 1.1.0 =
-* New: "Every day until a time" timer ("Order in 02:15:30 — we ship today"), on the days you choose.
-* New: a personal timer for each visitor, from their first visit ("Your offer ends in 14:59").
-* New: a coupon shown right after subscribing, with a Copy button.
-* New: e-mail services Kit (ConvertKit), Klaviyo, Omnisend, FluentCRM, MailPoet and any webhook (Zapier, Make, n8n).
-* New: the bar can come in after some seconds or after scrolling part of the page.
-* New: display rules "First visit", "Returning visitor" and "Viewed at least N pages".
-* New: messages with their own dates — they show and hide by themselves.
-* New: contact buttons for WhatsApp, call and Messenger.
-* New: variables {cart_total}, {cart_count}, {visitor_country} and {open_now} with opening hours.
-* New: events for Google Analytics 4, Google Tag Manager and Meta Pixel (views, clicks, coupon copies, signups).
-* New: a soft pulse for the button and confetti when the coupon is copied.
-* New: 39 designs. Ten of them are ready-made uses of the new features: write to us on WhatsApp, open now / closed, holidays all year (messages with dates), first-visit coupon, welcome back, offer after scrolling, newsletter after 10 seconds, a push after 3 pages, cart reminder, we ship to your country. And Grandparents' Day, Women's Day, Children's Day, Teacher's Day, Advent, Cyber Week, after-Christmas sale, birthday, baby shower, gender reveal, wedding season, graduation, gym, appointments, real estate, courses, maintenance, holiday delivery, newspaper, stock ticker, cinema marquee, retro pixel, glass, handwritten, pastel confetti, eco shop and more. Now 100+ designs.
-* Security: the statistics endpoint now has limits on the server. A view counts once per visitor and bar in 30 minutes, a click only after a view (at most 3 in 30 minutes), and one visitor or address cannot send hundreds of notes. Before, the counters and A/B results could be inflated by calling the endpoint directly. Thanks to Ali Attia for the private report.
+A big update: 11 new features and 39 new designs. Everything is still free.
+
+* Security: limits on the server for the click statistics, so views and clicks cannot be inflated by calling the site directly. Thanks to Ali Attia for the private report.
+* Timers: "every day until a time" ("Order in 02:15:30 — we ship today") and a personal timer for each visitor ("Your offer ends in 14:59").
+* Signup: a coupon shown right after subscribing; new e-mail services Kit, Klaviyo, Omnisend, FluentCRM, MailPoet and webhooks (Zapier, Make, n8n).
+* Display: the bar can come in after some seconds or after scrolling; new rules "First visit", "Returning visitor" and "Viewed at least N pages".
+* Messages: each message can have its own dates and shows and hides by itself.
+* Contact buttons: WhatsApp, call and Messenger.
+* Variables: {cart_total}, {cart_count}, {visitor_country} and {open_now} with your opening hours.
+* Analytics: events for Google Analytics 4, Google Tag Manager and Meta Pixel.
+* Effects: a soft pulse for the button, confetti when the coupon is copied.
+* Designs: 39 new, 111 in all — holidays of the year (Grandparents' Day, Women's Day, Children's Day, Advent…), parties, trades, new styles, and a ready design for every new feature.
 
 = 1.0.2 =
 * Fix: "Keep at the top while scrolling" now also works in themes that hide overflow on the whole page (common with Elementor and Hello Elementor).

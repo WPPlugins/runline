@@ -449,7 +449,7 @@ function ContentTab( { settings, set, previewB, setPreviewB } ) {
 				<>
 					<p className="runline-help">
 						{ __(
-							'They run one after another in a loop. Simple formatting works in the text: <strong>bold</strong>, <em>italic</em>. Variables: {date}, {site_name}, {coupon}, {countdown}, {free_shipping_left}, {cart_total}, {cart_count}, {visitor_country}, {open_now}. The calendar button gives a message its own dates.',
+							'They run one after another in a loop. Simple formatting works in the text: <strong>bold</strong>, <em>italic</em>. Variables: {date}, {site_name}, {coupon}, {countdown}, {free_shipping_left}, {cart_total}, {cart_count}, {visitor_country}, {open_now}, {delivery_date}, {pickup_date}, {places_left}. The calendar button gives a message its own dates.',
 							'runline'
 						) }
 					</p>
@@ -477,6 +477,7 @@ function ContentTab( { settings, set, previewB, setPreviewB } ) {
 			{ usesVar( settings, '{open_now}' ) && (
 				<HoursSection settings={ settings } set={ set } />
 			) }
+			<DayslotNeeded settings={ settings } />
 			<h2>{ __( 'Fixed label', 'runline' ) }</h2>
 			<div className="runline-grid">
 				<TextControl
@@ -513,6 +514,42 @@ function ContentTab( { settings, set, previewB, setPreviewB } ) {
 function usesVar( settings, name ) {
 	return [ ...settings.items, ...( settings.ab.items || [] ) ].some(
 		( item ) => ( item.text || '' ).includes( name )
+	);
+}
+
+// Whether the bar uses something that comes from Dayslot (variables, the timer, the rules about days off).
+function usesDayslot( settings ) {
+	const rules = settings.rules || {};
+	return (
+		[ '{delivery_date}', '{pickup_date}', '{places_left}' ].some(
+			( name ) => usesVar( settings, name )
+		) ||
+		( settings.countdown.on && 'dayslot' === settings.countdown.source ) ||
+		[ ...( rules.show || [] ), ...( rules.hide || [] ) ].some( ( rule ) =>
+			( rule.type || '' ).startsWith( 'ds_off_' )
+		)
+	);
+}
+
+// Without Dayslot: what these parts need, once, where they are set. No ad: only when the bar uses them.
+function DayslotNeeded( { settings } ) {
+	if ( config.dayslotOn || ! usesDayslot( settings ) ) {
+		return null;
+	}
+	return (
+		<p className="runline-hint">
+			{ __(
+				'The delivery date, pickup date, places left, the timer until the next delivery date and the rules about days without delivery come from Dayslot, our free plugin for WooCommerce delivery dates. Without it, these messages are not shown on the site.',
+				'runline'
+			) }{ ' ' }
+			<a
+				href={ config.dayslotUrl }
+				target="_blank"
+				rel="noopener noreferrer"
+			>
+				{ __( 'Dayslot on WordPress.org', 'runline' ) }
+			</a>
+		</p>
 	);
 }
 
@@ -595,9 +632,11 @@ function CountdownSection( { settings, set } ) {
 							options={ config.choices.cd_source.filter(
 								( o ) =>
 									config.woo ||
-									! [ 'product', 'current_product' ].includes(
-										o.value
-									)
+									! [
+										'product',
+										'current_product',
+										'dayslot',
+									].includes( o.value )
 							) }
 							onChange={ ( source ) => setCd( { source } ) }
 							__nextHasNoMarginBottom
@@ -709,6 +748,9 @@ function CountdownSection( { settings, set } ) {
 							/>
 						) }
 					</div>
+					{ 'dayslot' === cd.source && (
+						<DayslotNeeded settings={ settings } />
+					) }
 					{ 'daily' === cd.source && (
 						<DaysField
 							label={ __(
@@ -1357,6 +1399,15 @@ function usePreviewExtra( settings ) {
 	useEffect( () => {
 		if ( ! cd || ! cd.on || 'date' === cd.source ) {
 			setSaleEnd( 0 );
+			return;
+		}
+		if ( 'dayslot' === cd.source ) {
+			// From Dayslot when the page was opened, or an example.
+			setSaleEnd(
+				config.dayslotEnd
+					? config.dayslotEnd * 1000
+					: Date.now() + ( 2 * 3600 + 15 * 60 ) * 1000
+			);
 			return;
 		}
 		if ( 'current_product' === cd.source ) {

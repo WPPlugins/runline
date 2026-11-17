@@ -205,11 +205,16 @@ function runline_drop_var( $text, $name ) {
 
 /**
  * Values of the text variables. {free_shipping_left} and {coupon} are made by the bar itself.
+ *
+ * @param bool $preview For the preview in the admin: the Dayslot variables get examples when there is no value.
  */
-function runline_text_vars() {
-	return array(
-		'{date}'      => esc_html( date_i18n( get_option( 'date_format' ) ) ),
-		'{site_name}' => esc_html( get_bloginfo( 'name' ) ),
+function runline_text_vars( $preview = false ) {
+	return array_merge(
+		array(
+			'{date}'      => esc_html( date_i18n( get_option( 'date_format' ) ) ),
+			'{site_name}' => esc_html( get_bloginfo( 'name' ) ),
+		),
+		runline_dayslot_vars( $preview )
 	);
 }
 
@@ -222,6 +227,11 @@ function runline_text_vars() {
 function runline_free_shipping_threshold( $settings ) {
 	if ( $settings['shipping']['threshold'] > 0 ) {
 		return (float) $settings['shipping']['threshold'];
+	}
+	// Dayslot (our delivery date plugin) has its own "free delivery from".
+	$dayslot = runline_dayslot_free_above();
+	if ( $dayslot > 0 ) {
+		return $dayslot;
 	}
 	if ( ! class_exists( 'WC_Shipping_Zones' ) ) {
 		return 0;

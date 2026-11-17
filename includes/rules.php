@@ -43,6 +43,9 @@ function runline_rules_types() {
 			'woo_checkout' => array( __( 'Checkout', 'runline' ), 'woo', 'none', 'server' ),
 			'woo_account'  => array( __( 'My account', 'runline' ), 'woo', 'none', 'server' ),
 			'cart_total'   => array( __( 'Cart total between', 'runline' ), 'woo', 'range', 'client' ),
+			// Days off of Dayslot (our free delivery date plugin); without Dayslot they never match.
+			'ds_off_today'    => array( __( 'No delivery today (Dayslot)', 'runline' ), 'woo', 'none', 'client' ),
+			'ds_off_tomorrow' => array( __( 'No delivery tomorrow (Dayslot)', 'runline' ), 'woo', 'none', 'client' ),
 		);
 	}
 	$out = array();

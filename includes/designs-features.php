@@ -269,6 +269,103 @@ function runline_designs_features() {
 			),
 		),
 		array(
+			'id'       => 'next-delivery',
+			'name'     => __( 'Next delivery date (with Dayslot)', 'runline' ),
+			'category' => 'shop',
+			'settings' => array(
+				'bg'          => '#14532d',
+				'color'       => '#ffffff',
+				'font'        => 'g:DM Sans',
+				'font_weight' => '600',
+				'separator'   => '•',
+				'items'       => array(
+					$item( '🚚', __( 'Next delivery: {delivery_date}', 'runline' ) ),
+					$item( '📅', __( 'Choose your delivery day and time at checkout', 'runline' ) ),
+				),
+			),
+		),
+		array(
+			'id'       => 'order-in-time',
+			'name'     => __( 'Order in time for the next delivery (with Dayslot)', 'runline' ),
+			'category' => 'shop',
+			'settings' => array(
+				'bg'          => '#0b3b2e',
+				'color'       => '#ffffff',
+				'font'        => 'g:Inter',
+				'font_weight' => '600',
+				'separator'   => '•',
+				'countdown'   => array(
+					'on'     => true,
+					'source' => 'dayslot',
+					'place'  => 'text',
+					'after'  => 'hide',
+					'bg'     => '#facc15',
+					'color'  => '#111827',
+				),
+				'items'       => array(
+					$item( '⏰', __( 'Order in {countdown} — delivery {delivery_date}', 'runline' ) ),
+					$item( '🚚', __( 'You choose the delivery time at checkout', 'runline' ) ),
+				),
+			),
+		),
+		array(
+			'id'       => 'places-left',
+			'name'     => __( 'Few delivery places left (with Dayslot)', 'runline' ),
+			'category' => 'shop',
+			'settings' => array(
+				'bg'          => '#7f1d1d',
+				'color'       => '#ffffff',
+				'font'        => 'g:Rubik',
+				'font_weight' => '600',
+				'mode'        => 'static',
+				'separator'   => '•',
+				'items'       => array(
+					$item( '🔥', __( 'Delivery places left for {delivery_date}: {places_left} — book your date now', 'runline' ) ),
+				),
+			),
+		),
+		array(
+			'id'       => 'pickup-date',
+			'name'     => __( 'Next pickup date (with Dayslot)', 'runline' ),
+			'category' => 'shop',
+			'settings' => array(
+				'bg'          => '#1e293b',
+				'color'       => '#ffffff',
+				'font'        => 'g:Manrope',
+				'font_weight' => '700',
+				'mode'        => 'static',
+				'separator'   => '•',
+				'items'       => array(
+					$item( '🛍️', __( 'Pick up your order in our shop: {pickup_date} — choose the day at checkout', 'runline' ) ),
+				),
+			),
+		),
+		array(
+			'id'       => 'no-delivery-tomorrow',
+			'name'     => __( 'No delivery tomorrow (with Dayslot)', 'runline' ),
+			'category' => 'shop',
+			'settings' => array(
+				'bg'          => '#78350f',
+				'color'       => '#ffffff',
+				'font'        => 'g:Nunito',
+				'font_weight' => '700',
+				'separator'   => '•',
+				'rules'       => array(
+					'show' => array(
+						array(
+							'type'  => 'ds_off_tomorrow',
+							'value' => null,
+						),
+					),
+					'hide' => array(),
+				),
+				'items'       => array(
+					$item( '📢', __( 'We do not deliver tomorrow — plan your order ahead', 'runline' ) ),
+					$item( '🚚', __( 'Next delivery: {delivery_date}', 'runline' ) ),
+				),
+			),
+		),
+		array(
 			'id'       => 'we-ship-to-you',
 			'name'     => __( 'We ship to your country', 'runline' ),
 			'category' => 'shop',

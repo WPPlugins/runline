@@ -89,12 +89,23 @@ function runline_bar_gate( $post_id, $settings, $place ) {
 	if ( false !== $gate && $end && $end <= time() && 'hide' === $settings['countdown']['after'] ) {
 		$gate = false;
 	}
+	// "Until the next delivery date changes" without Dayslot or a free day: no timer, so no bar.
+	if ( false !== $gate && ! $end && ! empty( $settings['countdown']['on'] ) && 'dayslot' === $settings['countdown']['source'] ) {
+		$gate = false;
+	}
 	$gate = apply_filters( 'runline_bar_gate', $gate, $post_id, $settings, $place );
 	if ( false === $gate ) {
 		return false;
 	}
 	foreach ( array( 'show', 'hide' ) as $list ) {
 		$types = ! empty( $gate[ $list ] ) ? wp_list_pluck( $gate[ $list ], 'type' ) : array();
+		if ( array_intersect( array( 'ds_off_today', 'ds_off_tomorrow' ), $types ) ) {
+			// Days without delivery, checked in the browser (cached pages stay right).
+			$gate['dsOff'] = array(
+				'd' => runline_dayslot_days_off(),
+				'o' => runline_tz_offset(),
+			);
+		}
 		if ( in_array( 'cart_total', $types, true ) ) {
 			$gate['cartUrl'] = esc_url_raw( rest_url( 'wc/store/v1/cart' ) );
 		}

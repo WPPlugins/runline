@@ -150,6 +150,10 @@ function runline_render_bar( $post_id, $settings, $place, $gate = null ) {
 	if ( 'preview' !== $place ) {
 		$items                   = runline_items_today( $items );
 		$settings['ab']['items'] = runline_items_today( $settings['ab']['items'] );
+		// Dayslot variables without a value now (no Dayslot, no free day): no "Next delivery: " without a date.
+		$ds_vars                 = runline_dayslot_vars();
+		$items                   = runline_dayslot_drop_items( $items, $ds_vars );
+		$settings['ab']['items'] = runline_dayslot_drop_items( $settings['ab']['items'], $ds_vars );
 	}
 	if ( ! $items ) {
 		return '';
@@ -159,7 +163,7 @@ function runline_render_bar( $post_id, $settings, $place, $gate = null ) {
 	$id                = 'runline-' . $post_id . ( $count[ $post_id ] > 1 ? '-' . $count[ $post_id ] : '' );
 	$key               = $post_id . '-' . substr( md5( wp_json_encode( $items ) ), 0, 8 );
 	$preview           = 'preview' === $place;
-	$end               = runline_countdown_end( $settings );
+	$end               = runline_countdown_end( $settings, $preview );
 
 	$classes = array( 'runline', 'runline--' . $place, 'runline--' . $settings['direction'], 'runline--mode-' . $settings['mode'] );
 	if ( 'cards' === $settings['style'] ) {
@@ -257,7 +261,7 @@ function runline_render_bar( $post_id, $settings, $place, $gate = null ) {
 
 	$cd        = $end ? runline_countdown_span( $settings, $end ) : '';
 	$text_vars = array_merge(
-		runline_text_vars(),
+		runline_text_vars( $preview ),
 		array(
 			'{countdown}'          => $cd,
 			'{coupon}'             => $settings['coupon']['on'] ? '<span class="runline__cp-code">' . esc_html( $settings['coupon']['code'] ) . '</span>' : '',
@@ -396,7 +400,7 @@ function runline_gate_config( $key, $settings, $gate, $end ) {
 		$config['closable']  = 1;
 		$config['closeDays'] = (int) $settings['close_days'];
 	}
-	foreach ( array( 'show', 'hide', 'sched', 'group', 'cartUrl', 'countryUrl' ) as $part ) {
+	foreach ( array( 'show', 'hide', 'sched', 'group', 'cartUrl', 'countryUrl', 'dsOff' ) as $part ) {
 		if ( ! empty( $gate[ $part ] ) ) {
 			$config[ $part ] = $gate[ $part ];
 		}
