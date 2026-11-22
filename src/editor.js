@@ -26,7 +26,7 @@ import {
 } from './controls';
 import { RulesEditor, ScheduleEditor, Picker, DaysField } from './rules';
 import apiFetch from '@wordpress/api-fetch';
-import { decodeText } from './render';
+import { decodeText, ONE_BY_ONE } from './render';
 import Preview from './preview';
 import StatsTab from './stats';
 import { loadGoogleFont } from './fonts';
@@ -457,6 +457,7 @@ function ContentTab( { settings, set, previewB, setPreviewB } ) {
 						items={ settings.items }
 						onChange={ ( items ) => set( { items } ) }
 						max={ config.maxItems }
+						oneByOne={ ONE_BY_ONE.includes( settings.mode ) }
 					/>
 				</>
 			) }
@@ -804,9 +805,7 @@ function CountdownSection( { settings, set } ) {
 }
 
 function MotionTab( { settings, set } ) {
-	const oneByOne = [ 'fade', 'slide', 'typewriter' ].includes(
-		settings.mode
-	);
+	const oneByOne = ONE_BY_ONE.includes( settings.mode );
 	return (
 		<>
 			<div className="runline-grid">
@@ -828,6 +827,39 @@ function MotionTab( { settings, set } ) {
 					/>
 				) }
 			</div>
+			{ oneByOne && (
+				<>
+					<ToggleControl
+						label={ __( 'Arrows to switch messages', 'runline' ) }
+						help={ __(
+							'‹ › on the sides of the bar. On phones a swipe to the left or right works too. After a click the next change waits a little longer.',
+							'runline'
+						) }
+						checked={ !! settings.arrows }
+						onChange={ ( arrows ) => set( { arrows } ) }
+						__nextHasNoMarginBottom
+					/>
+					<ToggleControl
+						label={ __(
+							'Time line until the next message',
+							'runline'
+						) }
+						help={ __(
+							'A thin line at the bottom of the bar fills up while a message is shown.',
+							'runline'
+						) }
+						checked={ !! settings.timer_line }
+						onChange={ ( v ) => set( { timer_line: v } ) }
+						__nextHasNoMarginBottom
+					/>
+					<p className="runline-help">
+						{ __(
+							'Each message can stay its own number of seconds: the paint brush button next to the message.',
+							'runline'
+						) }
+					</p>
+				</>
+			) }
 			{ 'vertical' === settings.mode && (
 				<p className="runline-help">
 					{ __(
@@ -887,6 +919,28 @@ function MotionTab( { settings, set } ) {
 				label={ __( 'Stop when the mouse is over the bar', 'runline' ) }
 				checked={ settings.pause_hover }
 				onChange={ ( pause_hover ) => set( { pause_hover } ) } // eslint-disable-line camelcase
+				__nextHasNoMarginBottom
+			/>
+			{ 'static' !== settings.mode && (
+				<ToggleControl
+					label={ __( 'Pause button', 'runline' ) }
+					help={ __(
+						'A small ⏸ button stops and starts the bar — handy on phones and for keyboard users (accessibility guidelines ask for it when text moves longer than 5 seconds).',
+						'runline'
+					) }
+					checked={ !! settings.pause_button }
+					onChange={ ( v ) => set( { pause_button: v } ) }
+					__nextHasNoMarginBottom
+				/>
+			) }
+			<ToggleControl
+				label={ __( 'Random order of messages', 'runline' ) }
+				help={ __(
+					'Each visitor sees the messages in a different order, so all of them get seen. The preview keeps your order.',
+					'runline'
+				) }
+				checked={ !! settings.shuffle }
+				onChange={ ( shuffle ) => set( { shuffle } ) }
 				__nextHasNoMarginBottom
 			/>
 			<p className="runline-help">
@@ -1983,6 +2037,7 @@ function AbSection( { settings, set, previewB, setPreviewB } ) {
 						items={ ab.items }
 						onChange={ ( items ) => setAb( { items } ) }
 						max={ config.maxItems }
+						oneByOne={ ONE_BY_ONE.includes( settings.mode ) }
 					/>
 					<p className="runline-help">
 						{ __(

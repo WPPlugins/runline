@@ -44,4 +44,4 @@ if ( is_dir( $runline_fonts ) ) {
 global $wpdb;
 // Counters of the signup and statistics limits (they expire by themselves within a day; removed here at once).
 $wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE option_name LIKE %s OR option_name LIKE %s', $wpdb->options, $wpdb->esc_like( '_transient_runline_' ) . '%', $wpdb->esc_like( '_transient_timeout_runline_' ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}runline_stats, {$wpdb->prefix}runline_subscribers" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.DirectDatabaseQuery.SchemaChange -- removing the plugin's own table on uninstall.
+$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}runline_stats, {$wpdb->prefix}runline_item_stats, {$wpdb->prefix}runline_subscribers" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.DirectDatabaseQuery.SchemaChange -- removing the plugin's own table on uninstall.

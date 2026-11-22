@@ -1106,3 +1106,45 @@
 .runline-hint .components-button {
 	margin-left: auto;
 }
+
+/* Statistics: clicks of each message. */
+.runline-item-clicks {
+	max-width: 760px;
+	margin-bottom: 8px;
+	table-layout: fixed;
+}
+
+.runline-item-clicks th:nth-last-child(2),
+.runline-item-clicks__num {
+	width: 70px;
+	text-align: right;
+}
+
+.runline-item-clicks th:last-child,
+.runline-item-clicks__bar {
+	width: 25%;
+}
+
+.runline-item-clicks__text {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.runline-item-clicks__bar i {
+	display: block;
+	min-width: 2px;
+	height: 10px;
+	margin-top: 4px;
+	border-radius: 5px;
+	background: var(--wp-admin-theme-color, #3858e9);
+}
+
+/* Own colours, devices and seconds of a message. */
+.runline-item__extras {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+	gap: 8px 12px;
+	align-items: end;
+	padding: 8px 0 2px;
+}

@@ -18,6 +18,7 @@ const RUNLINE_LOOK_KEYS = array( 'bg', 'bg2', 'bg_angle', 'color', 'link_color',
 function runline_design_categories() {
 	return array(
 		'shop'      => __( 'Shop & sales', 'runline' ),
+		'carousel'  => __( 'Carousels with arrows', 'runline' ),
 		'marketing' => __( 'Coupons & signups', 'runline' ),
 		'reviews'   => __( 'Reviews & trust', 'runline' ),
 		'holidays'  => __( 'Holidays', 'runline' ),
@@ -435,7 +436,7 @@ function runline_designs() {
 		),
 	);
 
-	$designs  = array_merge( $designs, runline_more_designs(), runline_extra_designs(), runline_designs_2026(), runline_designs_features() );
+	$designs  = array_merge( $designs, runline_more_designs(), runline_extra_designs(), runline_designs_2026(), runline_designs_features(), runline_designs_carousel() );
 	$defaults = runline_default_settings();
 	foreach ( $designs as &$design ) {
 		$design['settings'] = runline_sanitize_settings( array_merge( $defaults, array( 'label' => '' ), $design['settings'] ) );

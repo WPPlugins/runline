@@ -83,10 +83,11 @@ class Runline_Elementor_Widget extends \Elementor\Widget_Base {
 			array(
 				'type'            => \Elementor\Controls_Manager::RAW_HTML,
 				'raw'             => sprintf(
-					'%1$s <a href="%2$s" target="_blank">%3$s</a>',
+					'%1$s <a class="runline-edit-link" href="%2$s" data-base="%2$s" data-edit="%4$s" data-list="%3$s" target="_blank">%3$s</a>',
 					esc_html__( 'Texts, colours and speed are set in Runline.', 'runline' ),
 					esc_url( admin_url( 'admin.php?page=runline' ) ),
-					esc_html__( 'Open Runline', 'runline' )
+					esc_html__( 'Open Runline', 'runline' ),
+					esc_attr__( 'Edit this bar in Runline', 'runline' )
 				),
 				'content_classes' => 'elementor-descriptor',
 			)

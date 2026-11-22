@@ -6,11 +6,19 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'RUNLINE_DB_VERSION', '3' ); // 3 = subscribers: retry, tries, consent (1.2.1).
+define( 'RUNLINE_DB_VERSION', '4' ); // 3 = subscribers: retry, tries, consent (1.2.1); 4 = clicks of each message (1.3.0).
 
 function runline_stats_table() {
 	global $wpdb;
 	return $wpdb->prefix . 'runline_stats';
+}
+
+/**
+ * Clicks of each message per day: the message is its key (runline_item_key(): text and link).
+ */
+function runline_item_stats_table() {
+	global $wpdb;
+	return $wpdb->prefix . 'runline_item_stats';
 }
 
 /**
@@ -29,6 +37,17 @@ function runline_stats_install() {
 			views int(10) unsigned NOT NULL DEFAULT 0,
 			clicks int(10) unsigned NOT NULL DEFAULT 0,
 			PRIMARY KEY  (bar_id,day,variant)
+		) {$charset};"
+	);
+	$items = runline_item_stats_table();
+	dbDelta(
+		"CREATE TABLE {$items} (
+			bar_id bigint(20) unsigned NOT NULL,
+			day date NOT NULL,
+			item char(8) NOT NULL,
+			variant char(1) NOT NULL DEFAULT 'a',
+			clicks int(10) unsigned NOT NULL DEFAULT 0,
+			PRIMARY KEY  (bar_id,day,item,variant)
 		) {$charset};"
 	);
 	do_action( 'runline_install' );
@@ -75,6 +94,97 @@ function runline_stats_add( $bar_id, $type, $variant = 'a' ) {
 }
 
 /**
+ * Adds a click of one message.
+ *
+ * @param int    $bar_id  Bar ID.
+ * @param string $item    Key of the message (8 hex characters).
+ * @param string $variant "a" or "b".
+ */
+function runline_stats_add_item( $bar_id, $item, $variant = 'a' ) {
+	global $wpdb;
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- a counter; nothing to cache.
+	$wpdb->query(
+		$wpdb->prepare(
+			'INSERT INTO %i (bar_id, day, item, variant, clicks) VALUES (%d, %s, %s, %s, 1) ON DUPLICATE KEY UPDATE clicks = clicks + 1',
+			runline_item_stats_table(),
+			$bar_id,
+			current_time( 'Y-m-d' ),
+			$item,
+			'b' === $variant ? 'b' : 'a'
+		)
+	);
+}
+
+/**
+ * The messages a bar shows now (A and B), key => [ text, variant ].
+ *
+ * @param int $bar_id Bar ID.
+ */
+function runline_stats_item_keys( $bar_id ) {
+	$settings = runline_get_settings( $bar_id );
+	$keys     = array();
+	$lists    = array(
+		'a' => runline_items( $settings ),
+		'b' => runline_ab_active( $settings ) ? $settings['ab']['items'] : array(),
+	);
+	foreach ( $lists as $variant => $items ) {
+		foreach ( $items as $item ) {
+			$key = runline_item_key( $item );
+			if ( ! isset( $keys[ $key ] ) ) {
+				$text         = trim( wp_strip_all_tags( isset( $item['text'] ) ? (string) $item['text'] : '' ) );
+				$keys[ $key ] = array( '' !== $text ? $text : ( isset( $item['author'] ) ? (string) $item['author'] : '' ), $variant );
+			}
+		}
+	}
+	return $keys;
+}
+
+/**
+ * Clicks of each message of a bar in the last days: { messages: [ { text, variant, clicks } ], other: clicks of
+ * messages the bar does not have any more }. Most clicked first.
+ *
+ * @param int $bar_id Bar ID.
+ * @param int $days   Number of days, today included.
+ */
+function runline_stats_items( $bar_id, $days = 30 ) {
+	global $wpdb;
+	$from  = gmdate( 'Y-m-d', strtotime( current_time( 'Y-m-d' ) ) - ( $days - 1 ) * DAY_IN_SECONDS );
+	$rows  = $wpdb->get_results( $wpdb->prepare( 'SELECT item, variant, SUM(clicks) AS clicks FROM %i WHERE bar_id = %d AND day >= %s GROUP BY item, variant', runline_item_stats_table(), $bar_id, $from ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- statistics of the admin screen.
+	$keys  = runline_stats_item_keys( $bar_id );
+	$list  = array();
+	$other = 0;
+	foreach ( $keys as $key => $info ) {
+		$list[ $key . $info[1] ] = array(
+			'text'    => $info[0],
+			'variant' => $info[1],
+			'clicks'  => 0,
+		);
+	}
+	foreach ( (array) $rows as $row ) {
+		$id = $row['item'] . $row['variant'];
+		if ( isset( $list[ $id ] ) ) {
+			$list[ $id ]['clicks'] += (int) $row['clicks'];
+		} elseif ( isset( $keys[ $row['item'] ] ) ) {
+			// The same text in the other variant.
+			$list[ $row['item'] . $keys[ $row['item'] ][1] ]['clicks'] += (int) $row['clicks'];
+		} else {
+			$other += (int) $row['clicks'];
+		}
+	}
+	$list = array_values( $list );
+	usort(
+		$list,
+		function ( $a, $b ) {
+			return $b['clicks'] - $a['clicks'];
+		}
+	);
+	return array(
+		'messages' => $list,
+		'other'    => $other,
+	);
+}
+
+/**
  * Statistics of one bar for the last days: { days: [ { day, views, clicks } ], variants: { a: {…}, b: {…} } }.
  *
  * @param int $bar_id Bar ID.
@@ -114,6 +224,7 @@ function runline_stats_get( $bar_id, $days = 30 ) {
 	return array(
 		'days'     => array_values( $by_day ),
 		'variants' => $variants,
+		'items'    => runline_stats_items( $bar_id, $days ),
 	);
 }
 
@@ -141,6 +252,8 @@ function runline_stats_reset( $bar_id ) {
 	global $wpdb;
 	// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- deleting rows of our table.
 	$wpdb->delete( runline_stats_table(), array( 'bar_id' => (int) $bar_id ), array( '%d' ) );
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- deleting rows of our table.
+	$wpdb->delete( runline_item_stats_table(), array( 'bar_id' => (int) $bar_id ), array( '%d' ) );
 }
 
 add_action(
@@ -271,7 +384,13 @@ function runline_rest_track( WP_REST_Request $request ) {
 		}
 		$seen[ $bar ] = true;
 		if ( runline_track_allowed( $state, $bar, (string) $request['type'], $now ) ) {
-			runline_stats_add( $bar, (string) $request['type'], isset( $item['variant'] ) ? (string) $item['variant'] : 'a' );
+			$variant = isset( $item['variant'] ) ? (string) $item['variant'] : 'a';
+			runline_stats_add( $bar, (string) $request['type'], $variant );
+			// The clicked message, when it is one of the bar's messages now.
+			$clicked = 'click' === $request['type'] ? (string) $request['item'] : '';
+			if ( '' !== $clicked && isset( runline_stats_item_keys( $bar )[ $clicked ] ) ) {
+				runline_stats_add_item( $bar, $clicked, $variant );
+			}
 		}
 	}
 	set_transient( $key, $state, DAY_IN_SECONDS );
@@ -304,6 +423,10 @@ add_action(
 						'type'    => 'string',
 						'enum'    => array( 'a', 'b' ),
 						'default' => 'a',
+					),
+					'item'    => array(
+						'type'    => 'string',
+						'pattern' => '^[a-f0-9]{8}$',
 					),
 					'bars'    => array(
 						'type'     => 'array',

@@ -12,6 +12,7 @@ import {
 	Dropdown,
 	TextControl,
 	CheckboxControl,
+	SelectControl,
 } from '@wordpress/components';
 
 const EMOJI = [
@@ -304,9 +305,18 @@ export function ImagePicker( { value, onChange } ) {
 /**
  * The messages of the bar: add, remove, drag or move up/down.
  */
-export function ItemsEditor( { items, onChange, max } ) {
+export function ItemsEditor( { items, onChange, max, oneByOne } ) {
 	const [ dragging, setDragging ] = useState( null );
 	const [ dated, setDated ] = useState( [] );
+	const [ styled, setStyled ] = useState( [] );
+	const toggle = ( list, setList, index ) =>
+		setList(
+			list.includes( index )
+				? list.filter( ( i ) => i !== index )
+				: [ ...list, index ]
+		);
+	const hasExtras = ( item ) =>
+		!! ( item.bg || item.color || item.device || item.duration );
 	const [ over, setOver ] = useState( null );
 	const listId = useId( 'runline-items' );
 	const update = ( index, changes ) =>
@@ -499,8 +509,109 @@ export function ItemsEditor( { items, onChange, max } ) {
 									/>
 								</div>
 							) }
+							{ ( hasExtras( item ) ||
+								styled.includes( index ) ) && (
+								<div className="runline-item__extras">
+									<ColorField
+										label={ __( 'Background', 'runline' ) }
+										value={ item.bg || '' }
+										onChange={ ( bg ) =>
+											update( index, { bg } )
+										}
+										allowEmpty
+										emptyLabel={ __(
+											'Like the bar',
+											'runline'
+										) }
+									/>
+									<ColorField
+										label={ __( 'Text', 'runline' ) }
+										value={ item.color || '' }
+										onChange={ ( color ) =>
+											update( index, { color } )
+										}
+										allowEmpty
+										emptyLabel={ __(
+											'Like the bar',
+											'runline'
+										) }
+									/>
+									<SelectControl
+										label={ __( 'Show on', 'runline' ) }
+										value={ item.device || '' }
+										options={ [
+											{
+												value: '',
+												label: __(
+													'All devices',
+													'runline'
+												),
+											},
+											{
+												value: 'mobile',
+												label: __(
+													'Phones only',
+													'runline'
+												),
+											},
+											{
+												value: 'desktop',
+												label: __(
+													'Computers and tablets only',
+													'runline'
+												),
+											},
+										] }
+										onChange={ ( device ) =>
+											update( index, { device } )
+										}
+										__nextHasNoMarginBottom
+									/>
+									{ oneByOne && (
+										<TextControl
+											type="number"
+											min={ 2 }
+											max={ 60 }
+											label={ __(
+												'Seconds (empty = like the bar)',
+												'runline'
+											) }
+											value={ item.duration || '' }
+											onChange={ ( v ) =>
+												update( index, {
+													duration: v
+														? Math.min(
+																60,
+																Math.max(
+																	0,
+																	parseInt(
+																		v,
+																		10
+																	) || 0
+																)
+															)
+														: '',
+												} )
+											}
+											__nextHasNoMarginBottom
+										/>
+									) }
+								</div>
+							) }
 						</div>
 						<div className="runline-item__actions">
+							<Button
+								size="small"
+								icon="admin-appearance"
+								label={ __(
+									'Colours, devices and seconds of this message',
+									'runline'
+								) }
+								isPressed={ hasExtras( item ) }
+								onClick={ () =>
+									toggle( styled, setStyled, index )
+								}
+							/>
 							<Button
 								size="small"
 								icon="calendar-alt"

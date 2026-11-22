@@ -9,6 +9,7 @@ import { Button } from '@wordpress/components';
 import { renderBar } from './render';
 import { config, fromServer } from './api';
 import { loadGoogleFont } from './fonts';
+import { barLabels } from './bar-labels';
 
 export function designById( id ) {
 	return ( config.designs || [] ).find( ( design ) => design.id === id );
@@ -53,6 +54,7 @@ export default function Gallery( { mode, onPick } ) {
 			maxItems: config.maxItems,
 			announcements: design.name,
 			close: __( 'Close', 'runline' ),
+			labels: barLabels(),
 			tzOffset: config.tzOffset,
 			daysFormat: config.daysFormat,
 			vars: config.vars,

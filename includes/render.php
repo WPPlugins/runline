@@ -169,6 +169,14 @@ function runline_render_bar( $post_id, $settings, $place, $gate = null ) {
 	if ( 'cards' === $settings['style'] ) {
 		$classes[] = 'runline--cards';
 	}
+	$one    = runline_one_by_one( $settings['mode'] );
+	$arrows = $one && $settings['arrows'];
+	if ( $one ) {
+		$classes[] = 'runline--one';
+	}
+	if ( $arrows ) {
+		$classes[] = 'runline--arrows';
+	}
 	if ( 'none' !== $settings['shadow'] ) {
 		$classes[] = 'runline--shadow-' . $settings['shadow'];
 	}
@@ -273,14 +281,16 @@ function runline_render_bar( $post_id, $settings, $place, $gate = null ) {
 			'{open_now}'           => runline_open_span( $settings['hours'] ),
 		)
 	);
-	$group     = runline_render_group( $items, $settings['separator'], false, $text_vars );
-	$copy      = runline_render_group( $items, $settings['separator'], true, $text_vars );
-	$track_b   = '';
+	// Keys of the messages for the clicks of each message (site only, with the statistics on).
+	$keys    = ! $preview && $post_id && runline_stats_on();
+	$group   = runline_render_group( $items, $settings['separator'], false, $text_vars, $keys );
+	$copy    = runline_render_group( $items, $settings['separator'], true, $text_vars, $keys );
+	$track_b = '';
 	if ( runline_ab_active( $settings ) ) {
 		// Variant B of the A/B test: the checker (gate.js) keeps one of the two strips for each visitor.
 		$track_b = '<div class="runline__track" data-variant="b">'
-			. runline_render_group( $settings['ab']['items'], $settings['separator'], false, $text_vars )
-			. runline_render_group( $settings['ab']['items'], $settings['separator'], true, $text_vars ) . '</div>';
+			. runline_render_group( $settings['ab']['items'], $settings['separator'], false, $text_vars, $keys )
+			. runline_render_group( $settings['ab']['items'], $settings['separator'], true, $text_vars, $keys ) . '</div>';
 	}
 
 	$gate_config = $preview ? null : runline_gate_config( $key, $settings, (array) $gate, $end );
@@ -293,7 +303,7 @@ function runline_render_bar( $post_id, $settings, $place, $gate = null ) {
 	}
 
 	$html .= sprintf(
-		'<div id="%1$s" class="%2$s" style="%3$s" data-speed="%4$d" data-speed-m="%5$d" data-interval="%9$d" data-key="%6$s" role="region" aria-label="%7$s"%8$s>',
+		'<div id="%1$s" class="%2$s" style="%3$s" data-speed="%4$d" data-speed-m="%5$d" data-interval="%9$d"%10$s data-key="%6$s" role="region" aria-label="%7$s"%8$s>',
 		esc_attr( $id ),
 		esc_attr( implode( ' ', $classes ) ),
 		esc_attr( $style ),
@@ -308,7 +318,8 @@ function runline_render_bar( $post_id, $settings, $place, $gate = null ) {
 		. ( ! $preview && $post_id && runline_options()['analytics'] ? ' data-ga="' . (int) $post_id . '"' : '' )
 		. ( ! $preview && runline_uses_var( $settings, array( '{cart_total}', '{cart_count}' ) ) && class_exists( 'WooCommerce' ) ? ' data-cart="' . esc_url( rest_url( 'wc/store/v1/cart' ) ) . '"' : '' )
 		. ( ! $preview && runline_uses_var( $settings, array( '{visitor_country}' ) ) ? ' data-country="' . esc_url( rest_url( RUNLINE_REST_NS . '/country' ) ) . '"' : '' ),
-		(int) $settings['interval']
+		(int) $settings['interval'],
+		$settings['shuffle'] ? ' data-shuffle="1"' : ''
 	);
 	if ( '' !== $settings['label'] ) {
 		$html .= '<div class="runline__label">' . esc_html( $settings['label'] ) . '</div>';
@@ -325,7 +336,9 @@ function runline_render_bar( $post_id, $settings, $place, $gate = null ) {
 	if ( $ship ) {
 		$html .= $ship['block'];
 	}
-	$html .= '<div class="runline__viewport"><div class="runline__track">' . $group . $copy . '</div>' . $track_b . '</div>';
+	$html .= ( $arrows ? runline_arrow_html( 'prev' ) : '' )
+		. '<div class="runline__viewport"><div class="runline__track">' . $group . $copy . '</div>' . $track_b . '</div>'
+		. ( $arrows ? runline_arrow_html( 'next' ) : '' );
 	if ( $crowded && 'stack' === $settings['mobile_layout'] ) {
 		// On phones the form, the button and the coupon go to a second row after this break.
 		$html .= '<span class="runline__break" aria-hidden="true"></span>';
@@ -346,8 +359,15 @@ function runline_render_bar( $post_id, $settings, $place, $gate = null ) {
 		$html .= '<a class="runline__button' . ( $button['pulse'] ? ' runline__button--pulse' : '' ) . '" href="' . esc_url( $button['url'] ) . '"' . ( $button['new_tab'] ? ' target="_blank" rel="noopener"' : '' ) . '>' . esc_html( $button['text'] ) . '</a>';
 	}
 	$html .= runline_contact_html( $settings['contact'] );
+	if ( $settings['pause_button'] && 'static' !== $settings['mode'] ) {
+		$html .= runline_pause_html();
+	}
 	if ( $ship && $settings['shipping']['progress'] ) {
 		$html .= '<span class="runline__progress" aria-hidden="true"><i style="width:' . esc_attr( $ship['percent'] ) . '%"></i></span>';
+	}
+	if ( $one && $settings['timer_line'] ) {
+		// Fills up while a message is shown (runline.js).
+		$html .= '<span class="runline__timer" aria-hidden="true"><i></i></span>';
 	}
 	if ( $settings['closable'] ) {
 		$html .= '<button type="button" class="runline__close" aria-label="' . esc_attr__( 'Close', 'runline' ) . '"><span aria-hidden="true">&times;</span></button>';
@@ -371,6 +391,27 @@ function runline_render_bar( $post_id, $settings, $place, $gate = null ) {
 	}
 
 	return apply_filters( 'runline_bar_html', $html, $post_id, $settings, $place );
+}
+
+/**
+ * An arrow of the one by one modes: "prev" or "next". The same in render.js (arrowHtml).
+ *
+ * @param string $side prev | next.
+ */
+function runline_arrow_html( $side ) {
+	$label = 'prev' === $side ? __( 'Previous message', 'runline' ) : __( 'Next message', 'runline' );
+	$path  = 'prev' === $side ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7';
+	return '<button type="button" class="runline__arrow runline__arrow--' . $side . '" aria-label="' . esc_attr( $label ) . '">'
+		. '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="' . $path . '"/></svg></button>';
+}
+
+/**
+ * The pause button: stops and starts the moving text (pressed = stopped). The same in render.js (pauseHtml).
+ */
+function runline_pause_html() {
+	return '<button type="button" class="runline__pause" aria-pressed="false" aria-label="' . esc_attr__( 'Pause', 'runline' ) . '">'
+		. '<svg class="runline__ico-pause" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>'
+		. '<svg class="runline__ico-play" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></button>';
 }
 
 /**
@@ -507,9 +548,10 @@ function runline_uses_var( $settings, $vars ) {
  * @param string $separator Separator between items.
  * @param bool   $copy      A copy for the loop.
  * @param array  $vars      Text variables: "{name}" => HTML.
+ * @param bool   $keys      Add the key of each message (clicks of each message).
  * @return string
  */
-function runline_render_group( $items, $separator, $copy, $vars = array() ) {
+function runline_render_group( $items, $separator, $copy, $vars = array(), $keys = false ) {
 	$html = $copy ? '<ul class="runline__group" aria-hidden="true">' : '<ul class="runline__group">';
 	foreach ( $items as $item ) {
 		$inner = '';
@@ -535,10 +577,26 @@ function runline_render_group( $items, $separator, $copy, $vars = array() ) {
 		if ( ! empty( $item['author'] ) ) {
 			$text = '<span class="runline__body">' . $text . '<span class="runline__author">' . esc_html( $item['author'] ) . '</span></span>';
 		}
-		$dates = ( ! empty( $item['from'] ) ? ' data-from="' . esc_attr( $item['from'] ) . '"' : '' ) . ( ! empty( $item['to'] ) ? ' data-to="' . esc_attr( $item['to'] ) . '"' : '' );
-		$html .= '<li class="runline__item"' . $dates . '>' . $inner . $text . '</li>';
+		$only  = ! empty( $item['device'] ) && in_array( $item['device'], array( 'mobile', 'desktop' ), true ) ? ' runline__only-' . $item['device'] : '';
+		$class = 'runline__item' . $only;
+		$style = '';
+		foreach ( array( array( 'bg', '--rl-ibg' ), array( 'color', '--rl-icolor' ) ) as $part ) {
+			$color = ! empty( $item[ $part[0] ] ) ? sanitize_hex_color( $item[ $part[0] ] ) : '';
+			if ( $color ) {
+				$style .= $part[1] . ':' . $color . ';';
+			}
+		}
+		if ( '' !== $style ) {
+			$class .= ' runline__item--color';
+		}
+		$attrs = ' class="' . $class . '"' . ( '' !== $style ? ' style="' . esc_attr( $style ) . '"' : '' )
+			. ( ! empty( $item['duration'] ) && (int) $item['duration'] > 0 ? ' data-dur="' . min( 60, max( 2, (int) $item['duration'] ) ) . '"' : '' )
+			. ( ! empty( $item['from'] ) ? ' data-from="' . esc_attr( $item['from'] ) . '"' : '' )
+			. ( ! empty( $item['to'] ) ? ' data-to="' . esc_attr( $item['to'] ) . '"' : '' )
+			. ( $keys ? ' data-i="' . runline_item_key( $item ) . '"' : '' );
+		$html .= '<li' . $attrs . '>' . $inner . $text . '</li>';
 		if ( '' !== $separator ) {
-			$html .= '<li class="runline__sep" aria-hidden="true">' . esc_html( $separator ) . '</li>';
+			$html .= '<li class="runline__sep' . $only . '" aria-hidden="true">' . esc_html( $separator ) . '</li>';
 		}
 	}
 	return $html . '</ul>';

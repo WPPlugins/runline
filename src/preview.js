@@ -7,6 +7,7 @@ import { __ } from '@wordpress/i18n';
 import { Button } from '@wordpress/components';
 import { renderBar } from './render';
 import { config } from './api';
+import { barLabels } from './bar-labels';
 
 function Lines() {
 	return (
@@ -31,6 +32,7 @@ export default function Preview( { settings, extra = {} } ) {
 				maxItems: config.maxItems,
 				announcements: __( 'Announcements', 'runline' ),
 				close: __( 'Close', 'runline' ),
+				labels: barLabels(),
 				call: __( 'Call', 'runline' ),
 				yourCountry: __( 'your country', 'runline' ),
 				tzOffset: config.tzOffset,

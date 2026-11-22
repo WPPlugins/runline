@@ -1,20 +1,22 @@
 === Runline – Marquee, News Ticker & Announcement Bar ===
 Contributors: creonix
-Tags: marquee, news ticker, announcement bar, countdown, scrolling text
+Tags: announcement bar, notification bar, marquee, news ticker, scrolling text
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.1
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-100% free scrolling bar & news ticker: countdowns, e-mail signup, click stats, A/B tests, 100+ designs. No Pro version, nothing locked.
+100% free notification bar, marquee & news ticker: countdown, free shipping bar, signup, click stats, A/B tests. No Pro version.
 
 == Description ==
 
 [//]: # (VIDEO: the YouTube link of wporg-assets/video/runline-overview-1080p.mp4 goes here, on its own line)
 
 Runline adds scrolling text bars to your site in two minutes: free shipping, sales with a countdown, news, opening hours, a new collection — anything your visitors should not miss.
+
+Use it as a **notification bar** or **top bar** above your header, a **sticky bar** that stays while visitors scroll, a **promo bar** with a coupon, a **free shipping bar** with a progress line for WooCommerce, a **carousel** of announcements with arrows, or a **marquee** and **news ticker** right inside a page.
 
 = 100% free. Every feature. =
 
@@ -51,7 +53,10 @@ The timer can stand still on the left or the right while the text moves, or sit 
 * **Messages with their own dates**: "Order before Christmas" shows from December 1 to 20 and disappears by itself, while the other messages keep running.
 * **Images and logos** in messages — make a scrolling **logo strip** of your clients or partners.
 * **Review cards**: a photo, the review and the name ("Anna, Kraków").
-* **Modes**: endless scrolling, one by one (fade, slide up, typewriter), vertical ticker, or still.
+* **Modes**: endless scrolling, one by one (fade, slide up, slide in from the right or left, typewriter), vertical ticker, or still.
+* **Carousel with arrows**: one message at a time slides in from the side, with ‹ › arrows, a swipe on phones and a thin time line until the next message.
+* **Each message its own way**: its own colours (the whole bar takes them), its own seconds, or only on phones / only on computers — a short text for phones, a longer one for computers.
+* **Pause button** for visitors (accessibility) and a **random order** of messages for each visitor.
 * **Automatic messages** from your latest posts, your WooCommerce products (newest, on sale, featured, best selling, or exactly the products you pick — with prices and your own text like "🔥 {product} — only {price}") or any RSS feed. Your own messages can run between them.
 * **Variables** in texts: {date}, {site_name}, {coupon}, {countdown}, {free_shipping_left}, {cart_total}, {cart_count}, {visitor_country}, {open_now} ("Open now" / "Closed now" by your opening hours), and {delivery_date}, {pickup_date} and {places_left} with the free plugin Dayslot.
 * **WPML and Polylang**: the texts of the bars are translated with your multilingual plugin.
@@ -221,6 +226,23 @@ Runline works without any external service. Two optional features connect to one
 * **Google Fonts** — only when you choose a Google font for a bar. Your server downloads the font once from fonts.googleapis.com and fonts.gstatic.com and keeps it in your uploads folder; visitors get it from your site, so no visitor data goes to Google. [Google Fonts terms](https://developers.google.com/fonts/terms), [privacy](https://policies.google.com/privacy).
 
 == Changelog ==
+
+= 1.3.0 =
+Carousel with arrows — and more control over each message.
+
+* New modes: one by one, sliding in from the right or from the left (a carousel).
+* Arrows ‹ › to switch messages by hand, and a swipe on phones. After a click, the next change waits a little longer, so the visitor can read.
+* A thin time line at the bottom of the bar fills up until the next message.
+* Each message can have its own background and text colour. One by one, the whole bar takes the colours of the message shown.
+* Each message can show only on phones or only on computers and tablets — a short text for phones, a longer one for computers.
+* Each message can stay its own number of seconds (one by one modes).
+* Pause button: visitors can stop and start the moving text with a click or the keyboard (accessibility guidelines ask for it when text moves longer than 5 seconds).
+* Random order: each visitor sees the messages in a different order.
+* Statistics: clicks of each message — see which message people click the most.
+* 14 new designs, among them a new category "Carousels with arrows" — 130 designs in all.
+* Elementor: the link under "Which bar" opens the chosen bar in Runline.
+* With "Stop when the mouse is over the bar" switched off, the one by one modes no longer stop under the mouse.
+* Emoji always have the size of the text, also on sites where an optimisation plugin or the theme removed the emoji styles of WordPress (they could show huge and cover the bar). Thanks for the review!
 
 = 1.2.1 =
 Safer e-mail signup and more exact limits against bots.

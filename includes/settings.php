@@ -141,6 +141,12 @@ function runline_default_settings() {
 		),
 		'mode'             => 'marquee',
 		'interval'         => 4,
+		// One by one: arrows to switch messages (and a swipe on phones), a thin line counting the time to the next one.
+		'arrows'           => false,
+		'timer_line'       => false,
+		// A pause button for every moving mode; messages in a random order for each visitor.
+		'pause_button'     => false,
+		'shuffle'          => false,
 		'style'            => 'inline',
 		'image_height'     => 70,
 		'source'           => array(
@@ -290,6 +296,8 @@ function runline_choices( $key ) {
 			'marquee'    => __( 'Scrolling (endless)', 'runline' ),
 			'fade'       => __( 'One by one: fade', 'runline' ),
 			'slide'      => __( 'One by one: slide up', 'runline' ),
+			'slideleft'  => __( 'One by one: slide in from the right', 'runline' ),
+			'slideright' => __( 'One by one: slide in from the left', 'runline' ),
 			'typewriter' => __( 'One by one: typewriter', 'runline' ),
 			'vertical'   => __( 'Vertical ticker', 'runline' ),
 			'static'     => __( 'Still (no motion)', 'runline' ),
@@ -494,6 +502,10 @@ function runline_sanitize_settings( $raw ) {
 		)
 	);
 
+	foreach ( array( 'arrows', 'timer_line', 'pause_button', 'shuffle' ) as $key ) {
+		$out[ $key ] = ! empty( $raw[ $key ] );
+	}
+
 	$out['items'] = runline_sanitize_items( isset( $raw['items'] ) ? $raw['items'] : array() );
 	$ab           = isset( $raw['ab'] ) && is_array( $raw['ab'] ) ? $raw['ab'] : array();
 	$out['ab']    = array(
@@ -593,11 +605,45 @@ function runline_sanitize_items( $raw ) {
 				$items[ count( $items ) - 1 ][ $key ] = $date;
 			}
 		}
+		$last = count( $items ) - 1;
+		// Own colours of this message (empty = the colours of the bar).
+		foreach ( array( 'bg', 'color' ) as $key ) {
+			$color = isset( $item[ $key ] ) ? sanitize_hex_color( (string) $item[ $key ] ) : '';
+			if ( $color ) {
+				$items[ $last ][ $key ] = $color;
+			}
+		}
+		// Only on phones or only on computers and tablets (none = everywhere).
+		if ( isset( $item['device'] ) && in_array( $item['device'], array( 'mobile', 'desktop' ), true ) ) {
+			$items[ $last ]['device'] = $item['device'];
+		}
+		// Seconds of this message in the one by one modes (none = the seconds of the bar).
+		if ( isset( $item['duration'] ) && is_numeric( $item['duration'] ) && (int) $item['duration'] > 0 ) {
+			$items[ $last ]['duration'] = min( 60, max( 2, (int) $item['duration'] ) );
+		}
 		if ( count( $items ) >= runline_max_items() ) {
 			break;
 		}
 	}
 	return $items;
+}
+
+/**
+ * Whether a mode shows one message at a time.
+ *
+ * @param string $mode Mode.
+ */
+function runline_one_by_one( $mode ) {
+	return in_array( $mode, array( 'fade', 'slide', 'typewriter', 'slideleft', 'slideright' ), true );
+}
+
+/**
+ * A short key of a message (its text and link) for the clicks of each message.
+ *
+ * @param array $item Message.
+ */
+function runline_item_key( $item ) {
+	return substr( md5( ( isset( $item['text'] ) ? (string) $item['text'] : '' ) . '|' . ( isset( $item['url'] ) ? (string) $item['url'] : '' ) ), 0, 8 );
 }
 
 /**

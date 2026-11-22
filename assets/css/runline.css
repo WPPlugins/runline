@@ -168,6 +168,31 @@
 	font-style: normal;
 }
 
+/* Emoji that WordPress swaps for images (browsers without emoji): always the size of the text, even when an
+   optimisation plugin or the theme removed the WordPress emoji CSS or styles every image. */
+.runline img.emoji,
+.runline img.wp-smiley {
+	display: inline !important;
+	width: 1em !important;
+	min-width: 0 !important;
+	max-width: none !important;
+	height: 1em !important;
+	margin: 0 0.07em !important;
+	padding: 0 !important;
+	border: 0 !important;
+	vertical-align: -0.1em !important;
+	background: none !important;
+	box-shadow: none !important;
+	opacity: 1 !important;
+	visibility: visible !important;
+}
+
+/* The button is a flex box: the space next to an emoji image would disappear. */
+.runline .runline__button img.emoji,
+.runline .runline__copy img.emoji {
+	margin: 0 0.3em !important;
+}
+
 .runline a {
 	color: var(--rl-link);
 	text-decoration: none;
@@ -765,37 +790,28 @@
 
 /* One by one (fade, slide up, typewriter) — and visitors who asked for less motion. Without JavaScript: the first
    message stays. */
-.runline--mode-fade .runline__track,
-.runline--mode-slide .runline__track,
-.runline--mode-typewriter .runline__track,
+.runline--one .runline__track,
 .runline--cycle .runline__track {
 	width: 100%;
 	animation: none;
 }
 
-.runline--mode-fade .runline__group,
-.runline--mode-slide .runline__group,
-.runline--mode-typewriter .runline__group,
+.runline--one .runline__group,
 .runline--cycle .runline__group {
+	position: relative;
 	flex: 1 1 auto;
 	justify-content: center;
 }
 
-.runline--mode-fade .runline__group[aria-hidden],
-.runline--mode-slide .runline__group[aria-hidden],
-.runline--mode-typewriter .runline__group[aria-hidden],
+.runline--one .runline__group[aria-hidden],
 .runline--cycle .runline__group[aria-hidden],
-.runline--mode-fade .runline__sep,
-.runline--mode-slide .runline__sep,
-.runline--mode-typewriter .runline__sep,
+.runline--one .runline__sep,
 .runline--cycle .runline__sep,
 .runline--cycle .runline__item {
 	display: none;
 }
 
-.runline--mode-fade:not(.runline--cycle) .runline__item:not(:first-child),
-.runline--mode-slide:not(.runline--cycle) .runline__item:not(:first-child),
-.runline--mode-typewriter:not(.runline--cycle) .runline__item:not(:first-child) {
+.runline--one:not(.runline--cycle) .runline__item:not(:first-child) {
 	display: none;
 }
 
@@ -850,10 +866,204 @@
 }
 
 
+/* Slide in from the right / from the left: the new message comes in from one side, the old one leaves on the
+   other (runline.js sets --rl-x: the width of the place, minus for the other side). */
+.runline--mode-slideleft .runline__item.is-in,
+.runline--mode-slideright .runline__item.is-in {
+	animation: runline-side-in 0.5s ease both;
+}
+
+.runline--cycle .runline__item.is-out {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	animation: runline-side-out 0.5s ease both;
+	pointer-events: none;
+}
+
+@keyframes runline-side-in {
+	from {
+		transform: translate3d(var(--rl-x, 100%), 0, 0);
+	}
+
+	to {
+		transform: none;
+	}
+}
+
+@keyframes runline-side-out {
+	from {
+		transform: none;
+	}
+
+	to {
+		transform: translate3d(calc(var(--rl-x, 100%) * -1), 0, 0);
+	}
+}
+
+/* Messages with their own colours: a coloured part of the moving strip; one by one, the whole bar takes them. */
+.runline .runline__item--color {
+	align-self: stretch;
+	padding: 0 0.8em;
+	background: var(--rl-ibg, transparent);
+	color: var(--rl-icolor, inherit);
+}
+
+.runline .runline__item--color a {
+	color: var(--rl-icolor, var(--rl-link));
+}
+
+.runline--one .runline__item--color,
+.runline--cycle .runline__item--color {
+	align-self: center;
+	padding: 0;
+	background: none;
+}
+
+.runline.runline--tint-bg {
+	background: var(--rl-tbg);
+}
+
+.runline.runline--tint-color {
+	color: var(--rl-tcolor);
+}
+
+.runline--tint-color a,
+.runline--tint-color .runline__arrow,
+.runline--tint-color .runline__pause,
+.runline--tint-color .runline__close {
+	color: var(--rl-tcolor);
+}
+
+.runline--cycle {
+	transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Only on phones / only on computers and tablets (the editor preview follows its phone / computer switch). */
+@media (max-width: 767px) {
+	.runline:not(.runline--preview) .runline__only-desktop {
+		display: none !important;
+	}
+}
+
+@media (min-width: 768px) {
+	.runline:not(.runline--preview) .runline__only-mobile {
+		display: none !important;
+	}
+}
+
+.runline-preview--phone .runline--preview .runline__only-desktop,
+.runline-sketch:not(.runline-preview--phone) .runline--preview .runline__only-mobile {
+	display: none !important;
+}
+
+/* Arrows of the one by one modes and the pause button. */
+.runline .runline__arrow,
+.runline .runline__pause {
+	all: unset;
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: min(var(--rl-h), 40px);
+	min-width: 28px;
+	color: var(--rl-color);
+	cursor: pointer;
+	opacity: 0.8;
+}
+
+.runline .runline__arrow:hover,
+.runline .runline__pause:hover {
+	opacity: 1;
+}
+
+.runline .runline__arrow:focus-visible,
+.runline .runline__pause:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: -4px;
+}
+
+/* Until runline.js runs (and with a single message) the arrows keep their place but do nothing. */
+.runline--arrows:not(.runline--cycle) .runline__arrow,
+.runline--single .runline__arrow {
+	visibility: hidden;
+}
+
+.runline:dir(rtl) .runline__arrow svg {
+	transform: scaleX(-1);
+}
+
+.runline__pause .runline__ico-play,
+.runline__pause[aria-pressed="true"] .runline__ico-pause {
+	display: none;
+}
+
+.runline__pause[aria-pressed="true"] .runline__ico-play {
+	display: block;
+}
+
+.runline--arrows .runline__viewport,
+.runline--one.runline--cycle .runline__viewport {
+	touch-action: pan-y;
+}
+
+/* A swipe on a touch screen switches the message: it does not select the text. */
+@media (pointer: coarse) {
+	.runline--one.runline--cycle .runline__viewport {
+		-webkit-user-select: none;
+		user-select: none;
+	}
+}
+
+/* The time line of the one by one modes: fills up until the next message. */
+.runline__timer {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	z-index: 2;
+	height: 3px;
+	pointer-events: none;
+}
+
+.runline__progress ~ .runline__timer {
+	top: 0;
+	bottom: auto;
+}
+
+.runline__timer i {
+	display: block;
+	height: 100%;
+	background: currentColor;
+	opacity: 0.55;
+	transform: scaleX(0);
+	transform-origin: left center;
+	transition: transform 0.1s linear;
+}
+
+.runline:dir(rtl) .runline__timer i {
+	transform-origin: right center;
+}
+
+.runline--single .runline__timer {
+	display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.runline__track,
-	.runline__item.is-in {
+	.runline__item.is-in,
+	.runline--cycle .runline__item.is-out {
 		animation: none;
+	}
+
+	.runline--cycle .runline__item.is-out,
+	.runline__timer {
+		display: none;
 	}
 }
 

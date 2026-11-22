@@ -40,15 +40,22 @@ export function fromServer( settings ) {
  * Editor state → what is saved (and compared to see unsaved changes).
  */
 export function toServer( settings ) {
+	// Own colours, devices and seconds of a message are kept only when set (like the site saves them).
+	const clean = ( { _key, ...item } ) => {
+		[ 'bg', 'color', 'device', 'duration' ].forEach( ( key ) => {
+			if ( ! item[ key ] ) {
+				delete item[ key ];
+			}
+		} );
+		return item;
+	};
 	return {
 		...settings,
-		items: settings.items.map( ( { _key, ...item } ) => item ),
+		items: settings.items.map( clean ),
 		ab: settings.ab
 			? {
 					...settings.ab,
-					items: ( settings.ab.items || [] ).map(
-						( { _key, ...item } ) => item
-					),
+					items: ( settings.ab.items || [] ).map( clean ),
 				}
 			: settings.ab,
 	};

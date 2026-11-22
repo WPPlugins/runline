@@ -4,6 +4,7 @@
  * No imports: the test loads this file in Node.
  */
 
+const HEX = /^#([0-9a-fA-F]{3}){1,2}$/;
 const ALLOWED_TAGS = [ 'strong', 'b', 'em', 'i', 'u', 's', 'br', 'span' ];
 const SAFE_SCHEMES = [
 	'http',
@@ -419,20 +420,79 @@ function group( items, separator, copy, vars ) {
 		}
 		const date = ( v ) =>
 			/^\d{4}-\d{2}-\d{2}$/.test( v || '' ) ? v : '';
-		const dates =
+		const only = [ 'mobile', 'desktop' ].includes( item.device )
+			? ' runline__only-' + item.device
+			: '';
+		let style = '';
+		[
+			[ 'bg', '--rl-ibg' ],
+			[ 'color', '--rl-icolor' ],
+		].forEach( ( [ key, name ] ) => {
+			if ( HEX.test( item[ key ] || '' ) ) {
+				style += name + ':' + item[ key ] + ';';
+			}
+		} );
+		const dur = parseInt( item.duration, 10 );
+		const attrs =
+			' class="runline__item' +
+			only +
+			( '' !== style ? ' runline__item--color' : '' ) +
+			'"' +
+			( '' !== style ? ' style="' + esc( style ) + '"' : '' ) +
+			( dur > 0
+				? ' data-dur="' + Math.min( 60, Math.max( 2, dur ) ) + '"'
+				: '' ) +
 			( date( item.from ) ? ' data-from="' + item.from + '"' : '' ) +
 			( date( item.to ) ? ' data-to="' + item.to + '"' : '' );
-		html +=
-			'<li class="runline__item"' + dates + '>' + inner + text + '</li>';
+		html += '<li' + attrs + '>' + inner + text + '</li>';
 		if ( '' !== separator ) {
 			html +=
-				'<li class="runline__sep" aria-hidden="true">' +
+				'<li class="runline__sep' +
+				only +
+				'" aria-hidden="true">' +
 				esc( separator ) +
 				'</li>';
 		}
 	} );
 	return html + '</ul>';
 }
+
+/** Like runline_arrow_html(). */
+function arrowHtml( side, options ) {
+	const labels = options.labels || {};
+	return (
+		'<button type="button" class="runline__arrow runline__arrow--' +
+		side +
+		'" aria-label="' +
+		esc(
+			'prev' === side
+				? labels.prev || 'Previous message'
+				: labels.next || 'Next message'
+		) +
+		'"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="' +
+		( 'prev' === side ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7' ) +
+		'"/></svg></button>'
+	);
+}
+
+/** Like runline_pause_html(). */
+function pauseHtml( options ) {
+	return (
+		'<button type="button" class="runline__pause" aria-pressed="false" aria-label="' +
+		esc( ( options.labels || {} ).pause || 'Pause' ) +
+		'"><svg class="runline__ico-pause" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>' +
+		'<svg class="runline__ico-play" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></button>'
+	);
+}
+
+/** Like runline_one_by_one(). */
+export const ONE_BY_ONE = [
+	'fade',
+	'slide',
+	'typewriter',
+	'slideleft',
+	'slideright',
+];
 
 const chars = ( text ) => [ ...plainText( text || '' ) ].length;
 
@@ -489,6 +549,14 @@ export function renderBar( s, options ) {
 	];
 	if ( 'cards' === s.style ) {
 		classes.push( 'runline--cards' );
+	}
+	const one = ONE_BY_ONE.includes( s.mode );
+	const arrows = one && !! s.arrows;
+	if ( one ) {
+		classes.push( 'runline--one' );
+	}
+	if ( arrows ) {
+		classes.push( 'runline--arrows' );
 	}
 	if ( s.shadow && 'none' !== s.shadow ) {
 		classes.push( 'runline--shadow-' + s.shadow );
@@ -633,6 +701,7 @@ export function renderBar( s, options ) {
 		'" data-interval="' +
 		parseInt( s.interval || 4, 10 ) +
 		'"' +
+		( s.shuffle ? ' data-shuffle="1"' : '' ) +
 		' data-key="preview" role="region" aria-label="' +
 		esc( label || options.announcements ) +
 		'">';
@@ -687,12 +756,14 @@ export function renderBar( s, options ) {
 		html += ship.block;
 	}
 	html +=
+		( arrows ? arrowHtml( 'prev', options ) : '' ) +
 		'<div class="runline__viewport"><div class="runline__track">' +
 		group( items, separator, false, textVars ) +
 		group( items, separator, true, textVars ) +
 		'</div>' +
 		trackB +
-		'</div>';
+		'</div>' +
+		( arrows ? arrowHtml( 'next', options ) : '' );
 	if ( crowded && 'stack' === mobile ) {
 		html += '<span class="runline__break" aria-hidden="true"></span>';
 	}
@@ -768,11 +839,18 @@ export function renderBar( s, options ) {
 			'</a>';
 	}
 	html += contactHtml( s.contact, options );
+	if ( s.pause_button && 'static' !== s.mode ) {
+		html += pauseHtml( options );
+	}
 	if ( ship && shipping.progress ) {
 		html +=
 			'<span class="runline__progress" aria-hidden="true"><i style="width:' +
 			ship.percent +
 			'%"></i></span>';
+	}
+	if ( one && s.timer_line ) {
+		html +=
+			'<span class="runline__timer" aria-hidden="true"><i></i></span>';
 	}
 	if ( s.closable ) {
 		html +=

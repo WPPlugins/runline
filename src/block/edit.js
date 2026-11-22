@@ -14,6 +14,7 @@ import {
 import apiFetch from '@wordpress/api-fetch';
 import { renderBar, decodeText } from '../render';
 import { loadGoogleFont } from '../fonts';
+import { barLabels } from '../bar-labels';
 
 const config = window.runlineBlock || {};
 
@@ -79,6 +80,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 				maxItems: config.maxItems,
 				announcements: __( 'Announcements', 'runline' ),
 				close: __( 'Close', 'runline' ),
+				labels: barLabels(),
 				tzOffset: config.tzOffset,
 				daysFormat: config.daysFormat,
 				vars: config.vars,

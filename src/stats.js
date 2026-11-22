@@ -105,6 +105,72 @@ function DayBars( { days, field, label } ) {
 	);
 }
 
+/** Clicks of each message (the bar's messages now, most clicked first). */
+function ItemClicks( { items, abOn } ) {
+	if ( ! items || ! items.messages || ! items.messages.length ) {
+		return null;
+	}
+	const most = Math.max(
+		1,
+		...items.messages.map( ( m ) => m.clicks ),
+		items.other
+	);
+	const row = ( key, text, variant, clicks ) => (
+		<tr key={ key }>
+			<td className="runline-item-clicks__text">{ text }</td>
+			{ abOn && <td>{ variant }</td> }
+			<td className="runline-item-clicks__num">
+				{ clicks.toLocaleString() }
+			</td>
+			<td className="runline-item-clicks__bar" aria-hidden="true">
+				<i style={ { width: ( 100 * clicks ) / most + '%' } } />
+			</td>
+		</tr>
+	);
+	return (
+		<>
+			<h2>{ __( 'Clicks of each message', 'runline' ) }</h2>
+			<table className="widefat runline-item-clicks">
+				<thead>
+					<tr>
+						<th>{ __( 'Message', 'runline' ) }</th>
+						{ abOn && <th>{ __( 'Variant', 'runline' ) }</th> }
+						<th>{ __( 'Clicks', 'runline' ) }</th>
+						<th>
+							<span className="screen-reader-text">
+								{ __( 'Share', 'runline' ) }
+							</span>
+						</th>
+					</tr>
+				</thead>
+				<tbody>
+					{ items.messages.map( ( m, i ) =>
+						row(
+							i,
+							m.text || '—',
+							m.variant.toUpperCase(),
+							m.clicks
+						)
+					) }
+					{ items.other > 0 &&
+						row(
+							'other',
+							__( 'Messages you changed or removed', 'runline' ),
+							'',
+							items.other
+						) }
+				</tbody>
+			</table>
+			<p className="runline-help">
+				{ __(
+					'Only messages with a link can be clicked. A message whose text or link you change starts counting again.',
+					'runline'
+				) }
+			</p>
+		</>
+	);
+}
+
 export default function StatsTab( { id, settings, notify } ) {
 	const [ stats, setStats ] = useState( null );
 	const [ failed, setFailed ] = useState( false );
@@ -196,6 +262,8 @@ export default function StatsTab( { id, settings, notify } ) {
 					'runline'
 				) }
 			</p>
+
+			<ItemClicks items={ stats.items } abOn={ abOn } />
 
 			{ abOn && (
 				<>

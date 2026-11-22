@@ -2,7 +2,9 @@
  * Runline – the bars on the site (and in the editor previews):
  * - scrolling: as many copies as the screen needs, speed in pixels per second (the same for short and long texts);
  * - vertical ticker: the same, upwards, at a third of the speed;
- * - one by one (fade, slide up, typewriter): a message every few seconds;
+ * - one by one (fade, slide up, slide in from the right / left, typewriter): a message every few seconds (seconds of
+ *   each message), arrows and swipes, a time line, messages with their own colours paint the whole bar;
+ * - messages only for phones / computers, a random order, a pause button;
  * - close button, pause on touch, countdown timers (a date, every day until a time, a personal timer for each visitor),
  *   coupon "Copy" button (with confetti), free shipping progress and {cart_total} / {cart_count} (WooCommerce cart),
  *   {visitor_country}, {open_now}, messages with dates, bars that come in after some seconds or some scrolling,
@@ -15,7 +17,7 @@
 
 	var phone = window.matchMedia( '(max-width: 767px)' );
 	var calm = window.matchMedia( '(prefers-reduced-motion: reduce)' );
-	var CYCLE = [ 'fade', 'slide', 'typewriter' ];
+	var CYCLE = [ 'fade', 'slide', 'typewriter', 'slideleft', 'slideright' ];
 
 	function closeKey( bar ) {
 		return 'runline-closed-' + bar.getAttribute( 'data-key' );
@@ -52,16 +54,84 @@
 	}
 
 	function paused( bar ) {
-		return bar.matches( ':hover' ) || bar.contains( bar.ownerDocument.activeElement ) || bar.classList.contains( 'is-paused' );
+		var active = bar.ownerDocument.activeElement;
+		return (
+			( bar.classList.contains( 'runline--pause-hover' ) && bar.matches( ':hover' ) ) ||
+			( bar.contains( active ) && ! active.closest( '.runline__arrow, .runline__pause' ) ) ||
+			bar.classList.contains( 'is-paused' )
+		);
 	}
 
-	/* One by one: one message at a time, the next one every few seconds (fade, slide up, typewriter, calm). */
-	function stopCycle( bar ) {
-		if ( bar.runlineTimer ) {
-			clearInterval( bar.runlineTimer );
-			bar.runlineTimer = null;
+	/* Stopped by the pause button or by a tap on a phone (the button shows it). */
+	function setPaused( bar, on ) {
+		bar.classList.toggle( 'is-paused', on );
+		var button = bar.querySelector( '.runline__pause' );
+		if ( button ) {
+			button.setAttribute( 'aria-pressed', on ? 'true' : 'false' );
 		}
-		bar.classList.remove( 'runline--cycle' );
+	}
+
+	/* Messages for phones only / for computers only: the same choice as the CSS (the editor preview follows its switch). */
+	function fits( bar, item ) {
+		var sketch = bar.closest( '.runline-sketch' );
+		var onPhone = phone.matches;
+		if ( sketch ) {
+			onPhone = sketch.classList.contains( 'runline-preview--phone' );
+		} else if ( bar.classList.contains( 'runline--preview' ) ) {
+			return true;
+		}
+		return ! item.classList.contains( onPhone ? 'runline__only-desktop' : 'runline__only-mobile' );
+	}
+
+	/* Messages in a random order for each visitor (the copies of the loop follow). */
+	function shuffle( bar ) {
+		if ( ! bar.hasAttribute( 'data-shuffle' ) || isPreview( bar ) || bar.runlineShuffled ) {
+			return;
+		}
+		bar.runlineShuffled = true;
+		bar.querySelectorAll( '.runline__track' ).forEach( function ( track ) {
+			var groups = track.querySelectorAll( '.runline__group' );
+			var first = groups[ 0 ];
+			if ( ! first ) {
+				return;
+			}
+			var parts = [];
+			Array.prototype.forEach.call( first.children, function ( el ) {
+				if ( el.classList.contains( 'runline__item' ) ) {
+					parts.push( [ el ] );
+				} else if ( parts.length ) {
+					parts[ parts.length - 1 ].push( el );
+				}
+			} );
+			for ( var i = parts.length - 1; i > 0; i-- ) {
+				var j = Math.floor( Math.random() * ( i + 1 ) );
+				var swap = parts[ i ];
+				parts[ i ] = parts[ j ];
+				parts[ j ] = swap;
+			}
+			parts.forEach( function ( part ) {
+				part.forEach( function ( el ) {
+					first.appendChild( el );
+				} );
+			} );
+			for ( var k = 1; k < groups.length; k++ ) {
+				track.replaceChild( makeCopy( first ), groups[ k ] );
+			}
+		} );
+	}
+
+	/*
+	 * One by one: one message at a time (fade, slide up, slide in from a side, typewriter, calm). Each message stays
+	 * its own seconds (data-dur) or those of the bar; arrows and swipes switch by hand; the time line fills up.
+	 */
+	function stopCycle( bar ) {
+		var c = bar.runlineCycle;
+		if ( c ) {
+			clearInterval( c.timer );
+			bar.runlineCycle = null;
+		}
+		bar.classList.remove( 'runline--cycle', 'runline--single' );
+		paint( bar, null );
 	}
 
 	function typeIn( item ) {
@@ -89,42 +159,136 @@
 		}, 45 );
 	}
 
-	function show( bar, items, index ) {
-		items.forEach( function ( item, i ) {
-			item.classList.toggle( 'is-current', i === index );
+	/* The whole bar takes the colours of the message shown (messages with their own colours). */
+	function paint( bar, item ) {
+		[
+			[ '--rl-ibg', '--rl-tbg', 'runline--tint-bg' ],
+			[ '--rl-icolor', '--rl-tcolor', 'runline--tint-color' ],
+		].forEach( function ( part ) {
+			var value = item ? item.style.getPropertyValue( part[ 0 ] ).trim() : '';
+			bar.classList.toggle( part[ 2 ], !! value );
+			if ( value ) {
+				bar.style.setProperty( part[ 1 ], value );
+			} else {
+				bar.style.removeProperty( part[ 1 ] );
+			}
 		} );
-		// Start the entrance animation again.
-		var item = items[ index ];
-		item.classList.remove( 'is-in' );
-		void item.offsetWidth;
-		item.classList.add( 'is-in' );
-		if ( 'typewriter' === modeOf( bar ) ) {
-			typeIn( item );
-		}
 	}
 
-	function startCycle( bar, group ) {
-		var items = Array.prototype.slice.call( group.querySelectorAll( '.runline__item' ) );
+	function timerLine( bar, ratio, reset ) {
+		var line = bar.querySelector( '.runline__timer i' );
+		if ( ! line ) {
+			return;
+		}
+		if ( reset ) {
+			line.style.transition = 'none';
+			line.style.transform = 'scaleX(0)';
+			void line.offsetWidth;
+			line.style.transition = '';
+			return;
+		}
+		line.style.transform = 'scaleX(' + Math.min( 1, ratio ).toFixed( 3 ) + ')';
+	}
+
+	/* side: 1 = the new message comes in from the right, -1 = from the left (slide in modes). */
+	function show( bar, item, prev, side ) {
+		var mode = modeOf( bar );
+		bar.runlineCycle.group.querySelectorAll( '.runline__item' ).forEach( function ( el ) {
+			el.classList.toggle( 'is-current', el === item );
+			if ( el !== prev ) {
+				el.classList.remove( 'is-out' );
+			}
+		} );
+		if ( prev && prev !== item && ( 'slideleft' === mode || 'slideright' === mode ) && ! calm.matches ) {
+			var viewport = bar.querySelector( '.runline__viewport' );
+			bar.style.setProperty( '--rl-x', side * Math.round( viewport ? viewport.getBoundingClientRect().width : 300 ) + 'px' );
+			prev.classList.remove( 'is-out' );
+			void prev.offsetWidth;
+			prev.classList.add( 'is-out' );
+			clearTimeout( prev.runlineOut );
+			prev.runlineOut = setTimeout( function () {
+				prev.classList.remove( 'is-out' );
+			}, 520 );
+		}
+		// Start the entrance animation again (the first message of a carousel is simply there).
+		item.classList.remove( 'is-in' );
+		if ( prev || ( 'slideleft' !== mode && 'slideright' !== mode ) ) {
+			void item.offsetWidth;
+			item.classList.add( 'is-in' );
+		}
+		if ( 'typewriter' === mode ) {
+			typeIn( item );
+		}
+		paint( bar, item );
+	}
+
+	function cycleItems( bar ) {
+		return Array.prototype.filter.call( bar.runlineCycle.group.querySelectorAll( '.runline__item' ), function ( item ) {
+			return fits( bar, item );
+		} );
+	}
+
+	/* step: 1 = next, -1 = previous, 0 = keep the message (or the first one when it does not fit any more). */
+	function moveCycle( bar, step, side ) {
+		var c = bar.runlineCycle;
+		var items = cycleItems( bar );
+		bar.classList.toggle( 'runline--single', items.length < 2 );
 		if ( ! items.length ) {
 			return;
 		}
+		var pos = items.indexOf( c.current );
+		var next = pos < 0 ? items[ 0 ] : items[ ( pos + step + items.length ) % items.length ];
+		if ( next !== c.current ) {
+			show( bar, next, pos < 0 ? null : c.current, side );
+		}
+		c.current = next;
+		c.elapsed = 0;
+		c.dur = ( parseFloat( next.getAttribute( 'data-dur' ) ) || parseFloat( bar.getAttribute( 'data-interval' ) ) || 4 ) * 1000;
+		timerLine( bar, 0, true );
+	}
+
+	/* Arrows and swipes: the visitor reads, so the next automatic change waits twice as long. */
+	function stepByHand( bar, step, side ) {
+		var c = bar.runlineCycle;
+		if ( ! c || bar.classList.contains( 'runline--single' ) ) {
+			return;
+		}
+		moveCycle( bar, step, side );
+		c.elapsed = -c.dur;
+	}
+
+	function modeSide( bar ) {
+		return 'slideright' === modeOf( bar ) ? -1 : 1;
+	}
+
+	function startCycle( bar, group ) {
+		if ( ! group || ! group.querySelector( '.runline__item' ) ) {
+			return;
+		}
 		bar.classList.add( 'runline--cycle' );
-		if ( bar.runlineTimer ) {
+		if ( bar.runlineCycle && bar.runlineCycle.group === group ) {
+			// A new size (phone / computer): keep the message while it still fits.
+			var items = cycleItems( bar );
+			bar.classList.toggle( 'runline--single', items.length < 2 );
+			if ( -1 === items.indexOf( bar.runlineCycle.current ) ) {
+				moveCycle( bar, 0, 1 );
+			}
 			return;
 		}
-		var index = 0;
-		show( bar, items, 0 );
-		if ( items.length < 2 ) {
-			return;
-		}
-		var seconds = parseFloat( bar.getAttribute( 'data-interval' ) ) || 4;
-		bar.runlineTimer = setInterval( function () {
-			if ( paused( bar ) ) {
+		stopCycle( bar );
+		bar.classList.add( 'runline--cycle' );
+		var c = ( bar.runlineCycle = { group: group, current: null, elapsed: 0, dur: 4000 } );
+		moveCycle( bar, 0, 1 );
+		c.timer = setInterval( function () {
+			if ( bar.classList.contains( 'runline--single' ) || paused( bar ) ) {
 				return;
 			}
-			index = ( index + 1 ) % items.length;
-			show( bar, items, index );
-		}, seconds * 1000 );
+			c.elapsed += 100;
+			timerLine( bar, Math.max( 0, c.elapsed ) / c.dur );
+			if ( c.elapsed >= c.dur ) {
+				moveCycle( bar, 1, modeSide( bar ) );
+			}
+		}, 100 );
 	}
 
 	function layout( bar ) {
@@ -420,7 +584,7 @@
 		}
 	}
 
-	function note( bar, type ) {
+	function note( bar, type, item ) {
 		var url = bar.getAttribute( 'data-track' );
 		if ( ! url || isPreview( bar ) ) {
 			return;
@@ -428,7 +592,12 @@
 		var id = parseInt( bar.getAttribute( 'data-bar' ), 10 );
 		var variant = bar.getAttribute( 'data-variant' ) || 'a';
 		if ( 'click' === type ) {
-			send( url, { bar: id, type: 'click', variant: variant } );
+			var data = { bar: id, type: 'click', variant: variant };
+			// Which message was clicked (its key), for the clicks of each message.
+			if ( item && /^[a-f0-9]{8}$/.test( item ) ) {
+				data.item = item;
+			}
+			send( url, data );
 			return;
 		}
 		// No session storage (private mode, blocked): no view note at all rather than one on every page.
@@ -676,6 +845,7 @@
 		bar.runlineReady = true;
 		if ( ! isPreview( bar ) ) {
 			dropOldItems( bar );
+			shuffle( bar );
 		}
 		if ( bar.classList.contains( 'is-waiting' ) && ! isPreview( bar ) ) {
 			appear( bar );
@@ -685,7 +855,8 @@
 		}
 		bar.addEventListener( 'click', function ( e ) {
 			if ( e.target.closest( 'a, .runline__copy' ) ) {
-				note( bar, 'click' );
+				var item = e.target.closest( '.runline__item' );
+				note( bar, 'click', item ? item.getAttribute( 'data-i' ) : '' );
 				gaEvent( bar, e.target.closest( '.runline__copy' ) ? 'runline_coupon_copy' : 'runline_click' );
 			}
 		} );
@@ -787,10 +958,35 @@
 			bindCopy( copy );
 		}
 
-		// Touch screens have no hover: a tap on the bar (not on a link or button) stops and starts it.
+		bar.querySelectorAll( '.runline__arrow' ).forEach( function ( arrow ) {
+			arrow.addEventListener( 'click', function () {
+				var back = arrow.classList.contains( 'runline__arrow--prev' );
+				stepByHand( bar, back ? -1 : 1, back ? -modeSide( bar ) : modeSide( bar ) );
+			} );
+		} );
+		var pause = bar.querySelector( '.runline__pause' );
+		if ( pause ) {
+			pause.addEventListener( 'click', function () {
+				setPaused( bar, ! bar.classList.contains( 'is-paused' ) );
+			} );
+		}
+
+		// Touch screens have no hover: a tap on the bar (not on a link or button) stops and starts it. One by one, a
+		// swipe to the left or to the right shows the next or the previous message.
+		var touch = null;
+		bar.addEventListener( 'pointerdown', function ( event ) {
+			touch = 'mouse' === event.pointerType ? null : { x: event.clientX, y: event.clientY };
+		} );
 		bar.addEventListener( 'pointerup', function ( event ) {
-			if ( 'touch' === event.pointerType && ! event.target.closest( 'a, button' ) ) {
-				bar.classList.toggle( 'is-paused' );
+			var dx = touch ? event.clientX - touch.x : 0;
+			var dy = touch ? event.clientY - touch.y : 0;
+			touch = null;
+			if ( bar.runlineCycle && Math.abs( dx ) > 40 && Math.abs( dx ) > Math.abs( dy ) ) {
+				stepByHand( bar, dx < 0 ? 1 : -1, dx < 0 ? 1 : -1 );
+				return;
+			}
+			if ( 'touch' === event.pointerType && ! event.target.closest( 'a, button' ) && Math.abs( dx ) < 10 && Math.abs( dy ) < 10 ) {
+				setPaused( bar, ! bar.classList.contains( 'is-paused' ) );
 			}
 		} );
 
@@ -827,9 +1023,9 @@
 		startTimers( root );
 	}
 
+	/* Fonts loaded, phone / computer, "reduce motion" changed: measure again (a running carousel keeps its message). */
 	function relayout() {
 		document.querySelectorAll( '.runline' ).forEach( function ( bar ) {
-			stopCycle( bar );
 			layout( bar );
 		} );
 	}

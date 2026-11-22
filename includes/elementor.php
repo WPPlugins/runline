@@ -23,3 +23,12 @@ add_action(
 		);
 	}
 );
+
+// Editor panel: "Edit this bar in Runline" opens the chosen bar.
+add_action(
+	'elementor/editor/after_enqueue_scripts',
+	function () {
+		$suffix = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min';
+		wp_enqueue_script( 'runline-elementor-editor', RUNLINE_URL . 'assets/js/elementor-editor' . $suffix . '.js', array( 'jquery' ), RUNLINE_VERSION, true );
+	}
+);
