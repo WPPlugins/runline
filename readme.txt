@@ -4,7 +4,7 @@ Tags: announcement bar, notification bar, marquee, news ticker, scrolling text
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -226,6 +226,9 @@ Runline works without any external service. Two optional features connect to one
 * **Google Fonts** — only when you choose a Google font for a bar. Your server downloads the font once from fonts.googleapis.com and fonts.gstatic.com and keeps it in your uploads folder; visitors get it from your site, so no visitor data goes to Google. [Google Fonts terms](https://developers.google.com/fonts/terms), [privacy](https://policies.google.com/privacy).
 
 == Changelog ==
+
+= 1.3.1 =
+* Fixed: a fatal error in background requests on sites with WooPayments or Jetpack (Jetpack Sync asks for the links of the plugin outside the dashboard).
 
 = 1.3.0 =
 Carousel with arrows — and more control over each message.
