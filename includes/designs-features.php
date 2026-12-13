@@ -110,7 +110,7 @@ function runline_designs_features() {
 					$item( '🎈', __( 'Balloons and decorations for every celebration', 'runline' ) ),
 					$dated( '💐', __( "Grandparents' Day on January 21–22: order your gifts now", 'runline' ), '01-10', '01-22' ),
 					$dated( '❤️', __( "Valentine's Day: gifts for the one you love", 'runline' ), '02-01', '02-14' ),
-					$dated( '🌷', __( "March 8: flowers and gifts for the women you love", 'runline' ), '03-01', '03-08' ),
+					$dated( '🌷', __( 'March 8: flowers and gifts for the women you love', 'runline' ), '03-01', '03-08' ),
 					$dated( '🧸', __( "Children's Day: toys, balloons and sweet surprises", 'runline' ), '05-20', '06-01' ),
 					$dated( '🎃', __( 'Halloween decorations are here', 'runline' ), '10-15', '10-31' ),
 					$dated( '🎁', __( 'Order by December 20 — it arrives before Christmas', 'runline' ), '12-01', '12-20' ),
@@ -271,7 +271,7 @@ function runline_designs_features() {
 		array(
 			'id'       => 'next-delivery',
 			'name'     => __( 'Next delivery date (with Dayslot)', 'runline' ),
-			'category' => 'shop',
+			'category' => 'delivery',
 			'settings' => array(
 				'bg'          => '#14532d',
 				'color'       => '#ffffff',
@@ -287,7 +287,7 @@ function runline_designs_features() {
 		array(
 			'id'       => 'order-in-time',
 			'name'     => __( 'Order in time for the next delivery (with Dayslot)', 'runline' ),
-			'category' => 'shop',
+			'category' => 'delivery',
 			'settings' => array(
 				'bg'          => '#0b3b2e',
 				'color'       => '#ffffff',
@@ -311,7 +311,7 @@ function runline_designs_features() {
 		array(
 			'id'       => 'places-left',
 			'name'     => __( 'Few delivery places left (with Dayslot)', 'runline' ),
-			'category' => 'shop',
+			'category' => 'delivery',
 			'settings' => array(
 				'bg'          => '#7f1d1d',
 				'color'       => '#ffffff',
@@ -327,7 +327,7 @@ function runline_designs_features() {
 		array(
 			'id'       => 'pickup-date',
 			'name'     => __( 'Next pickup date (with Dayslot)', 'runline' ),
-			'category' => 'shop',
+			'category' => 'delivery',
 			'settings' => array(
 				'bg'          => '#1e293b',
 				'color'       => '#ffffff',
@@ -343,7 +343,7 @@ function runline_designs_features() {
 		array(
 			'id'       => 'no-delivery-tomorrow',
 			'name'     => __( 'No delivery tomorrow (with Dayslot)', 'runline' ),
-			'category' => 'shop',
+			'category' => 'delivery',
 			'settings' => array(
 				'bg'          => '#78350f',
 				'color'       => '#ffffff',
@@ -378,6 +378,68 @@ function runline_designs_features() {
 				'items'       => array(
 					$item( '🌍', __( 'We ship to {visitor_country} too', 'runline' ) ),
 					$item( '📦', __( 'Tracked delivery in 2–5 days', 'runline' ) ),
+				),
+			),
+		),
+		// 1.3.1: more delivery designs (group "Delivery dates (Dayslot)").
+		array(
+			'id'       => 'delivery-or-pickup',
+			'name'     => __( 'Delivery or pickup, you choose (with Dayslot)', 'runline' ),
+			'category' => 'delivery',
+			'settings' => array(
+				'mode'        => 'slideleft',
+				'interval'    => 5,
+				'arrows'      => true,
+				'timer_line'  => true,
+				'bg'          => '#064e3b',
+				'color'       => '#ffffff',
+				'font'        => 'g:Poppins',
+				'font_weight' => '600',
+				'items'       => array(
+					$item( '🚚', __( 'Delivery to your door: {delivery_date}', 'runline' ) ),
+					$item( '🛍️', __( 'Or pick it up in our shop: {pickup_date}', 'runline' ) ),
+					$item( '📅', __( 'Choose the day and time at checkout', 'runline' ) ),
+				),
+			),
+		),
+		array(
+			'id'       => 'flowers-delivery',
+			'name'     => __( 'Flowers delivered on time (with Dayslot)', 'runline' ),
+			'category' => 'delivery',
+			'settings' => array(
+				'bg'          => '#831843',
+				'color'       => '#ffffff',
+				'font'        => 'g:Playfair Display',
+				'font_weight' => '600',
+				'separator'   => '✿',
+				'countdown'   => array(
+					'on'     => true,
+					'source' => 'dayslot',
+					'place'  => 'text',
+					'after'  => 'hide',
+					'bg'     => '#fbcfe8',
+					'color'  => '#500724',
+				),
+				'items'       => array(
+					$item( '💐', __( 'Fresh flowers delivered {delivery_date} — order in {countdown}', 'runline' ) ),
+					$item( '🎀', __( 'Add a card with your words for free', 'runline' ) ),
+				),
+			),
+		),
+		array(
+			'id'       => 'cakes-to-order',
+			'name'     => __( 'Cakes to order, few dates left (with Dayslot)', 'runline' ),
+			'category' => 'delivery',
+			'settings' => array(
+				'mode'        => 'fade',
+				'interval'    => 5,
+				'bg'          => '#fef3c7',
+				'color'       => '#78350f',
+				'font'        => 'g:Nunito',
+				'font_weight' => '700',
+				'items'       => array(
+					$item( '🎂', __( 'Cakes to order: the next free date is {delivery_date}', 'runline' ) ),
+					$item( '🔥', __( 'Only {places_left} orders left for {delivery_date} — book your day now', 'runline' ) ),
 				),
 			),
 		),

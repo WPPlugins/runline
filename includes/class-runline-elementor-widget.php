@@ -97,7 +97,7 @@ class Runline_Elementor_Widget extends \Elementor\Widget_Base {
 
 	protected function render() {
 		$id   = (int) $this->get_settings_for_display( 'bar_id' );
-		$html = runline_shortcode( array( 'id' => $id ) );
+		$html = runline_safely( 'runline_shortcode', '', array( 'id' => $id ) );
 		if ( '' === $html && \Elementor\Plugin::$instance->editor->is_edit_mode() ) {
 			// Only the editor sees this: a switched-off bar shows nothing on the site.
 			$html = '<p class="runline-elementor-empty">' . esc_html__( 'This bar is switched off or has no messages, so the site does not show it. Switch it on in Runline.', 'runline' ) . '</p>';

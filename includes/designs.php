@@ -16,9 +16,10 @@ const RUNLINE_LOOK_KEYS = array( 'bg', 'bg2', 'bg_angle', 'color', 'link_color',
  * Categories of the gallery: key => name.
  */
 function runline_design_categories() {
-	return array(
+	$categories = array(
 		'shop'      => __( 'Shop & sales', 'runline' ),
 		'carousel'  => __( 'Carousels with arrows', 'runline' ),
+		'delivery'  => __( 'Delivery dates (Dayslot)', 'runline' ),
 		'marketing' => __( 'Coupons & signups', 'runline' ),
 		'reviews'   => __( 'Reviews & trust', 'runline' ),
 		'holidays'  => __( 'Holidays', 'runline' ),
@@ -27,6 +28,17 @@ function runline_design_categories() {
 		'minimal'   => __( 'Minimal', 'runline' ),
 		'niche'     => __( 'Flowers, cafés, events', 'runline' ),
 	);
+	if ( ! runline_design_delivery() ) {
+		unset( $categories['delivery'] );
+	}
+	return $categories;
+}
+
+/**
+ * Whether the gallery has the group "Delivery dates (Dayslot)": shops with WooCommerce (Dayslot needs it), or Dayslot on.
+ */
+function runline_design_delivery() {
+	return (bool) apply_filters( 'runline_design_delivery', class_exists( 'WooCommerce' ) || ( function_exists( 'runline_dayslot_on' ) && runline_dayslot_on() ) );
 }
 
 /**
@@ -436,9 +448,24 @@ function runline_designs() {
 		),
 	);
 
-	$designs  = array_merge( $designs, runline_more_designs(), runline_extra_designs(), runline_designs_2026(), runline_designs_features(), runline_designs_carousel() );
+	$designs  = array_merge( $designs, runline_more_designs(), runline_extra_designs(), runline_designs_2026(), runline_designs_features(), runline_designs_carousel(), runline_designs_delivery(), runline_designs_winter() );
 	$defaults = runline_default_settings();
+	if ( ! class_exists( 'WooCommerce' ) ) {
+		// Bars for product pages need WooCommerce.
+		$designs = array_values(
+			array_filter(
+				$designs,
+				function ( $design ) {
+					return ! isset( $design['settings']['position'] ) || 'product' !== $design['settings']['position'];
+				}
+			)
+		);
+	}
 	foreach ( $designs as &$design ) {
+		// Delivery dates come from Dayslot, which needs WooCommerce: without it they are shop designs.
+		if ( 'delivery' === $design['category'] && ! runline_design_delivery() ) {
+			$design['category'] = 'shop';
+		}
 		$design['settings'] = runline_sanitize_settings( array_merge( $defaults, array( 'label' => '' ), $design['settings'] ) );
 	}
 	unset( $design );

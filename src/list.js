@@ -10,6 +10,8 @@ import {
 	Notice,
 	Spinner,
 	Flex,
+	SearchControl,
+	SelectControl,
 } from '@wordpress/components';
 import apiFetch from '@wordpress/api-fetch';
 import { api, config, errorText } from './api';
@@ -28,6 +30,9 @@ export default function BarList( { go, notify } ) {
 	const [ error, setError ] = useState( '' );
 	const [ busy, setBusy ] = useState( 0 );
 	const [ deleting, setDeleting ] = useState( null );
+	const [ search, setSearch ] = useState( '' );
+	const [ status, setStatus ] = useState( '' );
+	const [ place, setPlace ] = useState( '' );
 
 	const load = () =>
 		api
@@ -150,6 +155,24 @@ export default function BarList( { go, notify } ) {
 			.finally( () => setBusy( 0 ) );
 	};
 
+	// Search and filters (shown with more than 3 bars).
+	const needle = search.trim().toLowerCase();
+	const shown = ( bars || [] ).filter(
+		( bar ) =>
+			( ! status || ( 'on' === status ) === !! bar.active ) &&
+			( ! place || place === bar.settings.position ) &&
+			( ! needle ||
+				[
+					bar.title,
+					...( bar.settings.items || [] ).map( ( item ) =>
+						plainText( item.text || '' )
+					),
+				]
+					.join( '\n' )
+					.toLowerCase()
+					.includes( needle ) )
+	);
+
 	return (
 		<div className="runline-list">
 			<div className="runline-head">
@@ -224,7 +247,65 @@ export default function BarList( { go, notify } ) {
 				</div>
 			) }
 
-			{ bars && bars.length > 0 && (
+			{ bars && bars.length > 3 && (
+				<div
+					className="runline-list-filter"
+					role="search"
+					aria-label={ __( 'Filter bars', 'runline' ) }
+				>
+					<SearchControl
+						label={ __( 'Search bars', 'runline' ) }
+						placeholder={ __(
+							'Search by name or message',
+							'runline'
+						) }
+						value={ search }
+						onChange={ setSearch }
+						__nextHasNoMarginBottom
+					/>
+					<SelectControl
+						label={ __( 'On the site', 'runline' ) }
+						hideLabelFromVision
+						value={ status }
+						options={ [
+							{ value: '', label: __( 'On and off', 'runline' ) },
+							{ value: 'on', label: __( 'On', 'runline' ) },
+							{ value: 'off', label: __( 'Off', 'runline' ) },
+						] }
+						onChange={ setStatus }
+						__nextHasNoMarginBottom
+					/>
+					<SelectControl
+						label={ __( 'Where', 'runline' ) }
+						hideLabelFromVision
+						value={ place }
+						options={ [
+							{ value: '', label: __( 'All places', 'runline' ) },
+							...( config.choices.position || [] ),
+						] }
+						onChange={ setPlace }
+						__nextHasNoMarginBottom
+					/>
+				</div>
+			) }
+
+			{ bars && bars.length > 0 && shown.length === 0 && (
+				<p className="runline-list-none">
+					{ __( 'No bars match.', 'runline' ) }{ ' ' }
+					<Button
+						variant="link"
+						onClick={ () => {
+							setSearch( '' );
+							setStatus( '' );
+							setPlace( '' );
+						} }
+					>
+						{ __( 'Show all bars', 'runline' ) }
+					</Button>
+				</p>
+			) }
+
+			{ shown.length > 0 && (
 				<table className="wp-list-table widefat fixed striped runline-table">
 					<thead>
 						<tr>
@@ -251,7 +332,7 @@ export default function BarList( { go, notify } ) {
 						</tr>
 					</thead>
 					<tbody>
-						{ bars.map( ( bar ) => (
+						{ shown.map( ( bar ) => (
 							<tr
 								key={ bar.id }
 								className={ busy === bar.id ? 'is-busy' : '' }

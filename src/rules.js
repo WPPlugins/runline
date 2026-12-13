@@ -30,6 +30,9 @@ function emptyValue( kind ) {
 	if ( 'number' === kind ) {
 		return 2;
 	}
+	if ( 'time' === kind ) {
+		return '14:00';
+	}
 	return 'none' === kind ? null : [];
 }
 
@@ -278,6 +281,20 @@ function ValueEditor( { rule, onChange } ) {
 					onChange={ ( v ) => onChange( parseInt( v, 10 ) || 1 ) }
 					help={ __(
 						'Counted on the pages of your site where this bar can show.',
+						'runline'
+					) }
+					aria-label={ typeInfo( rule.type ).label }
+					__nextHasNoMarginBottom
+				/>
+			);
+		case 'time':
+			return (
+				<TextControl
+					type="time"
+					value={ value }
+					onChange={ ( v ) => onChange( v || '14:00' ) }
+					help={ __(
+						'In the time zone of your site. Each day again; with the schedule you can also choose the days.',
 						'runline'
 					) }
 					aria-label={ typeInfo( rule.type ).label }

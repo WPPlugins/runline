@@ -176,10 +176,10 @@ function runline_default_settings() {
 			'pulse'   => false,
 		),
 		'coupon'           => array(
-			'on'     => false,
-			'code'   => 'SALE10',
-			'prefix' => __( 'Code:', 'runline' ),
-			'copy'   => __( 'Copy', 'runline' ),
+			'on'       => false,
+			'code'     => 'SALE10',
+			'prefix'   => __( 'Code:', 'runline' ),
+			'copy'     => __( 'Copy', 'runline' ),
 			'copied'   => __( 'Copied!', 'runline' ),
 			'bg'       => '#ffffff',
 			'color'    => '#111827',
@@ -262,9 +262,11 @@ function runline_choices( $key ) {
 			'800' => __( 'Extra bold', 'runline' ),
 		),
 		'position'      => array(
-			'top'    => __( 'Top of the site', 'runline' ),
-			'bottom' => __( 'Bottom of the screen', 'runline' ),
-			'manual' => __( 'Only where I put the shortcode', 'runline' ),
+			'top'     => __( 'Top of the site', 'runline' ),
+			'bottom'  => __( 'Bottom of the screen', 'runline' ),
+			'manual'  => __( 'Only where I put the shortcode', 'runline' ),
+			// Listed in the editor only with WooCommerce; without it such a bar shows nowhere.
+			'product' => __( 'Product pages, under "Add to cart"', 'runline' ),
 		),
 		'width'         => array(
 			'full'  => __( 'Full width', 'runline' ),
@@ -438,10 +440,10 @@ function runline_sanitize_settings( $raw ) {
 	$out['coupon']      = $group(
 		'coupon',
 		array(
-			'on'     => 'bool',
-			'code'   => 'text:40',
-			'prefix' => 'text:40',
-			'copy'   => 'text:30',
+			'on'       => 'bool',
+			'code'     => 'text:40',
+			'prefix'   => 'text:40',
+			'copy'     => 'text:30',
 			'copied'   => 'text:30',
 			'bg'       => 'color',
 			'color'    => 'color',
@@ -490,7 +492,7 @@ function runline_sanitize_settings( $raw ) {
 			'closed' => 'text:60',
 		)
 	);
-	$out['shipping']    = $group(
+	$out['shipping']             = $group(
 		'shipping',
 		array(
 			'on'        => 'bool',

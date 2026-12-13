@@ -69,7 +69,7 @@ function runline_register_block() {
  * @param array $attributes Block attributes.
  */
 function runline_render_block( $attributes ) {
-	$html = runline_shortcode( array( 'id' => isset( $attributes['barId'] ) ? (int) $attributes['barId'] : 0 ) );
+	$html = runline_safely( 'runline_shortcode', '', array( 'id' => isset( $attributes['barId'] ) ? (int) $attributes['barId'] : 0 ) );
 	if ( '' === $html ) {
 		return '';
 	}

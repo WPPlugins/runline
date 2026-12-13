@@ -25,11 +25,15 @@ delete_option( 'runline_options' );
 delete_option( 'runline_db_version' );
 delete_option( 'runline_installed' );
 delete_option( 'runline_signup_error' );
+delete_option( 'runline_last_error' );
 wp_clear_scheduled_hook( 'runline_signup_retry' );
+wp_clear_scheduled_hook( 'runline_weekly_report' );
 delete_metadata( 'user', 0, 'runline_welcome_done', '', true );
 delete_metadata( 'user', 0, 'runline_review_later', '', true );
 delete_metadata( 'user', 0, 'runline_review_done', '', true );
-delete_metadata( 'user', 0, 'runline_hint_dayslot', '', true );
+foreach ( array( '', '_gallery', '_wizard', '_vars' ) as $runline_hint ) {
+	delete_metadata( 'user', 0, 'runline_hint_dayslot' . $runline_hint, '', true );
+}
 // Google fonts saved on the site.
 $runline_uploads = wp_upload_dir( null, false );
 $runline_fonts   = trailingslashit( $runline_uploads['basedir'] ) . 'runline-fonts';

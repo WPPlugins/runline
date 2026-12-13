@@ -697,6 +697,13 @@
 	left: 12px;
 }
 
+.runline-position--product .runline-position__pic i {
+	top: 34px;
+	right: 50%;
+	left: 8px;
+	height: 8px;
+}
+
 .runline-shortcode {
 	margin: 16px 0;
 	padding: 4px 16px;
@@ -1107,6 +1114,25 @@
 	margin-left: auto;
 }
 
+/* The notes of DayslotNote: text on the left, the cross at the top right. */
+.runline-hint > span:first-child {
+	flex: 1;
+	min-width: 0;
+}
+
+.runline-hint > span:first-child + .components-button {
+	flex: none;
+	align-self: flex-start;
+}
+
+/* The longer note above the delivery designs of the gallery. */
+.runline-gallery__note {
+	max-width: 900px;
+	margin: 0 0 16px;
+	padding: 10px 14px;
+	line-height: 1.6;
+}
+
 /* Statistics: clicks of each message. */
 .runline-item-clicks {
 	max-width: 760px;
@@ -1147,4 +1173,176 @@
 	gap: 8px 12px;
 	align-items: end;
 	padding: 8px 0 2px;
+}
+
+/* "A bar for your deliveries in 3 questions" (gallery group "Delivery dates"). */
+.runline-wizard {
+	max-width: 900px;
+	margin: 0 0 20px;
+	padding: 16px 20px;
+	border: 1px solid #c3c4c7;
+	border-radius: 8px;
+	background: #fff;
+}
+
+.runline-wizard--closed {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.runline-wizard h2 {
+	margin: 0 0 12px;
+	font-size: 16px;
+}
+
+.runline-wizard__q {
+	margin: 16px 0;
+	padding: 0;
+	border: 0;
+}
+
+.runline-wizard__q legend {
+	margin-bottom: 8px;
+	font-weight: 600;
+}
+
+.runline-wizard__q .components-text-control__input {
+	max-width: 140px;
+}
+
+.runline-wizard__colours {
+	display: flex;
+	gap: 10px;
+}
+
+.runline-wizard__colour {
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	border: 2px solid #fff;
+	border-radius: 50%;
+	box-shadow: 0 0 0 1px #c3c4c7;
+	cursor: pointer;
+}
+
+.runline-wizard__colour.is-active {
+	box-shadow: 0 0 0 3px var(--wp-admin-theme-color, #3858e9);
+}
+
+.runline-wizard .runline-hint {
+	margin-top: 16px;
+}
+
+/* "Insert a variable" next to "Add item". */
+.runline-vars__menu {
+	box-sizing: border-box;
+	width: min(320px, 100vw - 16px);
+	max-height: 420px;
+	padding: 8px;
+	overflow-y: auto;
+}
+
+.runline-vars__menu .components-menu-item__info {
+	white-space: normal;
+}
+
+.runline-vars__note {
+	margin: 8px 8px 4px;
+	color: #50575e;
+	font-size: 12px;
+}
+
+.runline-vars__menu .components-menu-item__info-wrapper {
+	align-items: flex-start;
+	text-align: left;
+}
+
+/* Search and filters above the list of bars. */
+.runline-list-filter {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+	margin: 0 0 12px;
+}
+
+.runline-list-filter .components-search-control {
+	flex: 1 1 260px;
+	max-width: 420px;
+}
+
+.runline-list-none {
+	padding: 16px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+}
+
+/* Search above the groups of the design gallery. */
+.runline-gallery__search {
+	max-width: 420px;
+	margin: 0 0 12px;
+}
+
+.runline-gallery__none {
+	margin: 0 0 16px;
+	color: #50575e;
+}
+
+/* "Why don't I see it?" */
+.runline-why {
+	max-width: 640px;
+}
+
+.runline-why__list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.runline-why__list li {
+	margin: 0 0 8px;
+	padding: 8px 12px;
+	border-left: 3px solid #c3c4c7;
+	background: #f6f7f7;
+	line-height: 1.5;
+}
+
+.runline-why__list .is-stop {
+	border-left-color: #d63638;
+	background: #fcf0f1;
+}
+
+.runline-why__list .is-ok {
+	border-left-color: #00a32a;
+}
+
+/* "Earlier versions" */
+.runline-history {
+	max-width: 680px;
+}
+
+.runline-history__list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.runline-history__list li {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	justify-content: space-between;
+	padding: 8px 0;
+	border-bottom: 1px solid #f0f0f1;
+}
+
+.runline-history__list .runline-muted {
+	display: block;
+	max-width: 460px;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
 }

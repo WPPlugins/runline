@@ -81,7 +81,7 @@ function runline_admin_post_types() {
 
 function runline_app_page() {
 	// Notices of other plugins go above the app (WordPress moves them after .wp-header-end), not into its header.
-	echo '<div class="wrap runline-wrap"><hr class="wp-header-end"><div id="runline-app"><p class="runline-loading">' . esc_html__( 'Loading…', 'runline' ) . '</p></div></div>';
+	echo '<div class="wrap runline-wrap"><hr class="wp-header-end">' . runline_error_note_html() . '<div id="runline-app"><p class="runline-loading">' . esc_html__( 'Loading…', 'runline' ) . '</p></div></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- runline_error_note_html() escapes its parts.
 }
 
 add_action(
@@ -100,6 +100,11 @@ add_action(
 		runline_register_assets();
 		wp_enqueue_style( 'runline' );
 		wp_enqueue_media();
+		// "Install Dayslot" opens the WordPress window "Install plugin" (only offered to who may install plugins).
+		if ( runline_dayslot_get()['modal'] ) {
+			add_thickbox();
+			wp_enqueue_script( 'plugin-install' );
+		}
 
 		wp_enqueue_script( 'runline-admin', RUNLINE_URL . 'build/index.js', array_merge( $asset['dependencies'], array( 'runline' ) ), $asset['version'], true );
 		wp_enqueue_style( 'runline-admin', RUNLINE_URL . 'build/style-index.css', array( 'wp-components' ), $asset['version'] );
@@ -135,6 +140,8 @@ add_action(
 					'dayslotOn'   => runline_dayslot_on(),
 					'dayslotEnd'  => runline_dayslot_deadline(),
 					'dayslotUrl'  => RUNLINE_DAYSLOT_URL,
+					'dayslotGet'  => runline_dayslot_get(),
+					'hintsClosed' => runline_hints_closed(),
 					'shipping'    => array(
 						'auto' => runline_free_shipping_threshold( runline_default_settings() ),
 						'fmt'  => runline_price_format(),
@@ -188,6 +195,7 @@ add_action(
 						'omnisend_key'   => isset( $value['omnisend_key'] ) ? sanitize_text_field( $value['omnisend_key'] ) : '',
 						'webhook_key'    => isset( $value['webhook_key'] ) ? esc_url_raw( trim( $value['webhook_key'] ), array( 'https', 'http' ) ) : '',
 						'analytics'      => ! empty( $value['analytics'] ),
+						'weekly_report'  => ! empty( $value['weekly_report'] ),
 						'language'       => isset( $value['language'] ) && isset( runline_languages()[ $value['language'] ] ) ? $value['language'] : '',
 					);
 				},
@@ -242,6 +250,18 @@ function runline_settings_page() {
 					<td>
 						<label><input type="checkbox" name="runline_options[stats]" value="1" <?php checked( $options['stats'] ); ?>> <?php esc_html_e( 'Count views and clicks of the bars', 'runline' ); ?></label>
 						<p class="description"><?php esc_html_e( 'Only numbers per day are stored, without cookies. Against fake views and clicks the site keeps a scrambled code of each visitor (not the IP address) for one day.', 'runline' ); ?> <?php esc_html_e( 'The browser sends one small request to your site the first time a visitor sees the bars in a session (all bars of the page together), and one for each click.', 'runline' ); ?></p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Weekly report', 'runline' ); ?></th>
+					<td>
+						<label><input type="checkbox" name="runline_options[weekly_report]" value="1" <?php checked( $options['weekly_report'] ); ?>> <?php esc_html_e( 'Send me the views and clicks of my bars by e-mail every Monday', 'runline' ); ?></label>
+						<p class="description">
+							<?php
+							/* translators: %s: e-mail address of the site admin. */
+							echo esc_html( sprintf( __( 'To %s (Settings → General → Administration e-mail address). Only when the statistics are on and the bars were seen.', 'runline' ), get_option( 'admin_email' ) ) );
+							?>
+						</p>
 					</td>
 				</tr>
 				<tr>

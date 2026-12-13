@@ -31,6 +31,9 @@ import Preview from './preview';
 import StatsTab from './stats';
 import { loadGoogleFont } from './fonts';
 import Gallery, { designById } from './gallery';
+import { DayslotLink } from './dayslot-link';
+import WhyButton from './why';
+import HistoryButton from './history';
 
 const TABS = [
 	{
@@ -251,6 +254,11 @@ export default function Editor( { barId, designId, go, notify, setGuard } ) {
 			'This bar shows only where you put its shortcode.',
 			'runline'
 		);
+	} else if ( 'product' === settings.position ) {
+		viewHelp = __(
+			'This bar shows on product pages, under the "Add to cart" button.',
+			'runline'
+		);
 	} else if ( ! active || dirty ) {
 		viewHelp = __(
 			'Switch the bar on and save to see it on the site.',
@@ -320,6 +328,25 @@ export default function Editor( { barId, designId, go, notify, setGuard } ) {
 					>
 						{ __( 'View on site', 'runline' ) }
 					</Button>
+				) }
+				{ !! id && <WhyButton id={ id } dirty={ dirty } /> }
+				{ !! id && (
+					<HistoryButton
+						id={ id }
+						onRestore={ ( oldTitle, old ) => {
+							setTitle( oldTitle );
+							setSettings( ( current ) => ( {
+								...old,
+								enabled: current.enabled,
+							} ) );
+							notify(
+								__(
+									'The earlier version is in the editor. Save to keep it.',
+									'runline'
+								)
+							);
+						} }
+					/>
 				) }
 				<Button
 					variant="primary"
@@ -459,6 +486,7 @@ function ContentTab( { settings, set, previewB, setPreviewB } ) {
 						max={ config.maxItems }
 						oneByOne={ ONE_BY_ONE.includes( settings.mode ) }
 					/>
+					{ talksDelivery( settings ) && <DayslotHint /> }
 				</>
 			) }
 			{ 'manual' === settings.source.type && (
@@ -543,13 +571,7 @@ function DayslotNeeded( { settings } ) {
 				'The delivery date, pickup date, places left, the timer until the next delivery date and the rules about days without delivery come from Dayslot, our free plugin for WooCommerce delivery dates. Without it, these messages are not shown on the site.',
 				'runline'
 			) }{ ' ' }
-			<a
-				href={ config.dayslotUrl }
-				target="_blank"
-				rel="noopener noreferrer"
-			>
-				{ __( 'Dayslot on WordPress.org', 'runline' ) }
-			</a>
+			<DayslotLink />
 		</p>
 	);
 }
@@ -1222,30 +1244,37 @@ function DisplayTab( { settings, set, id, notify } ) {
 				role="radiogroup"
 				aria-label={ __( 'Where', 'runline' ) }
 			>
-				{ config.choices.position.map( ( choice ) => (
-					<button
-						type="button"
-						role="radio"
-						aria-checked={ settings.position === choice.value }
-						key={ choice.value }
-						className={
-							'runline-position runline-position--' +
-							choice.value +
-							( settings.position === choice.value
-								? ' is-active'
-								: '' )
-						}
-						onClick={ () => set( { position: choice.value } ) }
-					>
-						<span
-							className="runline-position__pic"
-							aria-hidden="true"
+				{ config.choices.position
+					.filter(
+						( choice ) =>
+							'product' !== choice.value ||
+							config.woo ||
+							'product' === settings.position
+					)
+					.map( ( choice ) => (
+						<button
+							type="button"
+							role="radio"
+							aria-checked={ settings.position === choice.value }
+							key={ choice.value }
+							className={
+								'runline-position runline-position--' +
+								choice.value +
+								( settings.position === choice.value
+									? ' is-active'
+									: '' )
+							}
+							onClick={ () => set( { position: choice.value } ) }
 						>
-							<i />
-						</span>
-						{ choice.label }
-					</button>
-				) ) }
+							<span
+								className="runline-position__pic"
+								aria-hidden="true"
+							>
+								<i />
+							</span>
+							{ choice.label }
+						</button>
+					) ) }
 			</div>
 			{ 'top' === settings.position && (
 				<ToggleControl
@@ -1254,6 +1283,14 @@ function DisplayTab( { settings, set, id, notify } ) {
 					onChange={ ( sticky ) => set( { sticky } ) }
 					__nextHasNoMarginBottom
 				/>
+			) }
+			{ 'product' === settings.position && (
+				<p className="runline-help">
+					{ __(
+						'Under the "Add to cart" button of every product page (WooCommerce). Use the display rules to show it only on some products or categories.',
+						'runline'
+					) }
+				</p>
 			) }
 			{ 'bottom' === settings.position && (
 				<p className="runline-help">
@@ -1502,6 +1539,20 @@ function BaseControlPicker( {
 	);
 }
 
+// Messages about delivery or pickup dates ("order by 14:00 for delivery tomorrow"), in the languages of Runline.
+const DELIVERY_WORDS =
+	/deliver|shipping (today|tomorrow)|ships? (today|tomorrow)|order (by|before|until)|pick ?up|click (and|&) collect|dostaw|odbi[oó]r|zamów do|доставк|самовывоз|самовивіз|livraison|retrait|liefer|abhol|entreg|recog|consegn|ritir|bezorg|afhal|doruč|vyzvednut/i;
+function talksDelivery( settings ) {
+	// A bar with Dayslot dates already has its own note (DayslotNeeded).
+	return (
+		!! config.dayslot &&
+		! usesDayslot( settings ) &&
+		settings.items.some( ( item ) =>
+			DELIVERY_WORDS.test( item.text || '' )
+		)
+	);
+}
+
 // One quiet line about Dayslot (our WooCommerce delivery date plugin) next to the shop features, until closed.
 let dayslotClosed = false;
 function DayslotHint() {
@@ -1512,16 +1563,10 @@ function DayslotHint() {
 	return (
 		<p className="runline-hint">
 			{ __(
-				'Shop with deliveries? Dayslot, our plugin, lets customers pick the delivery date and time at checkout.',
+				'Shop with deliveries? Dayslot, our free plugin, lets customers pick the delivery date and time at checkout — and Runline can then show "Next delivery: tomorrow" by itself.',
 				'runline'
 			) }{ ' ' }
-			<a
-				href={ config.dayslot }
-				target="_blank"
-				rel="noopener noreferrer"
-			>
-				{ __( 'Learn more', 'runline' ) }
-			</a>
+			<DayslotLink />
 			<Button
 				icon="no-alt"
 				size="small"

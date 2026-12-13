@@ -1257,3 +1257,13 @@
 		animation: none;
 	}
 }
+
+/* Bars of the place "Product pages, under Add to cart" (WooCommerce). */
+.runline-product-place {
+	clear: both;
+	margin: 12px 0;
+}
+
+.runline-product-place .runline + .runline {
+	margin-top: 8px;
+}

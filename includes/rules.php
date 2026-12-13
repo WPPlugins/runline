@@ -16,33 +16,36 @@ defined( 'ABSPATH' ) || exit;
  */
 function runline_rules_types() {
 	$types = array(
-		'front'      => array( __( 'Home page', 'runline' ), 'page', 'none', 'server' ),
-		'posts_page' => array( __( 'Blog (latest posts) page', 'runline' ), 'page', 'none', 'server' ),
-		'singular'   => array( __( 'Pages, posts or products', 'runline' ), 'page', 'ids', 'server' ),
-		'post_type'  => array( __( 'All items of a post type', 'runline' ), 'page', 'post_types', 'server' ),
-		'term'       => array( __( 'Categories and tags', 'runline' ), 'page', 'terms', 'server' ),
-		'search'     => array( __( 'Search results', 'runline' ), 'page', 'none', 'server' ),
-		'404'        => array( __( 'Page not found (404)', 'runline' ), 'page', 'none', 'server' ),
-		'url'        => array( __( 'Address (URL) contains', 'runline' ), 'page', 'text', 'server' ),
-		'logged_in'  => array( __( 'Logged-in visitors', 'runline' ), 'visitor', 'none', 'server' ),
-		'guest'      => array( __( 'Guests (not logged in)', 'runline' ), 'visitor', 'none', 'server' ),
-		'role'       => array( __( 'User role', 'runline' ), 'visitor', 'roles', 'server' ),
-		'language'   => array( __( 'Site language', 'runline' ), 'visitor', 'languages', 'server' ),
-		'utm'        => array( __( 'Came with a UTM tag containing', 'runline' ), 'visitor', 'text', 'client' ),
-		'referrer'   => array( __( 'Came from a site containing', 'runline' ), 'visitor', 'text', 'client' ),
-		'country'    => array( __( 'Country of the visitor', 'runline' ), 'visitor', 'countries', 'client' ),
-		'new_visit'  => array( __( 'First visit to the site', 'runline' ), 'visitor', 'none', 'client' ),
-		'returning'  => array( __( 'Returning visitor', 'runline' ), 'visitor', 'none', 'client' ),
-		'pages_seen' => array( __( 'Viewed at least this many pages in this visit', 'runline' ), 'visitor', 'number', 'client' ),
+		'front'       => array( __( 'Home page', 'runline' ), 'page', 'none', 'server' ),
+		'posts_page'  => array( __( 'Blog (latest posts) page', 'runline' ), 'page', 'none', 'server' ),
+		'singular'    => array( __( 'Pages, posts or products', 'runline' ), 'page', 'ids', 'server' ),
+		'post_type'   => array( __( 'All items of a post type', 'runline' ), 'page', 'post_types', 'server' ),
+		'term'        => array( __( 'Categories and tags', 'runline' ), 'page', 'terms', 'server' ),
+		'search'      => array( __( 'Search results', 'runline' ), 'page', 'none', 'server' ),
+		'404'         => array( __( 'Page not found (404)', 'runline' ), 'page', 'none', 'server' ),
+		'url'         => array( __( 'Address (URL) contains', 'runline' ), 'page', 'text', 'server' ),
+		'logged_in'   => array( __( 'Logged-in visitors', 'runline' ), 'visitor', 'none', 'server' ),
+		'guest'       => array( __( 'Guests (not logged in)', 'runline' ), 'visitor', 'none', 'server' ),
+		'role'        => array( __( 'User role', 'runline' ), 'visitor', 'roles', 'server' ),
+		'language'    => array( __( 'Site language', 'runline' ), 'visitor', 'languages', 'server' ),
+		'utm'         => array( __( 'Came with a UTM tag containing', 'runline' ), 'visitor', 'text', 'client' ),
+		'referrer'    => array( __( 'Came from a site containing', 'runline' ), 'visitor', 'text', 'client' ),
+		'country'     => array( __( 'Country of the visitor', 'runline' ), 'visitor', 'countries', 'client' ),
+		'new_visit'   => array( __( 'First visit to the site', 'runline' ), 'visitor', 'none', 'client' ),
+		'returning'   => array( __( 'Returning visitor', 'runline' ), 'visitor', 'none', 'client' ),
+		'pages_seen'  => array( __( 'Viewed at least this many pages in this visit', 'runline' ), 'visitor', 'number', 'client' ),
+		// 1.4.0: "Order by 14:00 for delivery today" before, "Orders for today are closed" after (site time zone).
+		'before_time' => array( __( 'Before a time of day (e.g. orders still taken today)', 'runline' ), 'time', 'time', 'client' ),
+		'after_time'  => array( __( 'From a time of day (e.g. orders for today closed)', 'runline' ), 'time', 'time', 'client' ),
 	);
 	if ( class_exists( 'WooCommerce' ) ) {
 		$types += array(
-			'woo_shop'     => array( __( 'Shop page', 'runline' ), 'woo', 'none', 'server' ),
-			'woo_products' => array( __( 'Product pages', 'runline' ), 'woo', 'none', 'server' ),
-			'woo_cart'     => array( __( 'Cart', 'runline' ), 'woo', 'none', 'server' ),
-			'woo_checkout' => array( __( 'Checkout', 'runline' ), 'woo', 'none', 'server' ),
-			'woo_account'  => array( __( 'My account', 'runline' ), 'woo', 'none', 'server' ),
-			'cart_total'   => array( __( 'Cart total between', 'runline' ), 'woo', 'range', 'client' ),
+			'woo_shop'        => array( __( 'Shop page', 'runline' ), 'woo', 'none', 'server' ),
+			'woo_products'    => array( __( 'Product pages', 'runline' ), 'woo', 'none', 'server' ),
+			'woo_cart'        => array( __( 'Cart', 'runline' ), 'woo', 'none', 'server' ),
+			'woo_checkout'    => array( __( 'Checkout', 'runline' ), 'woo', 'none', 'server' ),
+			'woo_account'     => array( __( 'My account', 'runline' ), 'woo', 'none', 'server' ),
+			'cart_total'      => array( __( 'Cart total between', 'runline' ), 'woo', 'range', 'client' ),
 			// Days off of Dayslot (our free delivery date plugin); without Dayslot they never match.
 			'ds_off_today'    => array( __( 'No delivery today (Dayslot)', 'runline' ), 'woo', 'none', 'client' ),
 			'ds_off_tomorrow' => array( __( 'No delivery tomorrow (Dayslot)', 'runline' ), 'woo', 'none', 'client' ),
@@ -68,6 +71,7 @@ function runline_rules_groups() {
 		'page'    => __( 'Pages', 'runline' ),
 		'woo'     => __( 'WooCommerce', 'runline' ),
 		'visitor' => __( 'Visitor', 'runline' ),
+		'time'    => __( 'Time of day', 'runline' ),
 	);
 }
 
@@ -123,6 +127,9 @@ function runline_rules_sanitize_list( $rules ) {
 				break;
 			case 'number':
 				$value = isset( $value ) && is_numeric( $value ) ? min( 100, max( 1, (int) $value ) ) : 2;
+				break;
+			case 'time':
+				$value = preg_match( '/^([01]\d|2[0-3]):[0-5]\d$/', (string) $value ) ? (string) $value : '14:00';
 				break;
 			case 'range':
 				$value = array(

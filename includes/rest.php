@@ -17,6 +17,9 @@ defined( 'ABSPATH' ) || exit;
 
 define( 'RUNLINE_REST_NS', 'runline/v1' );
 
+// Earlier versions kept for each bar ("Earlier versions" in the editor).
+const RUNLINE_HISTORY_MAX = 10;
+
 add_action( 'rest_api_init', 'runline_rest_routes' );
 
 function runline_rest_routes() {
@@ -83,6 +86,41 @@ function runline_rest_routes() {
 	);
 	register_rest_route(
 		RUNLINE_REST_NS,
+		'/bars/(?P<id>\d+)/history',
+		array(
+			'methods'             => WP_REST_Server::READABLE,
+			'callback'            => function ( WP_REST_Request $request ) {
+				$out = array();
+				foreach ( runline_history( (int) $request['id'] ) as $version ) {
+					$settings = json_decode( $version['settings'], true );
+					$out[]    = array(
+						'time'     => (int) $version['time'],
+						'when'     => wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), (int) $version['time'] ),
+						'user'     => $version['user'] ? (string) get_the_author_meta( 'display_name', (int) $version['user'] ) : '',
+						'title'    => (string) $version['title'],
+						'settings' => runline_sanitize_settings( is_array( $settings ) ? $settings : array() ),
+					);
+				}
+				return rest_ensure_response( $out );
+			},
+			'permission_callback' => $admin,
+			'args'                => $id,
+		)
+	);
+	register_rest_route(
+		RUNLINE_REST_NS,
+		'/bars/(?P<id>\d+)/why',
+		array(
+			'methods'             => WP_REST_Server::READABLE,
+			'callback'            => function ( WP_REST_Request $request ) {
+				return rest_ensure_response( runline_why( (int) $request['id'] ) );
+			},
+			'permission_callback' => $admin,
+			'args'                => $id,
+		)
+	);
+	register_rest_route(
+		RUNLINE_REST_NS,
 		'/bars/(?P<id>\d+)/duplicate',
 		array(
 			'methods'             => WP_REST_Server::CREATABLE,
@@ -123,7 +161,7 @@ function runline_rest_routes() {
 			'args'                => array(
 				'hint' => array(
 					'type'     => 'string',
-					'enum'     => array( 'dayslot' ),
+					'enum'     => array( 'dayslot', 'dayslot_gallery', 'dayslot_wizard', 'dayslot_vars' ), // As in runline_hints(), not loaded here.
 					'required' => true,
 				),
 			),
@@ -247,7 +285,7 @@ function runline_rest_bar( $id ) {
 }
 
 function runline_rest_list() {
-	$ids    = get_posts(
+	$ids = get_posts(
 		array(
 			'post_type'      => RUNLINE_POST_TYPE,
 			'post_status'    => array( 'publish', 'draft', 'private' ),
@@ -345,7 +383,8 @@ function runline_rest_create( WP_REST_Request $request ) {
 function runline_rest_update( WP_REST_Request $request ) {
 	$id    = (int) $request['id'];
 	$title = $request->get_param( 'title' );
-	$post  = array(
+	runline_history_add( $id );
+	$post = array(
 		'ID'          => $id,
 		'post_status' => 'publish',
 	);
@@ -460,4 +499,42 @@ function runline_rest_import( WP_REST_Request $request ) {
 		++$added;
 	}
 	return rest_ensure_response( array( 'added' => $added ) );
+}
+
+/**
+ * Earlier versions of a bar (newest first, at most RUNLINE_HISTORY_MAX): { time, user, title, settings (JSON) }.
+ *
+ * @param int $id Bar ID.
+ */
+function runline_history( $id ) {
+	$history = json_decode( (string) get_post_meta( $id, '_runline_history', true ), true );
+	return is_array( $history ) ? $history : array();
+}
+
+/**
+ * Keeps the saved version of a bar before it is saved again (only when something will change is it useful, so
+ * the same version is not kept twice in a row).
+ *
+ * @param int $id Bar ID.
+ */
+function runline_history_add( $id ) {
+	$json = (string) get_post_meta( $id, RUNLINE_META, true );
+	if ( '' === $json ) {
+		return;
+	}
+	$history = runline_history( $id );
+	$title   = (string) get_post_field( 'post_title', $id, 'raw' );
+	if ( $history && $history[0]['settings'] === $json && $history[0]['title'] === $title ) {
+		return;
+	}
+	array_unshift(
+		$history,
+		array(
+			'time'     => time(),
+			'user'     => get_current_user_id(),
+			'title'    => $title,
+			'settings' => $json,
+		)
+	);
+	update_post_meta( $id, '_runline_history', wp_slash( wp_json_encode( array_slice( $history, 0, RUNLINE_HISTORY_MAX ), JSON_UNESCAPED_UNICODE ) ) );
 }

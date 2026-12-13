@@ -3,13 +3,16 @@
  */
 import { useState, useRef } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
-import { newKey } from './api';
+import { config, newKey } from './api';
+import { DayslotNote } from './dayslot-link';
 import {
 	BaseControl,
 	Button,
 	ColorIndicator,
 	ColorPicker,
 	Dropdown,
+	MenuGroup,
+	MenuItem,
 	TextControl,
 	CheckboxControl,
 	SelectControl,
@@ -67,7 +70,7 @@ export function ColorField( {
 			__nextHasNoMarginBottom
 		>
 			<Dropdown
-				popoverProps={ { placement: 'bottom-start' } }
+				popoverProps={ { placement: 'bottom-start', shift: true } }
 				renderToggle={ ( { isOpen, onToggle } ) => (
 					<Button
 						id={ id }
@@ -194,7 +197,7 @@ export function SeparatorField( { value, onChange } ) {
 function EmojiPicker( { value, onChange } ) {
 	return (
 		<Dropdown
-			popoverProps={ { placement: 'bottom-start' } }
+			popoverProps={ { placement: 'bottom-start', shift: true } }
 			renderToggle={ ( { isOpen, onToggle } ) => (
 				<Button
 					className="runline-item__emoji"
@@ -318,6 +321,8 @@ export function ItemsEditor( { items, onChange, max, oneByOne } ) {
 	const hasExtras = ( item ) =>
 		!! ( item.bg || item.color || item.device || item.duration );
 	const [ over, setOver ] = useState( null );
+	// The message a variable from "Insert a variable" goes into: the last one you typed in.
+	const [ focused, setFocused ] = useState( 0 );
 	const listId = useId( 'runline-items' );
 	const update = ( index, changes ) =>
 		onChange(
@@ -419,6 +424,7 @@ export function ItemsEditor( { items, onChange, max, oneByOne } ) {
 								onChange={ ( text ) =>
 									update( index, { text } )
 								}
+								onFocus={ () => setFocused( index ) }
 								placeholder={ __( 'Your message', 'runline' ) }
 								aria-label={ sprintf(
 									/* translators: %d: item number. */ __(
@@ -668,6 +674,19 @@ export function ItemsEditor( { items, onChange, max, oneByOne } ) {
 				>
 					{ __( 'Add item', 'runline' ) }
 				</Button>
+				{ items.length > 0 && (
+					<VarsMenu
+						onPick={ ( name ) => {
+							const index = Math.min( focused, items.length - 1 );
+							const text = (
+								items[ index ].text || ''
+							).trimEnd();
+							update( index, {
+								text: ( text ? text + ' ' : '' ) + name,
+							} );
+						} }
+					/>
+				) }
 				<span className="runline-muted">
 					{ sprintf(
 						/* translators: 1: items now, 2: most items. */ __(
@@ -680,5 +699,112 @@ export function ItemsEditor( { items, onChange, max, oneByOne } ) {
 				</span>
 			</div>
 		</div>
+	);
+}
+
+/**
+ * "Insert a variable": the variables of the texts with a short meaning; a click adds one to the end of the message
+ * you last typed in. The Dayslot ones say where they come from (without Dayslot: a link to get it).
+ */
+function VarsMenu( { onPick } ) {
+	const shop = [
+		[ '{free_shipping_left}', __( 'left to free shipping', 'runline' ) ],
+		[ '{cart_total}', __( 'cart total of the visitor', 'runline' ) ],
+		[ '{cart_count}', __( 'products in the cart', 'runline' ) ],
+	];
+	const groups = [
+		[
+			__( 'Texts', 'runline' ),
+			[
+				[
+					'{countdown}',
+					__( 'the timer of the bar (Offers tab)', 'runline' ),
+				],
+				[ '{coupon}', __( 'the coupon code (Offers tab)', 'runline' ) ],
+				[ '{date}', __( 'today’s date', 'runline' ) ],
+				[ '{site_name}', __( 'the name of your site', 'runline' ) ],
+				[
+					'{visitor_country}',
+					__( 'country of the visitor', 'runline' ),
+				],
+				[ '{open_now}', __( '"Open now" / "Closed now"', 'runline' ) ],
+			],
+		],
+		...( config.woo ? [ [ __( 'Shop', 'runline' ), shop ] ] : [] ),
+		...( config.woo || config.dayslotOn
+			? [
+					[
+						__( 'Delivery dates (Dayslot)', 'runline' ),
+						[
+							[
+								'{delivery_date}',
+								__(
+									'next delivery: today, tomorrow or the date',
+									'runline'
+								),
+							],
+							[
+								'{pickup_date}',
+								__( 'next pickup date', 'runline' ),
+							],
+							[
+								'{places_left}',
+								__(
+									'delivery places left (5 or fewer)',
+									'runline'
+								),
+							],
+						],
+					],
+				]
+			: [] ),
+	];
+	return (
+		<Dropdown
+			className="runline-vars"
+			popoverProps={ { placement: 'bottom-start', shift: true } }
+			renderToggle={ ( { isOpen, onToggle } ) => (
+				<Button
+					variant="tertiary"
+					icon="editor-code"
+					onClick={ onToggle }
+					aria-expanded={ isOpen }
+				>
+					{ __( 'Insert a variable', 'runline' ) }
+				</Button>
+			) }
+			renderContent={ ( { onClose } ) => (
+				<div className="runline-vars__menu">
+					{ groups.map( ( [ label, vars ] ) => (
+						<MenuGroup label={ label } key={ label }>
+							{ vars.map( ( [ name, meaning ] ) => (
+								<MenuItem
+									key={ name }
+									info={ meaning }
+									onClick={ () => {
+										onPick( name );
+										onClose();
+									} }
+								>
+									{ name }
+								</MenuItem>
+							) ) }
+						</MenuGroup>
+					) ) }
+					{ ( config.woo || config.dayslotOn ) &&
+						! config.dayslotOn && (
+							<DayslotNote
+								hint="dayslot_vars"
+								className="runline-vars__note"
+							>
+								{ __(
+									'The delivery dates come from Dayslot, our free plugin for WooCommerce delivery dates.',
+									'runline'
+								) }
+							</DayslotNote>
+						) }
+				</div>
+			) }
+		/>
 	);
 }

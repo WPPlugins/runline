@@ -8,6 +8,9 @@ defined( 'ABSPATH' ) || exit;
 add_action(
 	'elementor/widgets/register',
 	function ( $widgets_manager ) {
+		if ( ! is_object( $widgets_manager ) || ! method_exists( $widgets_manager, 'register' ) || ! class_exists( '\\Elementor\\Widget_Base' ) ) {
+			return;
+		}
 		require_once RUNLINE_DIR . 'includes/class-runline-elementor-widget.php';
 		$widgets_manager->register( new Runline_Elementor_Widget() );
 	}

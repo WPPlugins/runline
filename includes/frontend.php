@@ -77,6 +77,7 @@ function runline_options() {
 			'webhook_key'    => '',
 			'language'       => '',
 			'analytics'      => true,
+			'weekly_report'  => false,
 		)
 	);
 }
@@ -112,6 +113,10 @@ function runline_bar_gate( $post_id, $settings, $place ) {
 				'o' => runline_tz_offset(),
 			);
 		}
+		if ( array_intersect( array( 'before_time', 'after_time' ), $types ) ) {
+			// Minutes of the site time zone from UTC now (for the time of day in the browser).
+			$gate['tzo'] = runline_tz_offset();
+		}
 		if ( in_array( 'cart_total', $types, true ) ) {
 			$gate['cartUrl'] = esc_url_raw( rest_url( 'wc/store/v1/cart' ) );
 		}
@@ -131,7 +136,7 @@ function runline_bar_gate( $post_id, $settings, $place ) {
  * @param string $position "top" or "bottom".
  */
 function runline_bars_at( $position ) {
-	if ( is_admin() || is_feed() || is_embed() ) {
+	if ( is_admin() || is_feed() || is_embed() || ( 'product' === $position && ! is_singular( 'product' ) ) ) {
 		return array();
 	}
 	$bars = array();
@@ -223,34 +228,45 @@ function runline_enqueue_assets() {
 add_action(
 	'wp_enqueue_scripts',
 	function () {
-		$placed = array_merge( runline_bars_at( 'top' ), runline_bars_at( 'bottom' ) );
-		$needed = (bool) $placed;
-		if ( ! $needed && is_singular() ) {
-			// A shortcode or block of a bar that is on: load the style in <head> so the bar does not jump.
-			$needed = runline_content_has_bar( get_post() );
-		}
-		foreach ( $placed as $bar ) {
-			runline_enqueue_font( $bar[1] );
-		}
-		if ( $needed ) {
-			runline_enqueue_assets();
-			// The checker of visitor rules goes into <head>, before any bar.
-			add_action(
-				'wp_head',
-				function () {
-					wp_print_inline_script_tag( runline_gate_runtime() );
-					do_action( 'runline_gate_printed' );
-				},
-				1
-			);
-		}
+		runline_safely( 'runline_frontend_assets' );
 	}
 );
+
+/**
+ * The files of the bars (only on pages that show one) and the checker of visitor rules in <head>.
+ */
+function runline_frontend_assets() {
+		$placed = array_merge( runline_bars_at( 'top' ), runline_bars_at( 'bottom' ), runline_bars_at( 'product' ) );
+		$needed = (bool) $placed;
+	if ( ! $needed && is_singular() ) {
+		// A shortcode or block of a bar that is on: load the style in <head> so the bar does not jump.
+		$needed = runline_content_has_bar( get_post() );
+	}
+	foreach ( $placed as $bar ) {
+		runline_enqueue_font( $bar[1] );
+	}
+	if ( $needed ) {
+		runline_enqueue_assets();
+		// The checker of visitor rules goes into <head>, before any bar.
+		add_action(
+			'wp_head',
+			function () {
+				runline_safely(
+					function () {
+						wp_print_inline_script_tag( runline_gate_runtime() );
+						do_action( 'runline_gate_printed' );
+					}
+				);
+			},
+			1
+		);
+	}
+}
 
 add_action(
 	'wp_body_open',
 	function () {
-		runline_print_bars( 'top', false );
+		runline_safely( 'runline_print_bars', '', 'top', false );
 	},
 	5
 );
@@ -260,9 +276,9 @@ add_action(
 	function () {
 		// Themes without wp_body_open: the top bars are printed here and moved to the top at once.
 		if ( ! did_action( 'wp_body_open' ) ) {
-			runline_print_bars( 'top', true );
+			runline_safely( 'runline_print_bars', '', 'top', true );
 		}
-		runline_print_bars( 'bottom', false );
+		runline_safely( 'runline_print_bars', '', 'bottom', false );
 	},
 	5
 );
@@ -309,7 +325,51 @@ function runline_print_bars( $position, $move ) {
 	echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in runline_render_bar().
 }
 
-add_shortcode( 'runline', 'runline_shortcode' );
+/**
+ * Bars of the place "Product pages, under Add to cart" (WooCommerce): printed once per page, after the form of the
+ * classic product page or after the add to cart block of block themes.
+ *
+ * @param string $html Block HTML (empty for the classic hook, which prints).
+ * @return string
+ */
+function runline_product_bars( $html = '' ) {
+	static $done = false;
+	if ( $done || ! is_singular( 'product' ) || ( in_the_loop() && get_queried_object_id() !== get_the_ID() ) ) {
+		return $html;
+	}
+	$out = '';
+	foreach ( runline_bars_at( 'product' ) as $bar ) {
+		$out .= runline_render_bar( $bar[0], $bar[1], 'manual', $bar[2] );
+	}
+	$done = true;
+	return '' === $out ? $html : $html . '<div class="runline-product-place">' . $out . '</div>';
+}
+
+add_action(
+	'woocommerce_after_add_to_cart_form',
+	function () {
+		echo runline_safely( 'runline_product_bars', '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in runline_render_bar().
+	}
+);
+
+add_filter(
+	'render_block',
+	function ( $html, $block ) {
+		if ( isset( $block['blockName'] ) && in_array( $block['blockName'], array( 'woocommerce/add-to-cart-form', 'woocommerce/add-to-cart-with-options' ), true ) ) {
+			return runline_safely( 'runline_product_bars', $html, $html );
+		}
+		return $html;
+	},
+	10,
+	2
+);
+
+add_shortcode(
+	'runline',
+	function ( $atts ) {
+		return runline_safely( 'runline_shortcode', '', $atts );
+	}
+);
 
 /**
  * [runline id="123"] — the bar in the content, sized by its container. Without an ID: the first switched-on bar.

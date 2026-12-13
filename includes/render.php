@@ -441,7 +441,7 @@ function runline_gate_config( $key, $settings, $gate, $end ) {
 		$config['closable']  = 1;
 		$config['closeDays'] = (int) $settings['close_days'];
 	}
-	foreach ( array( 'show', 'hide', 'sched', 'group', 'cartUrl', 'countryUrl', 'dsOff' ) as $part ) {
+	foreach ( array( 'show', 'hide', 'sched', 'group', 'cartUrl', 'countryUrl', 'dsOff', 'tzo' ) as $part ) {
 		if ( ! empty( $gate[ $part ] ) ) {
 			$config[ $part ] = $gate[ $part ];
 		}

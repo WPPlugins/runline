@@ -127,7 +127,8 @@ export default function Preview( { settings, extra = {} } ) {
 						<span />
 					</div>
 					<Lines />
-					{ 'manual' === position && bar }
+					{ ( 'manual' === position || 'product' === position ) &&
+						bar }
 					<Lines />
 					{ 'bottom' === position && bar }
 				</div>

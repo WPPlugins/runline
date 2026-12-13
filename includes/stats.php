@@ -229,13 +229,18 @@ function runline_stats_get( $bar_id, $days = 30 ) {
 }
 
 /**
- * Totals of the last 30 days for all bars: bar ID => { views, clicks }.
+ * Totals of the last days for all bars: bar ID => { views, clicks }.
+ *
+ * @param int $days Number of days up to today (30 for the list of bars).
+ * @param int $skip Days before today to leave out (7 = the week before the last one).
  */
-function runline_stats_totals() {
+function runline_stats_totals( $days = 30, $skip = 0 ) {
 	global $wpdb;
-	$from = gmdate( 'Y-m-d', strtotime( current_time( 'Y-m-d' ) ) - 29 * DAY_IN_SECONDS );
-	$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT bar_id, SUM(views) AS views, SUM(clicks) AS clicks FROM %i WHERE day >= %s GROUP BY bar_id', runline_stats_table(), $from ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- list of bars in the admin.
-	$out  = array();
+	$today = strtotime( current_time( 'Y-m-d' ) );
+	$from  = gmdate( 'Y-m-d', $today - ( $days + $skip - 1 ) * DAY_IN_SECONDS );
+	$to    = gmdate( 'Y-m-d', $today - $skip * DAY_IN_SECONDS );
+	$rows  = $wpdb->get_results( $wpdb->prepare( 'SELECT bar_id, SUM(views) AS views, SUM(clicks) AS clicks FROM %i WHERE day >= %s AND day <= %s GROUP BY bar_id', runline_stats_table(), $from, $to ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- list of bars in the admin.
+	$out   = array();
 	foreach ( (array) $rows as $row ) {
 		$out[ (int) $row['bar_id'] ] = array(
 			'views'  => (int) $row['views'],
@@ -487,3 +492,96 @@ add_action(
 		);
 	}
 );
+
+/**
+ * The weekly e-mail to the admin (Runline → Settings, off by default): views, clicks and click rate of each bar in
+ * the last 7 days, compared with the 7 days before.
+ *
+ * @return string Text of the e-mail; empty when there is nothing to tell.
+ */
+function runline_weekly_report_text() {
+	$now    = runline_stats_totals( 7 );
+	$before = runline_stats_totals( 7, 7 );
+	if ( ! $now && ! $before ) {
+		return '';
+	}
+	$rate  = function ( $row ) {
+		return $row['views'] ? number_format_i18n( 100 * $row['clicks'] / $row['views'], 1 ) . '%' : '—';
+	};
+	$lines = array();
+	$sum   = array(
+		'views'  => 0,
+		'clicks' => 0,
+	);
+	arsort( $now );
+	foreach ( $now + $before as $id => $row ) {
+		if ( RUNLINE_POST_TYPE !== get_post_type( $id ) ) {
+			continue;
+		}
+		$row  = isset( $now[ $id ] ) ? $now[ $id ] : array(
+			'views'  => 0,
+			'clicks' => 0,
+		);
+		$old  = isset( $before[ $id ] ) ? $before[ $id ] : array(
+			'views'  => 0,
+			'clicks' => 0,
+		);
+		$diff = $old['views'] ? round( 100 * ( $row['views'] - $old['views'] ) / $old['views'] ) : null;
+		/* translators: 1: bar name, 2: views, 3: clicks, 4: click rate, 5: change of views against the week before, e.g. "+12%". */
+		$lines[]        = sprintf( __( '%1$s: %2$s views, %3$s clicks, click rate %4$s (views %5$s against the week before)', 'runline' ), get_the_title( $id ), number_format_i18n( $row['views'] ), number_format_i18n( $row['clicks'] ), $rate( $row ), null === $diff ? '—' : ( $diff > 0 ? '+' : '' ) . $diff . '%' );
+		$sum['views']  += $row['views'];
+		$sum['clicks'] += $row['clicks'];
+	}
+	if ( ! $lines ) {
+		return '';
+	}
+	$text = sprintf(
+		/* translators: %s: site name. */
+		__( 'Your Runline bars on %s in the last 7 days:', 'runline' ),
+		wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES )
+	) . "\n\n";
+	$text .= '• ' . implode( "\n• ", $lines ) . "\n\n";
+	/* translators: 1: views, 2: clicks, 3: click rate. */
+	$text .= sprintf( __( 'All bars: %1$s views, %2$s clicks, click rate %3$s.', 'runline' ), number_format_i18n( $sum['views'] ), number_format_i18n( $sum['clicks'] ), $rate( $sum ) ) . "\n\n";
+	$text .= __( 'Statistics of each bar, by day and by message:', 'runline' ) . ' ' . admin_url( 'admin.php?page=runline' ) . "\n";
+	$text .= __( 'You get this e-mail because the weekly report is on in Runline → Settings. Switch it off there.', 'runline' ) . "\n";
+	return $text;
+}
+
+/**
+ * Sends the weekly e-mail (WP-Cron event runline_weekly_report).
+ */
+function runline_weekly_report() {
+	$options = runline_options();
+	if ( empty( $options['weekly_report'] ) || ! runline_stats_on() ) {
+		return;
+	}
+	$text = runline_weekly_report_text();
+	if ( '' === $text ) {
+		return;
+	}
+	wp_mail(
+		get_option( 'admin_email' ),
+		/* translators: %s: site name. */
+		sprintf( __( 'Runline: your bars this week (%s)', 'runline' ), wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ) ),
+		$text
+	);
+}
+add_action( 'runline_weekly_report', 'runline_weekly_report' );
+
+/**
+ * Plans the weekly e-mail when it is on, removes it when it is off.
+ */
+function runline_weekly_report_schedule() {
+	$on   = ! empty( runline_options()['weekly_report'] );
+	$next = wp_next_scheduled( 'runline_weekly_report' );
+	if ( $on && ! $next ) {
+		// Monday morning, 8:00 in the site time zone.
+		$monday = new DateTime( 'next monday 08:00', wp_timezone() );
+		wp_schedule_event( $monday->getTimestamp(), 'weekly', 'runline_weekly_report' );
+	} elseif ( ! $on && $next ) {
+		wp_clear_scheduled_hook( 'runline_weekly_report' );
+	}
+}
+add_action( 'update_option_runline_options', 'runline_weekly_report_schedule' );
+add_action( 'add_option_runline_options', 'runline_weekly_report_schedule' );

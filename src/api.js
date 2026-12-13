@@ -94,6 +94,8 @@ export const api = {
 			path: BASE + '/bars/' + id + '/duplicate',
 			method: 'POST',
 		} ).then( bar ),
+	history: ( id ) => apiFetch( { path: BASE + '/bars/' + id + '/history' } ),
+	why: ( id ) => apiFetch( { path: BASE + '/bars/' + id + '/why' } ),
 	setActive: ( id, active ) =>
 		apiFetch( {
 			path: BASE + '/bars/' + id + '/active',

@@ -2,9 +2,9 @@
 Contributors: creonix
 Tags: announcement bar, notification bar, marquee, news ticker, scrolling text
 Requires at least: 6.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.1
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,11 +23,11 @@ Use it as a **notification bar** or **top bar** above your header, a **sticky ba
 Most announcement bar plugins keep the countdown, the e-mail signup, the statistics or the A/B tests for a paid Pro version. Runline does not have one:
 
 * **No Pro version**, no trial, no license key, no "upgrade" buttons, no ads in your dashboard.
-* **Every feature on this page is in the free plugin** — countdown, signup, recent sales, click stats, A/B tests, display rules, schedule, all 100+ designs.
+* **Every feature on this page is in the free plugin** — countdown, signup, recent sales, click stats, A/B tests, display rules, schedule, all 150+ designs.
 * **Unlimited bars**, unlimited messages, on unlimited sites.
 * No account with us, nothing sent to our servers.
 
-Pick one of 100+ ready designs — Black Friday, free shipping, Christmas, newsletter, reviews, breaking news, tilted landing-page ribbons and more — or start from scratch. Type your messages, pick colours and watch the live preview change with every key you press — on a computer or phone screen, on a light or dark page. Save without reloading, and the bar is on your site.
+Pick one of 150+ ready designs — Black Friday, free shipping, Christmas and New Year, newsletter, reviews, breaking news, tilted landing-page ribbons and more — or start from scratch. Type your messages, pick colours and watch the live preview change with every key you press — on a computer or phone screen, on a light or dark page. Save without reloading, and the bar is on your site.
 
 = Light and fast =
 
@@ -84,20 +84,31 @@ Runline works on any WordPress site. When WooCommerce is active, you also get:
 * **Free shipping progress**: "Add 37,00 zł more for free shipping" with a progress line, from the visitor's cart, updated when products are added.
 * **Countdown to the end of a product sale** — taken from the product itself, nothing to type twice.
 * Products as messages, and display rules for the shop, product pages, cart, checkout and cart total.
-* **Delivery dates** with Dayslot, our free plugin for WooCommerce delivery dates: "Next delivery: tomorrow", "Order in 02:15:30 — delivery tomorrow", "Delivery places left for Saturday: 3", the next pickup day, a bar that shows only before a day without delivery, and its free delivery amount for the free shipping progress.
+
+= Delivery dates for WooCommerce shops =
+
+Do you deliver or let customers pick up on a chosen day — flowers, cakes, balloons, groceries, catering, furniture? With [Dayslot](https://wordpress.org/plugins/dayslot/), our free plugin for WooCommerce delivery dates, customers choose the day and time at checkout, and Runline shows the real dates in the bar by itself:
+
+* "Next delivery: **tomorrow**", "Pick up in our shop: **Saturday**" — they change every day by themselves, also on cached pages.
+* "Order in **02:15:30** — delivery today": a timer until the next delivery date changes.
+* "Only **3** delivery places left for Saturday", and a bar that shows only before a day without delivery.
+* The free delivery amount of Dayslot in the free shipping progress.
+* 21 ready designs in the group "Delivery dates (Dayslot)", also for product pages — or answer 3 questions and get your bar. Without Dayslot the wizard makes a bar with a daily timer ("order by 14:00").
 
 = Show it exactly where you want =
 
 * **Any number of bars** at the same time, each with its own place and priority — two at the top stand one under another, or let only the most important one show.
-* **Display rules**: "Show on…" and "Do not show on…" — home page, chosen pages, posts and products, post types, categories and tags, search, 404, addresses containing a text; WooCommerce shop, product pages, cart, checkout, my account, cart total; logged-in visitors, guests, user roles, site language (WPML, Polylang); visitors who came with a UTM tag or from a certain site (Google, Facebook, Instagram…); first visit or returning visitor; visitors who have seen at least a number of pages; country of the visitor (with Cloudflare or a hosting that tells the country).
+* **Display rules**: "Show on…" and "Do not show on…" — home page, chosen pages, posts and products, post types, categories and tags, search, 404, addresses containing a text; WooCommerce shop, product pages, cart, checkout, my account, cart total; logged-in visitors, guests, user roles, site language (WPML, Polylang); visitors who came with a UTM tag or from a certain site (Google, Facebook, Instagram…); first visit or returning visitor; visitors who have seen at least a number of pages; before or from a time of day ("orders for today closed"); country of the visitor (with Cloudflare or a hosting that tells the country).
 * **When it comes in**: at once, after some seconds, or after the visitor scrolls part of the page — with a short slide.
 * **Schedule**: from / until a date and time, days of the week, hours of the day — in the time zone of your site.
+* **Product pages** (WooCommerce): a line under the "Add to cart" button, e.g. "Order now — next delivery tomorrow".
 * **Any container**: top of the site, bottom of the screen, or any place with the block, the Elementor widget or the shortcode — a column, a sidebar, a small box. The bar takes the width of that place; "limited width", alignment and rounded corners for more.
 * Works with page caching: rules about the visitor and the time are checked in the browser.
+* **"Why don't I see it?"**: one click in the editor tells you what keeps a bar off the site. **Earlier versions** of every bar are kept, and a bar that runs into a problem on your site is skipped instead of breaking the page.
 
 = Features =
 
-* 100+ free ready designs in eight groups: shop, marketing, coupons & signups, reviews & trust, holidays (also Grandparents' Day, Women's Day, Children's Day, Advent), news, landing pages, minimal, and trades — balloons and parties, flowers, cafés, gyms, salons, real estate, schools — all with readable colours (WCAG AA contrast)
+* 150+ free ready designs in ten groups: shop, carousels, delivery dates, coupons & signups, reviews & trust, holidays (also Christmas, New Year, St. Nicholas Day, Grandparents' Day, Women's Day, Children's Day, Advent), news, landing pages, minimal, and trades — balloons and parties, flowers, cafés, gyms, salons, real estate, schools — all with readable colours (WCAG AA contrast)
 * "Change design" takes the look of another design and keeps your texts
 * Top of the site, bottom of the screen, or anywhere with the Runline block (Gutenberg), the Runline Elementor widget or the `[runline]` shortcode
 * Up to 50 messages per bar, each with an emoji (quick picker) and an optional link (same or new tab); drag to reorder
@@ -132,7 +143,7 @@ Runline works on any WordPress site. When WooCommerce is active, you also get:
 
 = Is Runline really free? Is there a Pro version? =
 
-Yes, it is completely free, and there is no Pro version. All features — the three kinds of timers, e-mail signup with nine e-mail services, a coupon for subscribing, contact buttons, recent sales, click statistics, A/B tests, Google Analytics events, display rules, schedule and all 100+ designs — are in the plugin you download from WordPress.org. No license key, no limits on bars or sites, no upgrade notices.
+Yes, it is completely free, and there is no Pro version. All features — the three kinds of timers, e-mail signup with nine e-mail services, a coupon for subscribing, contact buttons, recent sales, click statistics, A/B tests, Google Analytics events, display rules, schedule and all 150+ designs — are in the plugin you download from WordPress.org. No license key, no limits on bars or sites, no upgrade notices.
 
 = Why is it free? =
 
@@ -195,7 +206,7 @@ No. The bar is a few kilobytes of CSS and JavaScript, loaded only on pages that 
 == Screenshots ==
 
 1. A sale bar with a countdown and a button at the top of a shop, the free shipping progress at the bottom.
-2. 100+ ready designs in eight groups, with live thumbnails.
+2. 150+ ready designs in ten groups, with live thumbnails and a search.
 3. The bar editor with the live preview: your messages.
 4. Appearance: tilted and crossed ribbons, gradients, borders, shadows and fonts.
 5. Display rules and schedule: where, when and for whom the bar shows.
@@ -226,6 +237,25 @@ Runline works without any external service. Two optional features connect to one
 * **Google Fonts** — only when you choose a Google font for a bar. Your server downloads the font once from fonts.googleapis.com and fonts.gstatic.com and keeps it in your uploads folder; visitors get it from your site, so no visitor data goes to Google. [Google Fonts terms](https://developers.google.com/fonts/terms), [privacy](https://policies.google.com/privacy).
 
 == Changelog ==
+
+= 1.4.0 =
+Delivery dates, a safer plugin, and tools to find your way.
+
+* Safer: if anything in a bar goes wrong on your site (for example with another plugin), the page opens without the bar instead of a WordPress "critical error", and Runline tells you why on its own screens.
+* "Why don't I see it?" in the editor: Runline checks the bar and says in plain words what keeps it off the site — switched off, schedule, rules, an ended timer, not placed on any page, or closed by yourself in this browser.
+* Earlier versions: the last 10 saved versions of every bar, back in the editor with one click.
+* Search and filters in the list of bars (on / off, place), and a search in the design gallery.
+* New place for WooCommerce shops: product pages, under the "Add to cart" button — for example "Order now — next delivery tomorrow".
+* New display rules "Before a time of day" and "From a time of day": "Order by 14:00 for delivery today" in the morning, "Orders for today are closed" after.
+* Weekly report by e-mail (off by default): views, clicks and click rate of each bar, every Monday.
+* 10 new winter designs: Christmas carousel, countdown to Christmas Eve and to the New Year, St. Nicholas Day, last day for Christmas delivery, holiday opening hours, New Year sale and more.
+* New group in the design gallery for shops: "Delivery dates (Dayslot)" — 21 ready bars with the next delivery or pickup date, the places left and a timer until the next delivery (balloons, flowers, cakes, groceries, bakery, catering, furniture, gifts, weekend delivery, product pages, "how delivery works" and more). 156 designs in all.
+* "A bar for your deliveries in 3 questions": what you offer, until what time you take orders, which colour — and the bar is ready.
+* "Insert a variable" next to the messages: every variable with a short meaning, added with one click.
+* Help page: how to show delivery dates in the bar, step by step.
+* Dayslot, our free plugin for WooCommerce delivery dates, now installs in the usual WordPress window right from Runline, without leaving the dashboard ("Activate Dayslot" when it is installed but switched off).
+* A message about delivery or pickup ("order by 14:00 for delivery tomorrow") gets one quiet line about Dayslot next to it. This line and the other notes about Dayslot can be closed for good.
+* The menu "Insert a variable" fits on phone screens.
 
 = 1.3.1 =
 * Fixed: a fatal error in background requests on sites with WooPayments or Jetpack (Jetpack Sync asks for the links of the plugin outside the dashboard).

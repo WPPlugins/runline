@@ -118,6 +118,14 @@ window.runlineGate = function ( id ) {
 			};
 			return -1 !== c.dsOff.d.indexOf( day.getUTCFullYear() + '-' + two( day.getUTCMonth() + 1 ) + '-' + two( day.getUTCDate() ) );
 		}
+		if ( 'before_time' === rule.type || 'after_time' === rule.type ) {
+			// Time of day in the site time zone (c.tzo = its offset in minutes now).
+			var site = new Date( now + ( c.tzo || 0 ) * 60000 );
+			var hm = String( v || '' ).split( ':' );
+			var minutes = site.getUTCHours() * 60 + site.getUTCMinutes();
+			var limit = parseInt( hm[ 0 ], 10 ) * 60 + ( parseInt( hm[ 1 ], 10 ) || 0 );
+			return 'before_time' === rule.type ? minutes < limit : minutes >= limit;
+		}
 		if ( 'pages_seen' === rule.type ) {
 			return visit().pages >= ( parseInt( v, 10 ) || 1 );
 		}

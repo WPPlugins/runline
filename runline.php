@@ -3,7 +3,7 @@
  * Plugin Name:       Runline – Marquee, News Ticker & Announcement Bar
  * Plugin URI:        https://creonix.pl/
  * Description:       100% free, no Pro version. A scrolling announcement bar for the top or bottom of your site, or anywhere with a block, an Elementor widget or a shortcode. 100+ ready designs, countdown, e-mail signup, click stats and A/B tests — every feature included. Without jQuery.
- * Version:           1.3.1
+ * Version:           1.4.0
  * Author:            Creonix
  * Author URI:        https://creonix.pl
  * Requires at least: 6.6
@@ -16,11 +16,12 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'RUNLINE_VERSION', '1.3.1' );
+define( 'RUNLINE_VERSION', '1.4.0' );
 define( 'RUNLINE_FILE', __FILE__ );
 define( 'RUNLINE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'RUNLINE_URL', plugin_dir_url( __FILE__ ) );
 
+require_once RUNLINE_DIR . 'includes/safety.php';
 require_once RUNLINE_DIR . 'includes/rules.php';
 require_once RUNLINE_DIR . 'includes/language.php';
 require_once RUNLINE_DIR . 'includes/fonts.php';
@@ -34,12 +35,15 @@ require_once RUNLINE_DIR . 'includes/post-type.php';
 require_once RUNLINE_DIR . 'includes/render.php';
 require_once RUNLINE_DIR . 'includes/frontend.php';
 require_once RUNLINE_DIR . 'includes/rest.php';
+require_once RUNLINE_DIR . 'includes/why.php';
 require_once RUNLINE_DIR . 'includes/designs.php';
 require_once RUNLINE_DIR . 'includes/designs-more.php';
 require_once RUNLINE_DIR . 'includes/designs-extra.php';
 require_once RUNLINE_DIR . 'includes/designs-2026.php';
 require_once RUNLINE_DIR . 'includes/designs-features.php';
 require_once RUNLINE_DIR . 'includes/designs-carousel.php';
+require_once RUNLINE_DIR . 'includes/designs-delivery.php';
+require_once RUNLINE_DIR . 'includes/designs-winter.php';
 require_once RUNLINE_DIR . 'includes/block.php';
 require_once RUNLINE_DIR . 'includes/elementor.php';
 
@@ -55,6 +59,7 @@ register_deactivation_hook(
 	RUNLINE_FILE,
 	function () {
 		wp_clear_scheduled_hook( 'runline_signup_retry' );
+		wp_clear_scheduled_hook( 'runline_weekly_report' );
 	}
 );
 
@@ -74,9 +79,15 @@ add_action(
 add_filter(
 	'plugin_action_links_' . plugin_basename( RUNLINE_FILE ),
 	function ( $links ) {
-		// Not runline_admin_url(): other plugins (Jetpack Sync in WooPayments) ask for these links outside the admin too.
-		$url = admin_url( 'admin.php?page=runline' );
-		array_unshift( $links, '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Bars', 'runline' ) . '</a>' );
-		return $links;
+		return runline_safely(
+			function () use ( $links ) {
+				$links = (array) $links;
+				// Not runline_admin_url(): other plugins (Jetpack Sync in WooPayments) ask for these links outside the admin too.
+				$url = admin_url( 'admin.php?page=runline' );
+				array_unshift( $links, '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Bars', 'runline' ) . '</a>' );
+				return $links;
+			},
+			$links
+		);
 	}
 );

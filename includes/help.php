@@ -21,11 +21,93 @@ function runline_dayslot_installed() {
 }
 
 /**
+ * The notes about Dayslot on Runline screens an admin can close for good (user meta runline_hint_<name>).
+ */
+function runline_hints() {
+	return array( 'dayslot', 'dayslot_gallery', 'dayslot_wizard', 'dayslot_vars' );
+}
+
+/**
+ * The ones the current admin has closed.
+ */
+function runline_hints_closed() {
+	$closed = array();
+	foreach ( runline_hints() as $hint ) {
+		if ( get_user_meta( get_current_user_id(), 'runline_hint_' . $hint, true ) ) {
+			$closed[] = $hint;
+		}
+	}
+	return $closed;
+}
+
+/**
  * The one-line hint about Dayslot in the bar editor: only with WooCommerce, without Dayslot, until the admin closes it.
  */
 function runline_dayslot_hint() {
 	return class_exists( 'WooCommerce' ) && ! runline_dayslot_installed() && ! get_user_meta( get_current_user_id(), 'runline_hint_dayslot', true );
 }
+
+/**
+ * How to get Dayslot from Runline screens: the WordPress window "Install plugin" (one click, no leaving the
+ * dashboard), "Activate" when it is installed but off, or the page on WordPress.org for users who cannot install.
+ *
+ * @return array{url: string, modal: bool, label: string}
+ */
+function runline_dayslot_get() {
+	if ( defined( 'DAYSLOT_VERSION' ) ) {
+		return array(
+			'url'   => RUNLINE_DAYSLOT_URL,
+			'modal' => false,
+			'label' => __( 'Dayslot on WordPress.org', 'runline' ),
+		);
+	}
+	if ( runline_dayslot_installed() && current_user_can( 'activate_plugins' ) ) {
+		return array(
+			'url'   => add_query_arg( '_wpnonce', wp_create_nonce( 'activate-plugin_dayslot/dayslot.php' ), admin_url( 'plugins.php?action=activate&plugin=' . rawurlencode( 'dayslot/dayslot.php' ) ) ), // Not wp_nonce_url(): its "&amp;" would break the link in React.
+			'modal' => false,
+			'label' => __( 'Activate Dayslot', 'runline' ),
+		);
+	}
+	if ( current_user_can( 'install_plugins' ) ) {
+		return array(
+			'url'   => self_admin_url( 'plugin-install.php?tab=plugin-information&plugin=dayslot&TB_iframe=true&width=772&height=640' ),
+			'modal' => true,
+			'label' => __( 'Install Dayslot — free', 'runline' ),
+		);
+	}
+	return array(
+		'url'   => RUNLINE_DAYSLOT_URL,
+		'modal' => false,
+		'label' => __( 'Dayslot on WordPress.org', 'runline' ),
+	);
+}
+
+/**
+ * The link of runline_dayslot_get() as HTML (the Help page).
+ *
+ * @param string $classes Extra classes.
+ */
+function runline_dayslot_link_html( $classes = 'button' ) {
+	$get = runline_dayslot_get();
+	if ( $get['modal'] ) {
+		add_thickbox();
+		wp_enqueue_script( 'plugin-install' );
+		return '<a class="' . esc_attr( $classes . ' thickbox open-plugin-details-modal' ) . '" href="' . esc_url( $get['url'] ) . '">' . esc_html( $get['label'] ) . '</a>';
+	}
+	$external = 0 === strpos( $get['url'], 'https://wordpress.org/' );
+	return '<a class="' . esc_attr( $classes ) . '" href="' . esc_url( $get['url'] ) . '"' . ( $external ? ' target="_blank" rel="noopener"' : '' ) . '>' . esc_html( $get['label'] ) . '</a>';
+}
+
+// The window "Install plugin" of WordPress on the Help page.
+add_action(
+	'admin_enqueue_scripts',
+	function ( $hook ) {
+		if ( false !== strpos( (string) $hook, 'runline-help' ) && runline_dayslot_get()['modal'] ) {
+			add_thickbox();
+			wp_enqueue_script( 'plugin-install' );
+		}
+	}
+);
 
 add_action(
 	'admin_menu',
@@ -87,6 +169,22 @@ function runline_help_page() {
 			<li><code>{places_left}</code> — <?php esc_html_e( 'delivery places left on the next delivery date, shown only when there are 5 or fewer (with Dayslot)', 'runline' ); ?></li>
 		</ul>
 
+		<?php if ( runline_design_delivery() ) : ?>
+			<h2 id="delivery"><?php esc_html_e( 'Delivery dates in the bar (WooCommerce)', 'runline' ); ?></h2>
+			<?php if ( ! runline_dayslot_on() ) : ?>
+				<p><?php esc_html_e( '"Next delivery: tomorrow", "Order in 02:15:30 — delivery today", "3 places left for Saturday": the dates come from Dayslot, our free plugin for WooCommerce delivery dates, and change by themselves every day, also on cached pages.', 'runline' ); ?></p>
+			<?php endif; ?>
+			<ol>
+				<?php if ( ! runline_dayslot_on() ) : ?>
+					<li><?php esc_html_e( 'Install Dayslot: customers choose the day and time of delivery or pickup at checkout.', 'runline' ); ?> <?php echo runline_dayslot_link_html( '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in runline_dayslot_link_html(). ?></li>
+					<li><?php esc_html_e( 'In its short setup wizard, set your delivery days, until what time you take orders and how many orders a day you can deliver.', 'runline' ); ?></li>
+				<?php endif; ?>
+				<li><?php esc_html_e( 'In Runline → Add bar open the group "Delivery dates (Dayslot)": pick a ready bar or answer 3 questions.', 'runline' ); ?></li>
+				<li><?php esc_html_e( 'Or write your own message with {delivery_date}, {pickup_date} or {places_left} (button "Insert a variable").', 'runline' ); ?></li>
+			</ol>
+			<p><a class="button" href="<?php echo esc_url( add_query_arg( 'cat', 'delivery', runline_admin_url( 'new' ) ) ); ?>"><?php esc_html_e( 'Delivery designs', 'runline' ); ?></a></p>
+		<?php endif; ?>
+
 		<h2><?php esc_html_e( 'Questions', 'runline' ); ?></h2>
 		<?php foreach ( $faq as $question => $answer ) : ?>
 			<h3><?php echo esc_html( $question ); ?></h3>
@@ -105,7 +203,7 @@ function runline_help_page() {
 		<div class="card runline-more">
 			<h3>Dayslot</h3>
 			<p><?php esc_html_e( 'Let customers choose the date and time of delivery or pickup — or of an event — right in the WooCommerce checkout.', 'runline' ); ?></p>
-			<p><a class="button" href="<?php echo esc_url( RUNLINE_DAYSLOT_URL ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Learn more', 'runline' ); ?></a></p>
+			<p><?php echo runline_dayslot_link_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in runline_dayslot_link_html(). ?></p>
 		</div>
 	</div>
 	<?php
