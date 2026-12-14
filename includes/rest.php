@@ -161,7 +161,7 @@ function runline_rest_routes() {
 			'args'                => array(
 				'hint' => array(
 					'type'     => 'string',
-					'enum'     => array( 'dayslot', 'dayslot_gallery', 'dayslot_wizard', 'dayslot_vars' ), // As in runline_hints(), not loaded here.
+					'enum'     => array( 'dayslot', 'dayslot_gallery', 'dayslot_wizard', 'dayslot_vars', 'dayslot_list', 'dayslot_ready', 'dayslot_product', 'dayslot_xmas' ), // As in runline_hints(), not loaded here.
 					'required' => true,
 				),
 			),

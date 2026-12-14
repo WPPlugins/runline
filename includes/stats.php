@@ -544,6 +544,10 @@ function runline_weekly_report_text() {
 	/* translators: 1: views, 2: clicks, 3: click rate. */
 	$text .= sprintf( __( 'All bars: %1$s views, %2$s clicks, click rate %3$s.', 'runline' ), number_format_i18n( $sum['views'] ), number_format_i18n( $sum['clicks'] ), $rate( $sum ) ) . "\n\n";
 	$text .= __( 'Statistics of each bar, by day and by message:', 'runline' ) . ' ' . admin_url( 'admin.php?page=runline' ) . "\n";
+	// A shop that delivers on chosen days may not know it can show the dates (only without Dayslot, only here).
+	if ( class_exists( 'WooCommerce' ) && ! defined( 'DAYSLOT_VERSION' ) && ! file_exists( WP_PLUGIN_DIR . '/dayslot/dayslot.php' ) ) {
+		$text .= "\n" . __( 'Tip: show your next delivery date in the bar ("Next delivery: tomorrow") with Dayslot, our free plugin for WooCommerce delivery dates:', 'runline' ) . ' https://wordpress.org/plugins/dayslot/' . "\n\n";
+	}
 	$text .= __( 'You get this e-mail because the weekly report is on in Runline → Settings. Switch it off there.', 'runline' ) . "\n";
 	return $text;
 }

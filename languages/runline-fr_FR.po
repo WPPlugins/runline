@@ -7,7 +7,7 @@ msgstr ""
 "X-Domain: runline\n"
 "Language: fr_FR\n"
 
-#: includes/admin.php:15 includes/admin.php:16 includes/post-type.php:21 src/list.js:180
+#: includes/admin.php:15 includes/admin.php:16 includes/post-type.php:21 src/list.js:181
 msgid "Runline"
 msgstr "Runline"
 
@@ -23,7 +23,7 @@ msgstr "Tous les bandeaux"
 msgid "Runline settings"
 msgstr "Réglages de Runline"
 
-#: includes/admin.php:24 src/list.js:509
+#: includes/admin.php:24 src/list.js:512
 msgid "Settings"
 msgstr "Réglages"
 
@@ -2042,7 +2042,7 @@ msgstr "Jusqu’à dimanche minuit"
 msgid "Free shipping today"
 msgstr "Livraison offerte aujourd’hui"
 
-#: includes/designs.php:86 src/list.js:235
+#: includes/designs.php:86 src/list.js:238
 msgid "Free shipping"
 msgstr "Livraison offerte"
 
@@ -2290,7 +2290,7 @@ msgstr "Installer Dayslot — gratuit"
 msgid "Runline help"
 msgstr "Aide de Runline"
 
-#: includes/help.php:115 includes/help.php:235
+#: includes/help.php:115 includes/help.php:246
 msgid "Help"
 msgstr "Aide"
 
@@ -2346,11 +2346,11 @@ msgstr "Cliquez sur Exporter dans la liste et sur Importer sur l’autre site. L
 msgid "Your first bar in two minutes"
 msgstr "Votre premier bandeau en deux minutes"
 
-#: includes/help.php:143 includes/post-type.php:23 includes/post-type.php:24 src/list.js:187
+#: includes/help.php:143 includes/post-type.php:23 includes/post-type.php:24 src/list.js:188
 msgid "Add bar"
 msgstr "Ajouter un bandeau"
 
-#: includes/help.php:145 src/list.js:322
+#: includes/help.php:145 src/list.js:325
 msgid "Shortcode"
 msgstr "Code court"
 
@@ -2459,102 +2459,138 @@ msgid "Delivery designs"
 msgstr "Designs pour la livraison"
 
 #: includes/help.php:188
+msgid "Works with"
+msgstr "Fonctionne avec"
+
+#: includes/help.php:190
+msgid "free shipping progress, products and recent sales as messages, a line on product pages, rules for the shop, cart and checkout"
+msgstr "progression vers la livraison gratuite, produits et ventes récentes en messages, une ligne sur les pages produit, règles pour la boutique, le panier et la commande"
+
+#: includes/help.php:191
+msgid "Block editor"
+msgstr "Éditeur de blocs"
+
+#: includes/help.php:191
+msgid "the Runline block and the Runline widget put a bar into any page"
+msgstr "le bloc Runline et le widget Runline placent un bandeau dans n’importe quelle page"
+
+#: includes/help.php:192
+msgid "the texts of the bars are translated with your multilingual plugin"
+msgstr "les textes des bandeaux sont traduits avec votre extension multilingue"
+
+#: includes/help.php:193
+msgid "rules about the visitor and the time are checked in the browser, so cached pages stay right"
+msgstr "les règles sur le visiteur et l’heure sont vérifiées dans le navigateur, donc les pages en cache restent justes"
+
+#: includes/help.php:194
+msgid "views, clicks, coupon copies and signups as events"
+msgstr "vues, clics, copies de code promo et inscriptions en tant qu’événements"
+
+#: includes/help.php:195
+msgid "addresses from the signup form"
+msgstr "adresses du formulaire d’inscription"
+
+#: includes/help.php:196
+msgid "our free plugin for WooCommerce delivery dates: the next delivery or pickup date, places left and a timer until the next delivery right in the bar"
+msgstr "notre extension gratuite de dates de livraison pour WooCommerce : la prochaine date de livraison ou de retrait, les places restantes et un minuteur jusqu’à la prochaine livraison, directement dans le bandeau"
+
+#: includes/help.php:199
 msgid "Questions"
 msgstr "Questions"
 
-#: includes/help.php:194
+#: includes/help.php:205
 msgid "Need more help?"
 msgstr "Besoin d’aide ?"
 
-#: includes/help.php:195
+#: includes/help.php:206
 msgid "Ask in the support forum: we answer every question. Runline is free, with no paid version — a short review helps other people find it."
 msgstr "Posez votre question sur le forum d’assistance : nous répondons à chacune. Runline est gratuit, sans version payante — un court avis aide d’autres à le trouver."
 
-#: includes/help.php:197 includes/safety.php:85
+#: includes/help.php:208 includes/safety.php:85
 msgid "Support forum"
 msgstr "Forum d’assistance"
 
-#: includes/help.php:198 includes/help.php:346
+#: includes/help.php:209 includes/help.php:357
 msgid "Leave a review"
 msgstr "Laisser un avis"
 
-#: includes/help.php:199
+#: includes/help.php:210
 msgid "Runline by Creonix"
 msgstr "Runline par Creonix"
 
-#: includes/help.php:202
+#: includes/help.php:213
 msgid "More plugins by Creonix"
 msgstr "Autres extensions de Creonix"
 
-#: includes/help.php:205
+#: includes/help.php:216
 msgid "Let customers choose the date and time of delivery or pickup — or of an event — right in the WooCommerce checkout."
 msgstr "Vos clients choisissent la date et l’heure de livraison ou de retrait — ou d’un événement — directement au paiement WooCommerce."
 
-#: includes/help.php:219
+#: includes/help.php:230
 msgid "Runline adds announcement bars to the site. Here is what it stores and shows; copy what fits your site."
 msgstr "Runline ajoute des bandeaux d’annonce au site. Voici ce qu’il enregistre et affiche ; copiez ce qui convient à votre site."
 
-#: includes/help.php:220
+#: includes/help.php:231
 msgid "Suggested text:"
 msgstr "Texte suggéré :"
 
-#: includes/help.php:221
+#: includes/help.php:232
 msgid "When you subscribe with the form in an announcement bar, we keep your e-mail address, the date, the bar you used and, if the form asks for your consent, its text and the time you gave it. If the form is connected to an e-mail service (such as Mailchimp, MailerLite or Brevo), your address is also sent to that service."
 msgstr "Lorsque vous vous inscrivez avec le formulaire d’une barre d’annonce, nous conservons votre adresse e-mail, la date, la barre utilisée et, si le formulaire demande votre consentement, son texte et l’heure à laquelle vous l’avez donné. Si le formulaire est relié à un service d’e-mailing (comme Mailchimp, MailerLite ou Brevo), votre adresse est aussi envoyée à ce service."
 
-#: includes/help.php:222
+#: includes/help.php:233
 msgid "We count how many times each announcement bar is shown and clicked, per day. These numbers contain no cookies, no IP addresses and nothing that identifies you. To count a view only once, your browser keeps a note for the length of your visit (session storage)."
 msgstr "Nous comptons combien de fois par jour chaque bandeau d’annonce est affiché et cliqué. Ces chiffres ne contiennent ni cookies, ni adresses IP, ni rien qui vous identifie. Pour compter un affichage une seule fois, votre navigateur garde une note pendant votre visite (session storage)."
 
-#: includes/help.php:223
+#: includes/help.php:234
 msgid "Against fake clicks and views, the site keeps for one day a scrambled code made from your IP address and browser name (not the address itself), with the times you saw or clicked a bar."
 msgstr "Pour éviter les faux clics et les fausses vues, le site conserve pendant un jour un code brouillé obtenu à partir de votre adresse IP et du nom de votre navigateur (pas l'adresse elle-même), avec les moments où vous avez vu ou cliqué une barre."
 
-#: includes/help.php:224
+#: includes/help.php:235
 msgid "A bar can remember in your browser that you closed it, so it stays hidden."
 msgstr "Un bandeau peut se souvenir dans votre navigateur que vous l’avez fermé, pour rester masqué."
 
-#: includes/help.php:225
+#: includes/help.php:236
 msgid "If the \"Recent orders\" messages are on, the bar shows recent orders of our shop: the product, how long ago, and — as set by us — the first letter of the first name, the first name, or the city of the buyer."
 msgstr "Si les messages « Commandes récentes » sont activés, le bandeau affiche des commandes récentes de notre boutique : le produit, il y a combien de temps et — selon notre réglage — la première lettre du prénom, le prénom ou la ville de l’acheteur."
 
-#: includes/help.php:236
+#: includes/help.php:247
 msgid "Support"
 msgstr "Assistance"
 
-#: includes/help.php:237
+#: includes/help.php:248
 msgid "Rate Runline ★★★★★"
 msgstr "Noter Runline ★★★★★"
 
-#: includes/help.php:333
+#: includes/help.php:344
 msgid "Runline is ready."
 msgstr "Runline est prêt."
 
-#: includes/help.php:333
+#: includes/help.php:344
 msgid "Pick one of 100+ designs and put your first bar on the site in two minutes."
 msgstr "Choisissez parmi plus de 100 designs et mettez votre premier bandeau en ligne en deux minutes."
 
-#: includes/help.php:335 src/list.js:245
+#: includes/help.php:346 src/list.js:248
 msgid "Create your first bar"
 msgstr "Créer votre premier bandeau"
 
-#: includes/help.php:336 includes/render.php:373 src/block/edit.js:82 src/gallery.js:76 src/preview.js:34
+#: includes/help.php:347 includes/render.php:373 src/block/edit.js:82 src/gallery.js:76 src/preview.js:34
 msgid "Close"
 msgstr "Fermer"
 
-#: includes/help.php:344
+#: includes/help.php:355
 msgid "You have been using Runline for a while — we hope it helps. Runline is free; a short review on WordPress.org helps other people find it and keeps it free."
 msgstr "Vous utilisez Runline depuis un moment — nous espérons qu’il vous aide. Runline est gratuit ; un court avis sur WordPress.org aide d’autres à le trouver et le garde gratuit."
 
-#: includes/help.php:347
+#: includes/help.php:358
 msgid "Maybe later"
 msgstr "Plus tard"
 
-#: includes/help.php:348
+#: includes/help.php:359
 msgid "I already did"
 msgstr "C’est déjà fait"
 
-#: includes/help.php:361 includes/signup.php:821 includes/signup.php:848 includes/signup.php:865
+#: includes/help.php:372 includes/signup.php:821 includes/signup.php:848 includes/signup.php:865
 msgid "You cannot do this."
 msgstr "Vous ne pouvez pas faire cela."
 
@@ -2566,7 +2602,7 @@ msgstr "Modifier le bandeau"
 msgid "New bar"
 msgstr "Nouveau bandeau"
 
-#: includes/post-type.php:27 src/list.js:257
+#: includes/post-type.php:27 src/list.js:260
 msgid "Search bars"
 msgstr "Rechercher des bandeaux"
 
@@ -3186,7 +3222,7 @@ msgstr "En attente : %s ne l’a pas encore acceptée"
 msgid "Not sent: %s did not take it"
 msgstr "Non envoyée : %s ne l’a pas acceptée"
 
-#: includes/signup.php:806 src/list.js:461 src/list.js:501
+#: includes/signup.php:806 src/list.js:464 src/list.js:504
 msgid "Delete"
 msgstr "Supprimer"
 
@@ -3230,12 +3266,16 @@ msgstr "Tous les bandeaux : %1$s vues, %2$s clics, taux de clic %3$s."
 msgid "Statistics of each bar, by day and by message:"
 msgstr "Statistiques de chaque bandeau, par jour et par message :"
 
-#: includes/stats.php:547
+#: includes/stats.php:549
+msgid "Tip: show your next delivery date in the bar (\"Next delivery: tomorrow\") with Dayslot, our free plugin for WooCommerce delivery dates:"
+msgstr "Astuce : affichez la prochaine date de livraison dans le bandeau (« Prochaine livraison : demain ») avec Dayslot, notre extension gratuite de dates de livraison pour WooCommerce :"
+
+#: includes/stats.php:551
 msgid "You get this e-mail because the weekly report is on in Runline → Settings. Switch it off there."
 msgstr "Vous recevez cet e-mail car le rapport hebdomadaire est activé dans Runline → Réglages. Vous pouvez le désactiver là."
 
 #. translators: %s: site name.
-#: includes/stats.php:566
+#: includes/stats.php:570
 msgid "Runline: your bars this week (%s)"
 msgstr "Runline : vos bandeaux cette semaine (%s)"
 
@@ -3508,7 +3548,7 @@ msgstr "Afficher à partir du"
 msgid "Until (including)"
 msgstr "Jusqu'au (inclus)"
 
-#: src/controls.js:522 src/editor.js:1019
+#: src/controls.js:522 src/editor.js:1027
 msgid "Background"
 msgstr "Fond"
 
@@ -3516,7 +3556,7 @@ msgstr "Fond"
 msgid "Like the bar"
 msgstr "Comme la barre"
 
-#: src/controls.js:534 src/editor.js:1024 src/editor.js:1118
+#: src/controls.js:534 src/editor.js:1032 src/editor.js:1126
 msgid "Text"
 msgstr "Texte"
 
@@ -3625,7 +3665,43 @@ msgstr "Insérer une variable"
 msgid "The delivery dates come from Dayslot, our free plugin for WooCommerce delivery dates."
 msgstr "Les dates de livraison viennent de Dayslot, notre extension gratuite de dates de livraison pour WooCommerce."
 
-#: src/dayslot-link.js:63 src/editor.js:1573
+#: src/dayslot-card.js:63
+msgid "Dayslot is on — show your next delivery date"
+msgstr "Dayslot est activé — affichez votre prochaine date de livraison"
+
+#: src/dayslot-card.js:67
+msgid "Show your delivery dates in the bar"
+msgstr "Affichez vos dates de livraison dans le bandeau"
+
+#: src/dayslot-card.js:73
+msgid "Next delivery: tomorrow"
+msgstr "Prochaine livraison : demain"
+
+#: src/dayslot-card.js:76
+msgid "Order in 02:15:30 — delivery today"
+msgstr "Commandez d’ici 02:15:30 — livraison aujourd’hui"
+
+#: src/dayslot-card.js:82
+msgid "3 places left for Saturday"
+msgstr "Plus que 3 places pour samedi"
+
+#: src/dayslot-card.js:87
+msgid "Pick one of the ready delivery bars or answer 3 questions: the dates come from Dayslot and change by themselves every day."
+msgstr "Choisissez un bandeau de livraison prêt à l’emploi ou répondez à 3 questions : les dates viennent de Dayslot et changent toutes seules chaque jour."
+
+#: src/dayslot-card.js:91
+msgid "With Dayslot, our free plugin for WooCommerce delivery dates, customers choose the day and time at checkout, and the bar shows the dates by itself — also on cached pages."
+msgstr "Avec Dayslot, notre extension gratuite de dates de livraison pour WooCommerce, les clients choisissent le jour et l’heure à la commande, et le bandeau affiche les dates tout seul — même sur les pages en cache."
+
+#: src/dayslot-card.js:99
+msgid "Make a delivery bar"
+msgstr "Créer un bandeau de livraison"
+
+#: src/dayslot-card.js:105
+msgid "See the delivery designs"
+msgstr "Voir les designs de livraison"
+
+#: src/dayslot-card.js:115 src/dayslot-link.js:63 src/editor.js:1603
 msgid "Do not show again"
 msgstr "Ne plus afficher"
 
@@ -3770,7 +3846,7 @@ msgstr "Nom du bandeau, ex. Black Friday"
 msgid "Bar name"
 msgstr "Nom du bandeau"
 
-#: src/editor.js:297 src/list.js:267 src/list.js:316
+#: src/editor.js:297 src/list.js:270 src/list.js:319
 msgid "On the site"
 msgstr "Sur le site"
 
@@ -3811,795 +3887,803 @@ msgstr "Messages"
 msgid "They run one after another in a loop. Simple formatting works in the text: <strong>bold</strong>, <em>italic</em>. Variables: {date}, {site_name}, {coupon}, {countdown}, {free_shipping_left}, {cart_total}, {cart_count}, {visitor_country}, {open_now}, {delivery_date}, {pickup_date}, {places_left}. The calendar button gives a message its own dates."
 msgstr "Ils défilent l'un après l'autre en boucle. Une mise en forme simple fonctionne dans le texte : <strong>gras</strong>, <em>italique</em>. Variables : {date}, {site_name}, {coupon}, {countdown}, {free_shipping_left}, {cart_total}, {cart_count}, {visitor_country}, {open_now}, {delivery_date}, {pickup_date}, {places_left}. Le bouton calendrier donne des dates propres à un message."
 
-#: src/editor.js:510
+#: src/editor.js:492
+msgid "Holiday orders? With Dayslot, our free plugin, customers choose the delivery day at checkout, the days you do not deliver can be closed, and the bar shows the next free delivery date by itself."
+msgstr "Commandes des fêtes ? Avec Dayslot, notre extension gratuite, les clients choisissent le jour de livraison à la commande, les jours sans livraison peuvent être fermés, et le bandeau affiche tout seul la prochaine date de livraison libre."
+
+#: src/editor.js:518
 msgid "Fixed label"
 msgstr "Étiquette fixe"
 
-#: src/editor.js:513
+#: src/editor.js:521
 msgid "Label on the left"
 msgstr "Étiquette à gauche"
 
-#: src/editor.js:514
+#: src/editor.js:522
 msgid "Stays in place while the text moves, e.g. NEW or SALE. Empty = no label."
 msgstr "Reste en place pendant que le texte défile, ex. NOUVEAU ou SOLDES. Vide = pas d’étiquette."
 
-#: src/editor.js:526
+#: src/editor.js:534
 msgid "Label background"
 msgstr "Fond de l’étiquette"
 
-#: src/editor.js:531
+#: src/editor.js:539
 msgid "Label text"
 msgstr "Texte de l’étiquette"
 
-#: src/editor.js:570
+#: src/editor.js:578
 msgid "The delivery date, pickup date, places left, the timer until the next delivery date and the rules about days without delivery come from Dayslot, our free plugin for WooCommerce delivery dates. Without it, these messages are not shown on the site."
 msgstr "La date de livraison, la date de retrait, les créneaux restants, le minuteur jusqu’au changement de date et les règles sur les jours sans livraison viennent de Dayslot, notre extension gratuite de dates de livraison pour WooCommerce. Sans elle, ces messages ne s’affichent pas sur le site."
 
-#: src/editor.js:584
+#: src/editor.js:592
 msgid "Opening hours for {open_now}"
 msgstr "Horaires d'ouverture pour {open_now}"
 
-#: src/editor.js:586
+#: src/editor.js:594
 msgid "Open on"
 msgstr "Ouvert le"
 
-#: src/editor.js:593 src/rules.js:310
+#: src/editor.js:601 src/rules.js:310
 msgid "From"
 msgstr "De"
 
-#: src/editor.js:600 src/rules.js:318
+#: src/editor.js:608 src/rules.js:318
 msgid "To"
 msgstr "À"
 
-#: src/editor.js:606
+#: src/editor.js:614
 msgid "Text when open"
 msgstr "Texte quand c'est ouvert"
 
-#: src/editor.js:613
+#: src/editor.js:621
 msgid "Text when closed"
 msgstr "Texte quand c'est fermé"
 
 #. translators: %s: time zone of the site.
-#: src/editor.js:623
+#: src/editor.js:631
 msgid "No day ticked = every day. Time zone of the site: %s"
 msgstr "Aucun jour coché = tous les jours. Fuseau horaire du site : %s"
 
-#: src/editor.js:639
+#: src/editor.js:647
 msgid "Countdown timer"
 msgstr "Compte à rebours"
 
-#: src/editor.js:641
+#: src/editor.js:649
 msgid "Count down to a date (sales, offers, events)"
 msgstr "Compte à rebours jusqu’à une date (soldes, offres, événements)"
 
-#: src/editor.js:653
+#: src/editor.js:661
 msgid "Count down to"
 msgstr "Compte à rebours jusqu’à"
 
-#: src/editor.js:670 src/rules.js:528
+#: src/editor.js:678 src/rules.js:528
 msgid "Every day until"
 msgstr "Chaque jour jusqu’à"
 
 #. translators: %s: time zone of the site.
-#: src/editor.js:673 src/editor.js:722
+#: src/editor.js:681 src/editor.js:730
 msgid "Time zone of the site: %s"
 msgstr "Fuseau horaire du site : %s"
 
-#: src/editor.js:686
+#: src/editor.js:694
 msgid "Minutes for each visitor"
 msgstr "Minutes pour chaque visiteur"
 
-#: src/editor.js:690
+#: src/editor.js:698
 msgid "Starts when a visitor sees the bar for the first time and runs out for them alone."
 msgstr "Démarre quand un visiteur voit la barre pour la première fois et se termine pour lui seul."
 
-#: src/editor.js:705
+#: src/editor.js:713
 msgid "Product"
 msgstr "Produit"
 
-#: src/editor.js:719
+#: src/editor.js:727
 msgid "Ends at"
 msgstr "Se termine le"
 
-#: src/editor.js:734
+#: src/editor.js:742
 msgid "Where the timer is"
 msgstr "Emplacement du minuteur"
 
-#: src/editor.js:742
+#: src/editor.js:750
 msgid "Text before the timer"
 msgstr "Texte avant le minuteur"
 
-#: src/editor.js:754
+#: src/editor.js:762
 msgid "When the time is over"
 msgstr "Quand le temps est écoulé"
 
-#: src/editor.js:766
+#: src/editor.js:774
 msgid "Text after the end"
 msgstr "Texte après la fin"
 
-#: src/editor.js:779
+#: src/editor.js:787
 msgid "On these days (none ticked = every day)"
 msgstr "Ces jours-là (aucun coché = tous les jours)"
 
-#: src/editor.js:790
+#: src/editor.js:798
 msgid "Timer background"
 msgstr "Fond du minuteur"
 
-#: src/editor.js:795
+#: src/editor.js:803
 msgid "Timer text"
 msgstr "Texte du minuteur"
 
-#: src/editor.js:802
+#: src/editor.js:810
 msgid "Write {countdown} in any message to show the timer right inside the moving text, e.g. \"Sale ends in {countdown}\"."
 msgstr "Écrivez {countdown} dans un message pour afficher le minuteur dans le texte qui défile, ex. « Fin des soldes dans {countdown} »."
 
-#: src/editor.js:809
+#: src/editor.js:817
 msgid "On product pages the timer counts down to the end of that product's sale (set in the product: Sale price → Schedule). Products without a sale end show no timer."
 msgstr "Sur les pages produit, le minuteur compte jusqu'à la fin de la promo de ce produit (réglée dans le produit : Prix promo → Planifier). Les produits sans fin de promo n'ont pas de minuteur."
 
-#: src/editor.js:817
+#: src/editor.js:825
 msgid "Choose the end date: without it there is no timer."
 msgstr "Choisissez la date de fin : sans elle, pas de minuteur."
 
-#: src/editor.js:835
+#: src/editor.js:843
 msgid "Mode"
 msgstr "Mode"
 
-#: src/editor.js:843
+#: src/editor.js:851
 msgid "Seconds per message"
 msgstr "Secondes par message"
 
-#: src/editor.js:855
+#: src/editor.js:863
 msgid "Arrows to switch messages"
 msgstr "Flèches pour changer de message"
 
-#: src/editor.js:856
+#: src/editor.js:864
 msgid "‹ › on the sides of the bar. On phones a swipe to the left or right works too. After a click the next change waits a little longer."
 msgstr "‹ › sur les côtés de la barre. Sur téléphone, un glissement vers la gauche ou la droite fonctionne aussi. Après un clic, le changement suivant attend un peu plus."
 
-#: src/editor.js:865
+#: src/editor.js:873
 msgid "Time line until the next message"
 msgstr "Ligne de temps jusqu’au message suivant"
 
-#: src/editor.js:869
+#: src/editor.js:877
 msgid "A thin line at the bottom of the bar fills up while a message is shown."
 msgstr "Une fine ligne en bas de la barre se remplit pendant qu’un message est affiché."
 
-#: src/editor.js:878
+#: src/editor.js:886
 msgid "Each message can stay its own number of seconds: the paint brush button next to the message."
 msgstr "Chaque message peut rester son propre nombre de secondes : le bouton pinceau à côté du message."
 
-#: src/editor.js:887
+#: src/editor.js:895
 msgid "The vertical ticker moves up at a third of the speed below, so every line can be read."
 msgstr "Le défilement vertical monte au tiers de la vitesse ci-dessous, pour que chaque ligne soit lisible."
 
-#: src/editor.js:895
+#: src/editor.js:903
 msgid "Direction"
 msgstr "Direction"
 
-#: src/editor.js:901
+#: src/editor.js:909
 msgid "To the left"
 msgstr "Vers la gauche"
 
-#: src/editor.js:906
+#: src/editor.js:914
 msgid "To the right"
 msgstr "Vers la droite"
 
-#: src/editor.js:914
+#: src/editor.js:922
 msgid "Speed on computers and tablets"
 msgstr "Vitesse sur ordinateurs et tablettes"
 
-#: src/editor.js:915
+#: src/editor.js:923
 msgid "Pixels per second. 40–80 is easy to read."
 msgstr "Pixels par seconde. 40–80 se lit facilement."
 
-#: src/editor.js:926
+#: src/editor.js:934
 msgid "Speed on phones"
 msgstr "Vitesse sur téléphones"
 
-#: src/editor.js:927
+#: src/editor.js:935
 msgid "Phones are narrow: a little slower reads better."
 msgstr "Les téléphones sont étroits : un peu plus lent se lit mieux."
 
-#: src/editor.js:941
+#: src/editor.js:949
 msgid "Stop when the mouse is over the bar"
 msgstr "Arrêter quand la souris survole le bandeau"
 
-#: src/editor.js:948
+#: src/editor.js:956
 msgid "Pause button"
 msgstr "Bouton pause"
 
-#: src/editor.js:949
+#: src/editor.js:957
 msgid "A small ⏸ button stops and starts the bar — handy on phones and for keyboard users (accessibility guidelines ask for it when text moves longer than 5 seconds)."
 msgstr "Un petit bouton ⏸ arrête et relance la barre — pratique sur téléphone et pour les utilisateurs du clavier (les règles d’accessibilité l’exigent quand un texte bouge plus de 5 secondes)."
 
-#: src/editor.js:959
+#: src/editor.js:967
 msgid "Random order of messages"
 msgstr "Ordre aléatoire des messages"
 
-#: src/editor.js:960
+#: src/editor.js:968
 msgid "Each visitor sees the messages in a different order, so all of them get seen. The preview keeps your order."
 msgstr "Chaque visiteur voit les messages dans un ordre différent, ainsi tous sont vus. L’aperçu garde votre ordre."
 
-#: src/editor.js:969
+#: src/editor.js:977
 msgid "The speed is the same for short and long texts. On phones a tap on the bar stops it. Visitors who switched on \"reduce motion\" in their system see one message at a time instead."
 msgstr "La vitesse est la même pour les textes courts et longs. Sur téléphone, toucher le bandeau l’arrête. Les visiteurs qui ont activé « réduire les animations » sur leur système voient un message à la fois."
 
-#: src/editor.js:985
+#: src/editor.js:993
 msgid "Style"
 msgstr "Style"
 
-#: src/editor.js:988
+#: src/editor.js:996
 msgid "Messages look like"
 msgstr "Apparence des messages"
 
-#: src/editor.js:994
+#: src/editor.js:1002
 msgid "Cards need a taller bar: try 90–140 px in Size below."
 msgstr "Les cartes demandent un bandeau plus haut : essayez 90–140 px dans Taille ci-dessous."
 
-#: src/editor.js:1004
+#: src/editor.js:1012
 msgid "Image size (% of the bar height)"
 msgstr "Taille de l’image (% de la hauteur)"
 
-#: src/editor.js:1016
+#: src/editor.js:1024
 msgid "Colours"
 msgstr "Couleurs"
 
-#: src/editor.js:1029
+#: src/editor.js:1037
 msgid "Links"
 msgstr "Liens"
 
-#: src/editor.js:1033
+#: src/editor.js:1041
 msgid "Like the text"
 msgstr "Comme le texte"
 
-#: src/editor.js:1036
+#: src/editor.js:1044
 msgid "Links under the mouse"
 msgstr "Liens au survol"
 
-#: src/editor.js:1040
+#: src/editor.js:1048
 msgid "Like the links"
 msgstr "Comme les liens"
 
-#: src/editor.js:1045
+#: src/editor.js:1053
 msgid "Gradient to"
 msgstr "Dégradé vers"
 
-#: src/editor.js:1049
+#: src/editor.js:1057
 msgid "No gradient"
 msgstr "Sans dégradé"
 
-#: src/editor.js:1053
+#: src/editor.js:1061
 msgid "Gradient direction (degrees)"
 msgstr "Direction du dégradé (degrés)"
 
-#: src/editor.js:1065
+#: src/editor.js:1073
 msgid "Border (px)"
 msgstr "Bordure (px)"
 
-#: src/editor.js:1074
+#: src/editor.js:1082
 msgid "Border colour"
 msgstr "Couleur de bordure"
 
-#: src/editor.js:1080
+#: src/editor.js:1088
 msgid "Shadow"
 msgstr "Ombre"
 
-#: src/editor.js:1087
+#: src/editor.js:1095
 msgid "Ribbon"
 msgstr "Ruban"
 
-#: src/editor.js:1090
+#: src/editor.js:1098
 msgid "Shape"
 msgstr "Forme"
 
-#: src/editor.js:1094
+#: src/editor.js:1102
 msgid "Tilted ribbons look best inside a page (block, widget, shortcode), like on landing pages."
 msgstr "Les rubans inclinés rendent mieux dans une page (bloc, widget, code court), comme sur les pages d’atterrissage."
 
-#: src/editor.js:1102
+#: src/editor.js:1110
 msgid "Tilt (degrees)"
 msgstr "Inclinaison (degrés)"
 
-#: src/editor.js:1112
+#: src/editor.js:1120
 msgid "Second ribbon"
 msgstr "Second ruban"
 
-#: src/editor.js:1121
+#: src/editor.js:1129
 msgid "Font"
 msgstr "Police"
 
-#: src/editor.js:1128
+#: src/editor.js:1136
 msgid "Weight"
 msgstr "Graisse"
 
-#: src/editor.js:1135
+#: src/editor.js:1143
 msgid "Size on computers (px)"
 msgstr "Taille sur ordinateurs (px)"
 
-#: src/editor.js:1143
+#: src/editor.js:1151
 msgid "Size on phones (px)"
 msgstr "Taille sur téléphones (px)"
 
-#: src/editor.js:1152
+#: src/editor.js:1160
 msgid "CAPITAL LETTERS"
 msgstr "MAJUSCULES"
 
-#: src/editor.js:1157
+#: src/editor.js:1165
 msgid "Size"
 msgstr "Taille"
 
-#: src/editor.js:1160
+#: src/editor.js:1168
 msgid "Bar height (px)"
 msgstr "Hauteur du bandeau (px)"
 
-#: src/editor.js:1168
+#: src/editor.js:1176
 msgid "Space between messages (px)"
 msgstr "Espace entre les messages (px)"
 
-#: src/editor.js:1176 src/editor.js:1179
+#: src/editor.js:1184 src/editor.js:1187
 msgid "Width"
 msgstr "Largeur"
 
-#: src/editor.js:1187
+#: src/editor.js:1195
 msgid "Largest width (px)"
 msgstr "Largeur maximale (px)"
 
-#: src/editor.js:1197
+#: src/editor.js:1205
 msgid "Alignment"
 msgstr "Alignement"
 
-#: src/editor.js:1205
+#: src/editor.js:1213
 msgid "Rounded corners (px)"
 msgstr "Coins arrondis (px)"
 
-#: src/editor.js:1214
+#: src/editor.js:1222
 msgid "In a column, a sidebar or any small block the bar takes the width of that place. \"Limited width\" also keeps it narrower on wide screens."
 msgstr "Dans une colonne, une barre latérale ou un petit bloc, le bandeau prend la largeur de cet endroit. « Largeur limitée » le garde aussi plus étroit sur les grands écrans."
 
-#: src/editor.js:1219
+#: src/editor.js:1227
 msgid "For developers"
 msgstr "Pour les développeurs"
 
-#: src/editor.js:1222
+#: src/editor.js:1230
 msgid "Extra CSS class"
 msgstr "Classe CSS supplémentaire"
 
-#: src/editor.js:1234
+#: src/editor.js:1242
 msgid "Computers"
 msgstr "Ordinateurs"
 
-#: src/editor.js:1235
+#: src/editor.js:1243
 msgid "Tablets"
 msgstr "Tablettes"
 
-#: src/editor.js:1236
+#: src/editor.js:1244
 msgid "Phones"
 msgstr "Téléphones"
 
-#: src/editor.js:1241 src/editor.js:1245 src/list.js:279 src/list.js:319
+#: src/editor.js:1249 src/editor.js:1253 src/list.js:282 src/list.js:322
 msgid "Where"
 msgstr "Emplacement"
 
-#: src/editor.js:1281
+#: src/editor.js:1289
 msgid "Keep at the top while scrolling"
 msgstr "Rester en haut pendant le défilement"
 
-#: src/editor.js:1289
+#: src/editor.js:1297
 msgid "Under the \"Add to cart\" button of every product page (WooCommerce). Use the display rules to show it only on some products or categories."
 msgstr "Sous le bouton « Ajouter au panier » de chaque page produit (WooCommerce). Avec les règles d’affichage, montrez-le seulement pour certains produits ou catégories."
 
-#: src/editor.js:1297
+#: src/editor.js:1307
+msgid "Under \"Add to cart\" a line like \"Next delivery: tomorrow\" helps customers decide. The date comes from Dayslot, our free plugin for WooCommerce delivery dates."
+msgstr "Sous « Ajouter au panier », une ligne comme « Prochaine livraison : demain » aide les clients à se décider. La date vient de Dayslot, notre extension gratuite de dates de livraison pour WooCommerce."
+
+#: src/editor.js:1315
 msgid "The bottom bar always stays on the screen; the page gets space at the end so nothing is covered."
 msgstr "Le bandeau du bas reste toujours à l’écran ; la page reçoit de l’espace à la fin pour que rien ne soit masqué."
 
-#: src/editor.js:1304
+#: src/editor.js:1322
 msgid "When it comes in"
 msgstr "Quand elle apparaît"
 
-#: src/editor.js:1307
+#: src/editor.js:1325
 msgid "After this many seconds"
 msgstr "Après ce nombre de secondes"
 
-#: src/editor.js:1317
+#: src/editor.js:1335
 msgid "After scrolling this part of the page (%)"
 msgstr "Après avoir fait défiler cette part de la page (%)"
 
-#: src/editor.js:1333
+#: src/editor.js:1351
 msgid "0 = at once. With both set, the bar comes in when both have happened, with a short slide."
 msgstr "0 = tout de suite. Si les deux sont réglés, la barre apparaît quand les deux sont atteints, avec un court glissement."
 
-#: src/editor.js:1339
+#: src/editor.js:1357
 msgid "Close button"
 msgstr "Bouton de fermeture"
 
-#: src/editor.js:1341
+#: src/editor.js:1359
 msgid "Close button (×)"
 msgstr "Bouton de fermeture (×)"
 
-#: src/editor.js:1342
+#: src/editor.js:1360
 msgid "Off: visitors cannot close the bar, it always shows."
 msgstr "Désactivé : les visiteurs ne peuvent pas fermer le bandeau, il reste toujours affiché."
 
-#: src/editor.js:1352
+#: src/editor.js:1370
 msgid "Hide after closing for (days)"
 msgstr "Masquer après fermeture pendant (jours)"
 
-#: src/editor.js:1353
+#: src/editor.js:1371
 msgid "0 = until you change the texts of the bar."
 msgstr "0 = jusqu’à ce que vous changiez les textes du bandeau."
 
-#: src/editor.js:1368
+#: src/editor.js:1386
 msgid "Put the bar into any place — a page, a column, a sidebar, a small block — with the Runline block, the Runline Elementor widget or this shortcode. It takes the width of that place:"
 msgstr "Placez le bandeau n’importe où — une page, une colonne, une barre latérale, un petit bloc — avec le bloc Runline, le widget Runline pour Elementor ou ce code court. Il prend la largeur de cet endroit :"
 
-#: src/editor.js:1372
+#: src/editor.js:1390
 msgid "You can also put the bar anywhere with the shortcode:"
 msgstr "Vous pouvez aussi placer le bandeau n’importe où avec le code court :"
 
-#: src/editor.js:1384
+#: src/editor.js:1402
 msgid "Save the bar to get its shortcode."
 msgstr "Enregistrez le bandeau pour obtenir son code court."
 
-#: src/editor.js:1393
+#: src/editor.js:1411
 msgid "Priority"
 msgstr "Priorité"
 
-#: src/editor.js:1394
+#: src/editor.js:1412
 msgid "Several bars in one place: higher priority goes first (on top)."
 msgstr "Plusieurs bandeaux au même endroit : la priorité la plus haute passe en premier (en haut)."
 
-#: src/editor.js:1404
+#: src/editor.js:1422
 msgid "Pages and visitors"
 msgstr "Pages et visiteurs"
 
-#: src/editor.js:1409
+#: src/editor.js:1427
 msgid "Schedule"
 msgstr "Calendrier"
 
-#: src/editor.js:1414
+#: src/editor.js:1432
 msgid "Devices"
 msgstr "Appareils"
 
-#: src/editor.js:1431
+#: src/editor.js:1449
 msgid "Phones: up to 767 px wide, tablets: 768–1024 px, computers: wider."
 msgstr "Téléphones : jusqu’à 767 px de large, tablettes : 768–1024 px, ordinateurs : plus large."
 
-#: src/editor.js:1437
+#: src/editor.js:1455
 msgid "On a phone: form, button, coupon"
 msgstr "Sur téléphone : formulaire, bouton, code promo"
 
-#: src/editor.js:1441
+#: src/editor.js:1459
 msgid "Used when the moving text would get less than about 120 px next to them. See it with \"Phone\" in the preview."
 msgstr "S’applique quand le texte défilant aurait moins d’environ 120 px à côté. Voyez-le avec « Téléphone » dans l’aperçu."
 
-#: src/editor.js:1449 src/stats.js:205
+#: src/editor.js:1467 src/stats.js:205
 msgid "Plugin settings"
 msgstr "Réglages de l’extension"
 
-#: src/editor.js:1565
+#: src/editor.js:1595
 msgid "Shop with deliveries? Dayslot, our free plugin, lets customers pick the delivery date and time at checkout — and Runline can then show \"Next delivery: tomorrow\" by itself."
 msgstr "Une boutique qui livre ? Dayslot, notre extension gratuite, permet aux clients de choisir la date et l’heure de livraison lors de la commande — et Runline affiche alors tout seul « Prochaine livraison : demain »."
 
-#: src/editor.js:1599
+#: src/editor.js:1629
 msgid "Messages come from"
 msgstr "Les messages viennent de"
 
-#: src/editor.js:1607
+#: src/editor.js:1637
 msgid "How many"
 msgstr "Combien"
 
-#: src/editor.js:1619
+#: src/editor.js:1649
 msgid "Which products"
 msgstr "Quels produits"
 
-#: src/editor.js:1628
+#: src/editor.js:1658
 msgid "Text with each product (optional)"
 msgstr "Texte avec chaque produit (facultatif)"
 
-#: src/editor.js:1632
+#: src/editor.js:1662
 msgid "{product} = name, {price} = price. E.g. \"🔥 {product} — only {price}\". Empty = name and price."
 msgstr "{product} = nom, {price} = prix. Ex. « 🔥 {product} — seulement {price} ». Vide = nom et prix."
 
-#: src/editor.js:1645 src/stats.js:136
+#: src/editor.js:1675 src/stats.js:136
 msgid "Message"
 msgstr "Message"
 
-#: src/editor.js:1646
+#: src/editor.js:1676
 msgid "{name} = the buyer (as chosen below), {city}, {product}, {time} = how long ago."
 msgstr "{name} = l’acheteur (comme choisi ci-dessous), {city}, {product}, {time} = il y a combien de temps."
 
-#: src/editor.js:1656
+#: src/editor.js:1686
 msgid "How to show the name"
 msgstr "Affichage du nom"
 
-#: src/editor.js:1663
+#: src/editor.js:1693
 msgid "Show the city of the buyer"
 msgstr "Afficher la ville de l’acheteur"
 
-#: src/editor.js:1672
+#: src/editor.js:1702
 msgid "Orders of the last days"
 msgstr "Commandes des derniers jours"
 
-#: src/editor.js:1686
+#: src/editor.js:1716
 msgid "Address of the RSS feed"
 msgstr "Adresse du flux RSS"
 
-#: src/editor.js:1696
+#: src/editor.js:1726
 msgid "Products (in this order)"
 msgstr "Produits (dans cet ordre)"
 
-#: src/editor.js:1710
+#: src/editor.js:1740
 msgid "Only from this product category (optional)"
 msgstr "Seulement de cette catégorie de produits (facultatif)"
 
-#: src/editor.js:1714
+#: src/editor.js:1744
 msgid "Only from this category (optional)"
 msgstr "Seulement de cette catégorie (facultatif)"
 
-#: src/editor.js:1729
+#: src/editor.js:1759
 msgid "You show data of your customers. Mention it in the privacy policy of your shop."
 msgstr "Vous affichez des données de vos clients. Mentionnez-le dans la politique de confidentialité de la boutique."
 
-#: src/editor.js:1738
+#: src/editor.js:1768
 msgid "Also show my own messages"
 msgstr "Afficher aussi mes messages"
 
-#: src/editor.js:1739
+#: src/editor.js:1769
 msgid "Your written messages run after the automatic ones — e.g. a delivery note between the products."
 msgstr "Vos messages passent après les automatiques — par ex. une info livraison entre les produits."
 
-#: src/editor.js:1750
+#: src/editor.js:1780
 msgid "Show pictures"
 msgstr "Afficher les images"
 
-#: src/editor.js:1758
+#: src/editor.js:1788
 msgid "Show prices"
 msgstr "Afficher les prix"
 
-#: src/editor.js:1766
+#: src/editor.js:1796
 msgid "The messages are made automatically and refreshed every 10 minutes. Each one links to its page."
 msgstr "Les messages sont créés automatiquement et actualisés toutes les 10 minutes. Chacun mène à sa page."
 
-#: src/editor.js:1789 src/editor.js:2189
+#: src/editor.js:1819 src/editor.js:2219
 msgid "Button"
 msgstr "Bouton"
 
-#: src/editor.js:1791
+#: src/editor.js:1821
 msgid "A button on the right (e.g. Shop now)"
 msgstr "Un bouton à droite (ex. Acheter)"
 
-#: src/editor.js:1802
+#: src/editor.js:1832
 msgid "Button text"
 msgstr "Texte du bouton"
 
-#: src/editor.js:1810
+#: src/editor.js:1840
 msgid "Button link"
 msgstr "Lien du bouton"
 
-#: src/editor.js:1817
+#: src/editor.js:1847
 msgid "Open in a new tab"
 msgstr "Ouvrir dans un nouvel onglet"
 
-#: src/editor.js:1823
+#: src/editor.js:1853
 msgid "Button background"
 msgstr "Fond du bouton"
 
-#: src/editor.js:1828
+#: src/editor.js:1858
 msgid "Button text colour"
 msgstr "Couleur du texte du bouton"
 
-#: src/editor.js:1833
+#: src/editor.js:1863
 msgid "Button corners (px)"
 msgstr "Coins du bouton (px)"
 
-#: src/editor.js:1841
+#: src/editor.js:1871
 msgid "Soft pulse to draw the eye"
 msgstr "Légère pulsation pour attirer l'œil"
 
-#: src/editor.js:1849
+#: src/editor.js:1879
 msgid "Coupon"
 msgstr "Code promo"
 
-#: src/editor.js:1851
+#: src/editor.js:1881
 msgid "A coupon code with a Copy button"
 msgstr "Un code promo avec un bouton Copier"
 
-#: src/editor.js:1860
+#: src/editor.js:1890
 msgid "Code"
 msgstr "Code"
 
-#: src/editor.js:1867
+#: src/editor.js:1897
 msgid "Text before the code"
 msgstr "Texte avant le code"
 
-#: src/editor.js:1874
+#: src/editor.js:1904
 msgid "Copy button"
 msgstr "Bouton Copier"
 
-#: src/editor.js:1881
+#: src/editor.js:1911
 msgid "After copying"
 msgstr "Après la copie"
 
-#: src/editor.js:1888
+#: src/editor.js:1918
 msgid "Copy button background"
 msgstr "Fond du bouton Copier"
 
-#: src/editor.js:1893
+#: src/editor.js:1923
 msgid "Copy button text"
 msgstr "Texte du bouton Copier"
 
-#: src/editor.js:1898
+#: src/editor.js:1928
 msgid "Confetti when copied"
 msgstr "Confettis à la copie"
 
-#: src/editor.js:1907
+#: src/editor.js:1937
 msgid "Write {coupon} in a message to show the code inside the moving text too."
 msgstr "Écrivez {coupon} dans un message pour afficher aussi le code dans le texte défilant."
 
-#: src/editor.js:1921
+#: src/editor.js:1951
 msgid "Free shipping progress"
 msgstr "Progression vers la livraison offerte"
 
-#: src/editor.js:1923
+#: src/editor.js:1953
 msgid "Show how much is left to free shipping (from the cart of the visitor)"
 msgstr "Afficher ce qu’il reste pour la livraison offerte (selon le panier du visiteur)"
 
-#: src/editor.js:1938
+#: src/editor.js:1968
 msgid "Free shipping from"
 msgstr "Livraison offerte dès"
 
 #. translators: %s: amount found in the WooCommerce shipping settings.
-#: src/editor.js:1946
+#: src/editor.js:1976
 msgid "0 = from WooCommerce (now %s)."
 msgstr "0 = depuis WooCommerce (actuellement %s)."
 
 #. translators: %s: amount found in the WooCommerce shipping settings.
-#: src/editor.js:1952
+#: src/editor.js:1982
 msgid "WooCommerce has no free shipping with a minimum amount: enter the amount here."
 msgstr "WooCommerce n’a pas de livraison offerte avec montant minimum : saisissez le montant ici."
 
-#: src/editor.js:1966
+#: src/editor.js:1996
 msgid "Text before reaching it"
 msgstr "Texte avant d’y arriver"
 
-#: src/editor.js:1978
+#: src/editor.js:2008
 msgid "Text when it is reached"
 msgstr "Texte une fois atteint"
 
-#: src/editor.js:1990
+#: src/editor.js:2020
 msgid "Progress line"
 msgstr "Barre de progression"
 
-#: src/editor.js:1998
+#: src/editor.js:2028
 msgid "Progress line at the bottom of the bar"
 msgstr "Barre de progression en bas du bandeau"
 
-#: src/editor.js:2009
+#: src/editor.js:2039
 msgid "{free_shipping_left} is replaced by the amount left. The preview pretends a third of it is already in the cart."
 msgstr "{free_shipping_left} est remplacé par le montant restant. L’aperçu fait comme si un tiers était déjà dans le panier."
 
-#: src/editor.js:2034 src/stats.js:270
+#: src/editor.js:2064 src/stats.js:270
 msgid "A/B test"
 msgstr "Test A/B"
 
-#: src/editor.js:2036
+#: src/editor.js:2066
 msgid "Test a second set of messages (variant B) against these (variant A)"
 msgstr "Tester un second jeu de messages (variante B) contre ceux-ci (variante A)"
 
-#: src/editor.js:2059
+#: src/editor.js:2089
 msgid "Visitors who see variant A (%)"
 msgstr "Visiteurs voyant la variante A (%)"
 
-#: src/editor.js:2072
+#: src/editor.js:2102
 msgid "Preview"
 msgstr "Aperçu"
 
-#: src/editor.js:2076
+#: src/editor.js:2106
 msgid "Variant A"
 msgstr "Variante A"
 
-#: src/editor.js:2077 src/editor.js:2080
+#: src/editor.js:2107 src/editor.js:2110
 msgid "Variant B"
 msgstr "Variante B"
 
-#: src/editor.js:2088
+#: src/editor.js:2118
 msgid "Each visitor keeps the same variant. Compare the click rate in the Stats tab."
 msgstr "Chaque visiteur garde la même variante. Comparez le taux de clic dans l’onglet Stats."
 
-#: src/editor.js:2105
+#: src/editor.js:2135
 msgid "Contact buttons"
 msgstr "Boutons de contact"
 
-#: src/editor.js:2107
+#: src/editor.js:2137
 msgid "WhatsApp, call and Messenger buttons"
 msgstr "Boutons WhatsApp, appel et Messenger"
 
-#: src/editor.js:2120
+#: src/editor.js:2150
 msgid "WhatsApp number"
 msgstr "Numéro WhatsApp"
 
-#: src/editor.js:2130
+#: src/editor.js:2160
 msgid "Phone number to call"
 msgstr "Numéro à appeler"
 
-#: src/editor.js:2137
+#: src/editor.js:2167
 msgid "Messenger: page or user name"
 msgstr "Messenger : nom de la page ou de l'utilisateur"
 
-#: src/editor.js:2150
+#: src/editor.js:2180
 msgid "Empty fields are not shown. WhatsApp: the number with the country code. On phones the buttons show only their icons."
 msgstr "Les champs vides ne s'affichent pas. WhatsApp : le numéro avec l'indicatif du pays. Sur les téléphones, les boutons n'affichent que leurs icônes."
 
-#: src/editor.js:2166
+#: src/editor.js:2196
 msgid "E-mail signup"
 msgstr "Inscription e-mail"
 
-#: src/editor.js:2168
+#: src/editor.js:2198
 msgid "A field for the e-mail address and a Subscribe button"
 msgstr "Un champ pour l’e-mail et un bouton S’inscrire"
 
-#: src/editor.js:2180
+#: src/editor.js:2210
 msgid "Text in the field"
 msgstr "Texte dans le champ"
 
-#: src/editor.js:2196
+#: src/editor.js:2226
 msgid "Thank-you text"
 msgstr "Texte de remerciement"
 
-#: src/editor.js:2203
+#: src/editor.js:2233
 msgid "Consent check box (optional)"
 msgstr "Case de consentement (facultatif)"
 
-#: src/editor.js:2207
+#: src/editor.js:2237
 msgid "E.g. \"I agree to get the newsletter\". With a text here, the box must be ticked."
 msgstr "Ex. « J’accepte de recevoir la newsletter ». Avec un texte ici, la case doit être cochée."
 
-#: src/editor.js:2217
+#: src/editor.js:2247
 msgid "Send addresses to"
 msgstr "Envoyer les adresses à"
 
-#: src/editor.js:2227
+#: src/editor.js:2257
 msgid "Extra text sent with each address (optional)"
 msgstr "Texte supplémentaire envoyé avec chaque adresse (facultatif)"
 
-#: src/editor.js:2231
+#: src/editor.js:2261
 msgid "List / audience / group ID"
 msgstr "ID de liste / audience / groupe"
 
-#: src/editor.js:2238
+#: src/editor.js:2268
 msgid "Kit: the ID of a form (optional)."
 msgstr "Kit : l'ID d'un formulaire (facultatif)."
 
-#: src/editor.js:2242
+#: src/editor.js:2272
 msgid "Omnisend: a tag for the new contacts (optional)."
 msgstr "Omnisend : une étiquette pour les nouveaux contacts (facultatif)."
 
-#: src/editor.js:2246
+#: src/editor.js:2276
 msgid "FluentCRM: the ID of a list (optional). FluentCRM sends its confirmation e-mail."
 msgstr "FluentCRM : l'ID d'une liste (facultatif). FluentCRM envoie son e-mail de confirmation."
 
-#: src/editor.js:2250
+#: src/editor.js:2280
 msgid "MailPoet: the ID of a list (empty = the first list)."
 msgstr "MailPoet : l'ID d'une liste (vide = la première liste)."
 
-#: src/editor.js:2254
+#: src/editor.js:2284
 msgid "The address of the webhook is set in Runline → Settings."
 msgstr "L'adresse du webhook se règle dans Runline → Réglages."
 
-#: src/editor.js:2267
+#: src/editor.js:2297
 msgid "Coupon code shown after subscribing"
 msgstr "Code promo affiché après l'inscription"
 
-#: src/editor.js:2271
+#: src/editor.js:2301
 msgid "Optional: the visitor sees it with a Copy button right after subscribing. It is not in the page before that."
 msgstr "Facultatif : le visiteur le voit avec un bouton Copier juste après l'inscription. Il n'est pas dans la page avant."
 
-#: src/editor.js:2282
+#: src/editor.js:2312
 msgid "Hide the bar for visitors who subscribed"
 msgstr "Masquer le bandeau pour les visiteurs inscrits"
 
-#: src/editor.js:2291
+#: src/editor.js:2321
 msgid "Every address is kept in Runline → Subscribers (with CSV export). API keys of the services are set in the plugin settings. The colours of the button are taken from the Button section above."
 msgstr "Chaque adresse est gardée dans Runline → Abonnés (avec export CSV). Les clés API des services se règlent dans les réglages de l’extension. Les couleurs du bouton viennent de la section Bouton ci-dessus."
 
@@ -4659,125 +4743,125 @@ msgstr "Pas encore de versions précédentes : elles apparaissent après l’enr
 msgid "Use this version"
 msgstr "Utiliser cette version"
 
-#: src/list.js:85
+#: src/list.js:86
 msgid "This is not a Runline export file."
 msgstr "Ce n’est pas un fichier d’export Runline."
 
 #. translators: %d: number of bars.
-#: src/list.js:98
+#: src/list.js:99
 msgid "Imported bars: %d. They are switched off."
 msgstr "Bandeaux importés : %d. Ils sont désactivés."
 
 #. translators: %s: bar name.
-#: src/list.js:124
+#: src/list.js:125
 msgid "“%s” created. It is switched off."
 msgstr "« %s » créé. Il est désactivé."
 
 #. translators: %s: bar name.
-#: src/list.js:145
+#: src/list.js:146
 msgid "“%s” deleted."
 msgstr "« %s » supprimé."
 
-#: src/list.js:194
+#: src/list.js:195
 msgid "Export"
 msgstr "Exporter"
 
-#: src/list.js:203
+#: src/list.js:204
 msgid "Import"
 msgstr "Importer"
 
-#: src/list.js:214
+#: src/list.js:215
 msgid "Your scrolling bars. Switch on as many as you like: each shows where its display rules say."
 msgstr "Vos bandeaux défilants. Activez-en autant que vous voulez : chacun s’affiche là où ses règles d’affichage le disent."
 
-#: src/list.js:232
+#: src/list.js:235
 msgid "Your first announcement here"
 msgstr "Votre première annonce ici"
 
-#: src/list.js:237
+#: src/list.js:240
 msgid "No bars yet"
 msgstr "Aucun bandeau pour l’instant"
 
-#: src/list.js:239
+#: src/list.js:242
 msgid "Create a bar, write your messages and watch the preview. It takes two minutes."
 msgstr "Créez un bandeau, écrivez vos messages et regardez l’aperçu. Cela prend deux minutes."
 
-#: src/list.js:254
+#: src/list.js:257
 msgid "Filter bars"
 msgstr "Filtrer les bandeaux"
 
-#: src/list.js:258
+#: src/list.js:261
 msgid "Search by name or message"
 msgstr "Rechercher par nom ou message"
 
-#: src/list.js:271
+#: src/list.js:274
 msgid "On and off"
 msgstr "Activés et désactivés"
 
-#: src/list.js:272 src/list.js:387
+#: src/list.js:275 src/list.js:390
 msgid "On"
 msgstr "Activé"
 
-#: src/list.js:273 src/list.js:388
+#: src/list.js:276 src/list.js:391
 msgid "Off"
 msgstr "Désactivé"
 
-#: src/list.js:283
+#: src/list.js:286
 msgid "All places"
 msgstr "Tous les emplacements"
 
-#: src/list.js:294
+#: src/list.js:297
 msgid "No bars match."
 msgstr "Aucun bandeau ne correspond."
 
-#: src/list.js:303
+#: src/list.js:306
 msgid "Show all bars"
 msgstr "Afficher tous les bandeaux"
 
-#: src/list.js:313
+#: src/list.js:316
 msgid "Name"
 msgstr "Nom"
 
-#: src/list.js:325
+#: src/list.js:328
 msgid "30 days"
 msgstr "30 jours"
 
-#: src/list.js:329
+#: src/list.js:332
 msgid "Actions"
 msgstr "Actions"
 
-#: src/list.js:366
+#: src/list.js:369
 msgid "(no name)"
 msgstr "(sans nom)"
 
 #. translators: 1: views, 2: clicks.
-#: src/list.js:417
+#: src/list.js:420
 msgid "%1$s views · %2$s clicks"
 msgstr "%1$s affichages · %2$s clics"
 
 #. translators: %s: click rate, e.g. 2.4%.
-#: src/list.js:427
+#: src/list.js:430
 msgid "Click rate %s"
 msgstr "Taux de clic %s"
 
-#: src/list.js:449
+#: src/list.js:452
 msgid "Edit"
 msgstr "Modifier"
 
-#: src/list.js:454
+#: src/list.js:457
 msgid "Duplicate"
 msgstr "Dupliquer"
 
-#: src/list.js:475
+#: src/list.js:478
 msgid "Delete this bar?"
 msgstr "Supprimer ce bandeau ?"
 
 #. translators: %s: bar name.
-#: src/list.js:482
+#: src/list.js:485
 msgid "“%s” will be deleted for good. This cannot be undone."
 msgstr "« %s » sera supprimé définitivement. Impossible d’annuler."
 
-#: src/list.js:494
+#: src/list.js:497
 msgid "Cancel"
 msgstr "Annuler"
 

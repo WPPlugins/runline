@@ -24,7 +24,7 @@ function runline_dayslot_installed() {
  * The notes about Dayslot on Runline screens an admin can close for good (user meta runline_hint_<name>).
  */
 function runline_hints() {
-	return array( 'dayslot', 'dayslot_gallery', 'dayslot_wizard', 'dayslot_vars' );
+	return array( 'dayslot', 'dayslot_gallery', 'dayslot_wizard', 'dayslot_vars', 'dayslot_list', 'dayslot_ready', 'dayslot_product', 'dayslot_xmas' );
 }
 
 /**
@@ -184,6 +184,17 @@ function runline_help_page() {
 			</ol>
 			<p><a class="button" href="<?php echo esc_url( add_query_arg( 'cat', 'delivery', runline_admin_url( 'new' ) ) ); ?>"><?php esc_html_e( 'Delivery designs', 'runline' ); ?></a></p>
 		<?php endif; ?>
+
+		<h2 id="works-with"><?php esc_html_e( 'Works with', 'runline' ); ?></h2>
+		<ul class="ul-disc">
+			<li><strong>WooCommerce</strong> — <?php esc_html_e( 'free shipping progress, products and recent sales as messages, a line on product pages, rules for the shop, cart and checkout', 'runline' ); ?></li>
+			<li><strong><?php esc_html_e( 'Block editor', 'runline' ); ?></strong>, <strong>Elementor</strong> — <?php esc_html_e( 'the Runline block and the Runline widget put a bar into any page', 'runline' ); ?></li>
+			<li><strong>WPML</strong>, <strong>Polylang</strong> — <?php esc_html_e( 'the texts of the bars are translated with your multilingual plugin', 'runline' ); ?></li>
+			<li><strong>WP Rocket</strong>, <strong>LiteSpeed Cache</strong>, <strong>W3 Total Cache</strong> — <?php esc_html_e( 'rules about the visitor and the time are checked in the browser, so cached pages stay right', 'runline' ); ?></li>
+			<li><strong>Google Analytics 4</strong>, <strong>Google Tag Manager</strong>, <strong>Meta Pixel</strong> — <?php esc_html_e( 'views, clicks, coupon copies and signups as events', 'runline' ); ?></li>
+			<li><strong>Mailchimp</strong>, <strong>MailerLite</strong>, <strong>Brevo</strong>, <strong>Kit</strong>, <strong>Klaviyo</strong>, <strong>Omnisend</strong>, <strong>FluentCRM</strong>, <strong>MailPoet</strong> — <?php esc_html_e( 'addresses from the signup form', 'runline' ); ?></li>
+			<li><strong>Dayslot</strong> — <?php esc_html_e( 'our free plugin for WooCommerce delivery dates: the next delivery or pickup date, places left and a timer until the next delivery right in the bar', 'runline' ); ?> <?php echo runline_dayslot_link_html( '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in runline_dayslot_link_html(). ?></li>
+		</ul>
 
 		<h2><?php esc_html_e( 'Questions', 'runline' ); ?></h2>
 		<?php foreach ( $faq as $question => $answer ) : ?>

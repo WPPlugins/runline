@@ -1346,3 +1346,59 @@
 	white-space: nowrap;
 	text-overflow: ellipsis;
 }
+
+/* The card about delivery dates above the list of bars (WooCommerce shops). */
+.runline-ds-card {
+	position: relative;
+	display: flex;
+	gap: 16px;
+	max-width: 900px;
+	margin: 0 0 16px;
+	padding: 16px 48px 12px 20px;
+	border: 1px solid #c3e6cb;
+	border-left: 4px solid #1e8a3e;
+	border-radius: 4px;
+	background: #f3faf5;
+}
+
+.runline-ds-card h2 {
+	margin: 0 0 8px;
+	font-size: 16px;
+}
+
+.runline-ds-card p {
+	margin: 8px 0;
+	color: #3c434a;
+}
+
+.runline-ds-card__examples {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.runline-ds-card__examples li {
+	margin: 0;
+	padding: 4px 10px;
+	border-radius: 999px;
+	background: #14532d;
+	color: #fff;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.runline-ds-card__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+}
+
+.runline-ds-card__close {
+	position: absolute;
+	top: 8px;
+	right: 8px;
+}

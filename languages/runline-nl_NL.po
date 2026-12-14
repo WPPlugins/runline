@@ -7,7 +7,7 @@ msgstr ""
 "X-Domain: runline\n"
 "Language: nl_NL\n"
 
-#: includes/admin.php:15 includes/admin.php:16 includes/post-type.php:21 src/list.js:180
+#: includes/admin.php:15 includes/admin.php:16 includes/post-type.php:21 src/list.js:181
 msgid "Runline"
 msgstr "Runline"
 
@@ -23,7 +23,7 @@ msgstr "Alle balken"
 msgid "Runline settings"
 msgstr "Runline-instellingen"
 
-#: includes/admin.php:24 src/list.js:509
+#: includes/admin.php:24 src/list.js:512
 msgid "Settings"
 msgstr "Instellingen"
 
@@ -81,7 +81,7 @@ msgstr "Alleen aantallen per dag worden bewaard, zonder cookies. Tegen nepweerga
 
 #: includes/admin.php:252
 msgid "The browser sends one small request to your site the first time a visitor sees the bars in a session (all bars of the page together), and one for each click."
-msgstr "De browser stuurt één klein verzoek naar je site wanneer een bezoeker de balken voor het eerst in een sessie ziet (alle balken van de pagina samen), en één per klik."
+msgstr "De browser stuurt één klein aanvraag naar je site wanneer een bezoeker de balken voor het eerst in een sessie ziet (alle balken van de pagina samen), en één per klik."
 
 #: includes/admin.php:256
 msgid "Weekly report"
@@ -102,11 +102,11 @@ msgstr "Google Analytics en Meta Pixel"
 
 #: includes/admin.php:270
 msgid "Send views, clicks, coupon copies and signups of the bars as events to Google Analytics 4, Google Tag Manager and Meta Pixel"
-msgstr "Weergaven, klikken, gekopieerde kortingscodes en inschrijvingen als events naar Google Analytics 4, Google Tag Manager en Meta Pixel sturen"
+msgstr "Weergaven, klikken, gekopieerde waardeboncodes en inschrijvingen als events naar Google Analytics 4, Google Tag Manager en Meta Pixel sturen"
 
 #: includes/admin.php:271
 msgid "Only on sites where these tools are already installed (Runline adds no tracking code of its own). Events: runline_view, runline_click, runline_coupon_copy, runline_signup, with the bar ID."
-msgstr "Alleen op sites waar deze tools al geïnstalleerd zijn (Runline voegt geen eigen trackingcode toe). Events: runline_view, runline_click, runline_coupon_copy, runline_signup, met de ID van de balk."
+msgstr "Alleen op sites waar deze tools al geïnstalleerd zijn (Runline voegt geen eigen volgcode toe). Events: runline_view, runline_click, runline_coupon_copy, runline_signup, met de ID van de balk."
 
 #: includes/admin.php:275
 msgid "E-mail services"
@@ -123,7 +123,7 @@ msgstr "Webhook-adres (Zapier, Make, n8n…)"
 
 #: includes/admin.php:303
 msgid "Needed only if the signup form of a bar sends addresses to that service. When a visitor subscribes, the address is sent from your site to the chosen service (Mailchimp: mailchimp.com, MailerLite: mailerlite.com, Brevo: brevo.com) under its terms and privacy policy."
-msgstr "Alleen nodig als het aanmeldformulier van een balk adressen naar die dienst stuurt. Bij aanmelden wordt het adres vanaf je site naar de gekozen dienst gestuurd (Mailchimp: mailchimp.com, MailerLite: mailerlite.com, Brevo: brevo.com) volgens diens voorwaarden en privacybeleid."
+msgstr "Alleen nodig als het aanmeldformulier van een balk adressen naar die dienst stuurt. Bij aanmelden wordt het adres vanaf je site naar de gekozen dienst verzonden (Mailchimp: mailchimp.com, MailerLite: mailerlite.com, Brevo: brevo.com) volgens diens voorwaarden en privacybeleid."
 
 #: includes/admin.php:303
 msgid "Kit: kit.com, Klaviyo: klaviyo.com, Omnisend: omnisend.com, webhook: the address you enter. FluentCRM and MailPoet are WordPress plugins: the address stays on your site."
@@ -192,11 +192,11 @@ msgstr "morgen"
 
 #: includes/designs-2026.php:32
 msgid "Order today, ships today"
-msgstr "Vandaag besteld, vandaag verzonden"
+msgstr "Vandaag bestellen, vandaag verzonden"
 
 #: includes/designs-2026.php:50
 msgid "Order in {countdown} — we ship today"
-msgstr "Bestel binnen {countdown} — we verzenden vandaag"
+msgstr "Bestellen binnen {countdown} — we verzenden vandaag"
 
 #: includes/designs-2026.php:51
 msgid "Orders after 14:00 go out the next working day"
@@ -236,7 +236,7 @@ msgstr "Persoonlijke aanbieding van 15 minuten"
 
 #: includes/designs-2026.php:108
 msgid "Only for you:"
-msgstr "Alleen voor jou:"
+msgstr "Alleen voor je:"
 
 #: includes/designs-2026.php:120
 msgid "Your welcome offer: −10% with this code"
@@ -272,7 +272,7 @@ msgstr "Grootouderdag: cadeaus voor oma en opa"
 
 #: includes/designs-2026.php:158
 msgid "Order by January 19 — it arrives in time"
-msgstr "Bestel vóór 19 januari — op tijd in huis"
+msgstr "Bestellen vóór 19 januari — op tijd in huis"
 
 #: includes/designs-2026.php:164
 msgid "Women's Day (March 8)"
@@ -304,7 +304,7 @@ msgstr "Dag van de leraar"
 
 #: includes/designs-2026.php:208
 msgid "Teacher's Day: say thank you with flowers or a small gift"
-msgstr "Dag van de leraar: zeg dankjewel met bloemen of een klein cadeau"
+msgstr "Dag van de leraar: zeg bedankt met bloemen of een klein cadeau"
 
 #: includes/designs-2026.php:209
 msgid "A card with your own words for free"
@@ -388,7 +388,7 @@ msgstr "Cadeaus en feestsets voor de diploma-uitreiking — gefeliciteerd, gesla
 
 #: includes/designs-2026.php:316
 msgid "Order for the big day with delivery to the party"
-msgstr "Bestel voor de grote dag met levering op het feest"
+msgstr "Bestellen voor de grote dag met levering op het feest"
 
 #: includes/designs-2026.php:322
 msgid "Fitness club"
@@ -400,7 +400,7 @@ msgstr "Eerste les gratis"
 
 #: includes/designs-2026.php:334
 msgid "New year, new you: no joining fee this month"
-msgstr "Nieuw jaar, nieuwe jij: deze maand geen inschrijfgeld"
+msgstr "Nieuw jaar, nieuwe kans: deze maand geen inschrijfgeld voor je"
 
 #: includes/designs-2026.php:335
 msgid "Open every day from 6:00"
@@ -524,7 +524,7 @@ msgstr "Retro pixel"
 
 #: includes/designs-2026.php:504
 msgid "Level up: new items unlocked"
-msgstr "Level up: nieuwe artikelen ontgrendeld"
+msgstr "Level up: nieuwe items ontgrendeld"
 
 #: includes/designs-2026.php:505
 msgid "Press start to shop"
@@ -628,7 +628,7 @@ msgstr "Cadeauverpakking gratis deze week"
 
 #: includes/designs-carousel.php:97
 msgid "Reviews one by one, with arrows"
-msgstr "Reviews een voor een, met pijlen"
+msgstr "Beoordelingen een voor een, met pijlen"
 
 #: includes/designs-carousel.php:109
 msgid "“Beautiful bouquet, delivered right on time!”"
@@ -676,7 +676,7 @@ msgstr "Ons team groeit — bekijk de vacatures"
 
 #: includes/designs-carousel.php:143
 msgid "Upcoming events"
-msgstr "Komende evenementen"
+msgstr "Komende events"
 
 #: includes/designs-carousel.php:153
 msgid "Friday 19:00 — live music in the garden"
@@ -780,7 +780,7 @@ msgstr "Carrousel met kader"
 
 #: includes/designs-carousel.php:285
 msgid "Order today, delivered tomorrow"
-msgstr "Vandaag besteld, morgen bezorgd"
+msgstr "Vandaag bestellen, morgen bezorgd"
 
 #: includes/designs-carousel.php:286
 msgid "Two years of warranty"
@@ -808,7 +808,7 @@ msgstr "Tips in willekeurige volgorde"
 
 #: includes/designs-carousel.php:325
 msgid "Water your plants in the morning, not at noon"
-msgstr "Geef planten 's ochtends water, niet 's middags"
+msgstr "Geef je planten ’s ochtends water, niet ’s middags"
 
 #: includes/designs-carousel.php:326
 msgid "Keep cut flowers away from fruit — they last longer"
@@ -840,7 +840,7 @@ msgstr "Timer voor bezorging op dezelfde dag (met Dayslot)"
 
 #: includes/designs-delivery.php:65
 msgid "Order in {countdown} and we deliver {delivery_date}"
-msgstr "Bestel binnen {countdown} en we bezorgen {delivery_date}"
+msgstr "Bestellen binnen {countdown} en we bezorgen {delivery_date}"
 
 #: includes/designs-delivery.php:71
 msgid "We deliver on weekends too (with Dayslot)"
@@ -852,7 +852,7 @@ msgstr "We bezorgen ook op zaterdag — volgende bezorging {delivery_date}"
 
 #: includes/designs-delivery.php:81
 msgid "Pick the day that suits you at checkout"
-msgstr "Kies bij het afrekenen de dag die jou past"
+msgstr "Kies bij het afrekenen de dag die bij je past"
 
 #: includes/designs-delivery.php:87
 msgid "Fresh groceries tomorrow morning (with Dayslot)"
@@ -860,19 +860,19 @@ msgstr "Verse boodschappen morgenochtend (met Dayslot)"
 
 #: includes/designs-delivery.php:97
 msgid "Fresh groceries {delivery_date} — order in {countdown}"
-msgstr "Verse boodschappen {delivery_date} — bestel binnen {countdown}"
+msgstr "Verse boodschappen {delivery_date} — bestellen binnen {countdown}"
 
 #: includes/designs-delivery.php:98
 msgid "Pick a delivery hour that suits you"
-msgstr "Kies een bezorguur dat jou past"
+msgstr "Kies een bezorguur dat bij je past"
 
 #: includes/designs-delivery.php:104
 msgid "Catering for your event (with Dayslot)"
-msgstr "Catering voor je evenement (met Dayslot)"
+msgstr "Catering voor je event (met Dayslot)"
 
 #: includes/designs-delivery.php:114
 msgid "Catering for your event — the next free date is {delivery_date}"
-msgstr "Catering voor je evenement — de eerstvolgende vrije datum is {delivery_date}"
+msgstr "Catering voor je event — de eerstvolgende vrije datum is {delivery_date}"
 
 #: includes/designs-delivery.php:115
 msgid "Book your date online, we bring everything"
@@ -888,7 +888,7 @@ msgstr "Meubelbezorging: de eerstvolgende vrije dag is {delivery_date}"
 
 #: includes/designs-delivery.php:133
 msgid "You choose the time window, we call 30 minutes before"
-msgstr "Jij kiest het tijdvak, wij bellen 30 minuten van tevoren"
+msgstr "Je kiest het tijdvak, wij bellen 30 minuten van tevoren"
 
 #: includes/designs-delivery.php:139
 msgid "A gift on the day you choose (with Dayslot)"
@@ -936,7 +936,7 @@ msgstr "Kies bij het afrekenen de dag en het tijdstip van bezorging"
 
 #: includes/designs-delivery.php:198
 msgid "We bring it to you — the next delivery is {delivery_date}"
-msgstr "Wij brengen het — de volgende bezorging is {delivery_date}"
+msgstr "We brengen het naar je toe — de volgende bezorging is {delivery_date}"
 
 #: includes/designs-delivery.php:206
 msgid "Product page: next delivery (with Dayslot)"
@@ -944,15 +944,15 @@ msgstr "Productpagina: volgende bezorging (met Dayslot)"
 
 #: includes/designs-delivery.php:221
 msgid "Order now — next delivery {delivery_date}"
-msgstr "Bestel nu — volgende bezorging {delivery_date}"
+msgstr "Nu bestellen — volgende bezorging {delivery_date}"
 
 #: includes/designs-delivery.php:227
 msgid "Product page: order in time (with Dayslot)"
-msgstr "Productpagina: bestel op tijd (met Dayslot)"
+msgstr "Productpagina: op tijd bestellen (met Dayslot)"
 
 #: includes/designs-delivery.php:243 includes/designs-features.php:306 src/delivery-wizard.js:82
 msgid "Order in {countdown} — delivery {delivery_date}"
-msgstr "Bestel binnen {countdown} — levering {delivery_date}"
+msgstr "Bestellen binnen {countdown} — bezorging {delivery_date}"
 
 #: includes/designs-delivery.php:250
 msgid "Orders for today are closed"
@@ -960,7 +960,7 @@ msgstr "Bestellingen voor vandaag zijn gesloten"
 
 #: includes/designs-delivery.php:268
 msgid "Orders for today are closed — order now and we deliver tomorrow"
-msgstr "Bestellingen voor vandaag zijn gesloten — bestel nu en we bezorgen morgen"
+msgstr "Bestellingen voor vandaag zijn gesloten — nu bestellen en we bezorgen morgen"
 
 #: includes/designs-extra.php:20
 msgid "Black Friday gold"
@@ -1012,11 +1012,11 @@ msgstr "Weer op voorraad: onze bestsellers zijn terug"
 
 #: includes/designs-extra.php:99
 msgid "Pre-order the new collection today"
-msgstr "Bestel de nieuwe collectie vandaag alvast"
+msgstr "De nieuwe collectie vandaag alvast bestellen"
 
 #: includes/designs-extra.php:106
 msgid "Order before Christmas"
-msgstr "Bestel voor kerst"
+msgstr "Bestellen voor kerst"
 
 #: includes/designs-extra.php:114 includes/designs.php:142
 msgid "Christmas"
@@ -1024,7 +1024,7 @@ msgstr "Kerst"
 
 #: includes/designs-extra.php:118 includes/designs-features.php:116 includes/designs-winter.php:54
 msgid "Order by December 20 — it arrives before Christmas"
-msgstr "Bestel vóór 20 december — op tijd voor kerst"
+msgstr "Bestellen vóór 20 december — op tijd voor kerst"
 
 #: includes/designs-extra.php:119 includes/designs.php:153
 msgid "Merry Christmas!"
@@ -1052,7 +1052,7 @@ msgstr "Vriend aanbrengen"
 
 #: includes/designs-extra.php:165
 msgid "Bring a friend: you both get −15%"
-msgstr "Breng een vriend mee: jullie krijgen allebei −15%"
+msgstr "Neem een vriend mee: je krijgt allebei −15%"
 
 #: includes/designs-extra.php:172
 msgid "We are hiring"
@@ -1076,7 +1076,7 @@ msgstr "Bezorging op dezelfde dag"
 
 #: includes/designs-extra.php:201
 msgid "Order by 2 pm — delivered today"
-msgstr "Bestel vóór 14:00 — vandaag bezorgd"
+msgstr "Bestellen vóór 14:00 — vandaag bezorgd"
 
 #: includes/designs-extra.php:202
 msgid "Questions? Call us, we answer 7 days a week"
@@ -1140,7 +1140,7 @@ msgstr "{open_now} — ma–za 9:00–19:00"
 
 #: includes/designs-features.php:94
 msgid "Pick up in the shop or order with delivery"
-msgstr "Haal op in de winkel of bestel met bezorging"
+msgstr "Afhalen in de winkel of bestellen met bezorging"
 
 #: includes/designs-features.php:101
 msgid "Holidays all year (messages with dates)"
@@ -1152,7 +1152,7 @@ msgstr "Ballonnen en versiering voor elk feest"
 
 #: includes/designs-features.php:111
 msgid "Grandparents' Day on January 21–22: order your gifts now"
-msgstr "Grootouderdag op 21–22 januari: bestel nu je cadeaus"
+msgstr "Grootouderdag op 21–22 januari: je cadeaus nu bestellen"
 
 #: includes/designs-features.php:112
 msgid "Valentine's Day: gifts for the one you love"
@@ -1164,7 +1164,7 @@ msgstr "Halloweenversiering is binnen"
 
 #: includes/designs-features.php:123
 msgid "First visit: welcome coupon"
-msgstr "Eerste bezoek: welkomstcode"
+msgstr "Eerste bezoek: welkomstwaardebon"
 
 #: includes/designs-features.php:141
 msgid "First time here? −10% on your first order"
@@ -1188,7 +1188,7 @@ msgstr "Aanbieding na het scrollen"
 
 #: includes/designs-features.php:186
 msgid "Still looking? Here is −10% for you"
-msgstr "Nog aan het kijken? Hier is −10% voor jou"
+msgstr "Nog aan het kijken? Hier is −10% voor je"
 
 #: includes/designs-features.php:192
 msgid "Newsletter after 10 seconds"
@@ -1212,7 +1212,7 @@ msgstr "Na 3 pagina's: een klein duwtje"
 
 #: includes/designs-features.php:241
 msgid "Like what you see? Take −10% with this code"
-msgstr "Bevalt het? Neem −10% met deze code"
+msgstr "Bevalt wat je ziet? Neem −10% met deze code"
 
 #: includes/designs-features.php:248
 msgid "Cart reminder (WooCommerce)"
@@ -1220,7 +1220,7 @@ msgstr "Herinnering winkelwagen (WooCommerce)"
 
 #: includes/designs-features.php:266
 msgid "In your cart: {cart_count} items for {cart_total} — finish your order"
-msgstr "In je winkelwagen: {cart_count} artikelen voor {cart_total} — rond je bestelling af"
+msgstr "In je winkelwagen: {cart_count} items voor {cart_total} — rond je bestelling af"
 
 #: includes/designs-features.php:267
 msgid "Safe payment and quick delivery"
@@ -1236,7 +1236,7 @@ msgstr "Volgende levering: {delivery_date}"
 
 #: includes/designs-features.php:283
 msgid "Choose your delivery day and time at checkout"
-msgstr "Kies de dag en tijd van levering bij het afrekenen"
+msgstr "Kies je bezorgdag en -tijd bij het afrekenen"
 
 #: includes/designs-features.php:289
 msgid "Order in time for the next delivery (with Dayslot)"
@@ -1244,7 +1244,7 @@ msgstr "Op tijd bestellen voor de volgende levering (met Dayslot)"
 
 #: includes/designs-features.php:307
 msgid "You choose the delivery time at checkout"
-msgstr "De levertijd kiest u bij het afrekenen"
+msgstr "Je kiest de bezorgtijd bij het afrekenen"
 
 #: includes/designs-features.php:313
 msgid "Few delivery places left (with Dayslot)"
@@ -1252,7 +1252,7 @@ msgstr "Nog maar weinig leverplekken (met Dayslot)"
 
 #: includes/designs-features.php:323
 msgid "Delivery places left for {delivery_date}: {places_left} — book your date now"
-msgstr "Vrije leverplekken voor {delivery_date}: {places_left} — boek nu uw datum"
+msgstr "Vrije leverplekken voor {delivery_date}: {places_left} — boek nu je datum"
 
 #: includes/designs-features.php:329
 msgid "Next pickup date (with Dayslot)"
@@ -1260,7 +1260,7 @@ msgstr "Volgende ophaaldag (met Dayslot)"
 
 #: includes/designs-features.php:339
 msgid "Pick up your order in our shop: {pickup_date} — choose the day at checkout"
-msgstr "Haal uw bestelling op in onze winkel: {pickup_date} — kies de dag bij het afrekenen"
+msgstr "Haal je bestelling op in onze winkel: {pickup_date} — kies de dag bij het afrekenen"
 
 #: includes/designs-features.php:345
 msgid "No delivery tomorrow (with Dayslot)"
@@ -1268,11 +1268,11 @@ msgstr "Morgen geen levering (met Dayslot)"
 
 #: includes/designs-features.php:363
 msgid "We do not deliver tomorrow — plan your order ahead"
-msgstr "Morgen leveren we niet — plan uw bestelling op tijd"
+msgstr "Morgen bezorgen we niet — plan je bestelling op tijd"
 
 #: includes/designs-features.php:370
 msgid "We ship to your country"
-msgstr "We verzenden naar jouw land"
+msgstr "We verzenden naar je land"
 
 #: includes/designs-features.php:379
 msgid "We ship to {visitor_country} too"
@@ -1284,11 +1284,11 @@ msgstr "Track & trace, levering in 2–5 dagen"
 
 #: includes/designs-features.php:387
 msgid "Delivery or pickup, you choose (with Dayslot)"
-msgstr "Bezorgen of afhalen, naar keuze (met Dayslot)"
+msgstr "Bezorgen of afhalen, je kiest zelf (met Dayslot)"
 
 #: includes/designs-features.php:399
 msgid "Delivery to your door: {delivery_date}"
-msgstr "Bezorging aan de deur: {delivery_date}"
+msgstr "Bezorging aan je deur: {delivery_date}"
 
 #: includes/designs-features.php:400
 msgid "Or pick it up in our shop: {pickup_date}"
@@ -1304,11 +1304,11 @@ msgstr "Bloemen op tijd bezorgd (met Dayslot)"
 
 #: includes/designs-features.php:424
 msgid "Fresh flowers delivered {delivery_date} — order in {countdown}"
-msgstr "Verse bloemen bezorgd {delivery_date} — bestel binnen {countdown}"
+msgstr "Verse bloemen bezorgd {delivery_date} — bestellen binnen {countdown}"
 
 #: includes/designs-features.php:425
 msgid "Add a card with your words for free"
-msgstr "Voeg gratis een kaartje met jouw woorden toe"
+msgstr "Gratis een kaartje met je eigen woorden toevoegen"
 
 #: includes/designs-features.php:431
 msgid "Cakes to order, few dates left (with Dayslot)"
@@ -1392,15 +1392,15 @@ msgstr "Tot −70%"
 
 #: includes/designs-more.php:146
 msgid "Gift cards"
-msgstr "Cadeaukaarten"
+msgstr "Cadeaubonnen"
 
 #: includes/designs-more.php:153
 msgid "Buy a gift card"
-msgstr "Cadeaukaart kopen"
+msgstr "Cadeaubon kopen"
 
 #: includes/designs-more.php:155
 msgid "Gift cards for any amount"
-msgstr "Cadeaukaarten voor elk bedrag"
+msgstr "Cadeaubonnen voor elk bedrag"
 
 #: includes/designs-more.php:156
 msgid "Delivered by e-mail in a minute"
@@ -1408,7 +1408,7 @@ msgstr "Binnen een minuut per e-mail"
 
 #: includes/designs-more.php:163
 msgid "Welcome coupon"
-msgstr "Welkomstcode"
+msgstr "Welkomstwaardebon"
 
 #: includes/designs-more.php:173
 msgid "New here? Take 10% off your first order"
@@ -1416,7 +1416,7 @@ msgstr "Nieuw hier? 10% korting op je eerste bestelling"
 
 #: includes/designs-more.php:179
 msgid "Gold coupon"
-msgstr "Gouden code"
+msgstr "Gouden waardebon"
 
 #: includes/designs-more.php:195
 msgid "VIP week: −20% with code GOLD20"
@@ -1444,7 +1444,7 @@ msgstr "Download de app"
 
 #: includes/designs-more.php:249
 msgid "Our app is here — order in two taps"
-msgstr "Onze app is er — bestel in twee tikken"
+msgstr "Onze app is er — bestellen in twee tikken"
 
 #: includes/designs-more.php:255 includes/designs-more.php:261
 msgid "Book a call"
@@ -1476,7 +1476,7 @@ msgstr "De aanbieding eindigt over {countdown}"
 
 #: includes/designs-more.php:301
 msgid "Review cards"
-msgstr "Reviewkaarten"
+msgstr "Beoordelingskaarten"
 
 #: includes/designs-more.php:312
 msgid "Beautiful, and delivered on time!"
@@ -1492,7 +1492,7 @@ msgstr "Mark, Amsterdam"
 
 #: includes/designs-more.php:314
 msgid "I order here every month."
-msgstr "Ik bestel hier elke maand."
+msgstr "Ik doe hier elke maand een bestelling."
 
 #: includes/designs-more.php:314
 msgid "Julia, Gdańsk"
@@ -1532,7 +1532,7 @@ msgstr "30 dagen retour"
 
 #: includes/designs-more.php:349
 msgid "4.9 from 2,000 reviews"
-msgstr "4,9 uit 2.000 reviews"
+msgstr "4,9 uit 2.000 beoordelingen"
 
 #: includes/designs-more.php:355
 msgid "In the press"
@@ -1780,7 +1780,7 @@ msgstr "De nieuwe collectie is er — shop nu"
 
 #: includes/designs-more.php:689 includes/designs.php:186
 msgid "Free gift card with every order"
-msgstr "Gratis wenskaart bij elke bestelling"
+msgstr "Gratis cadeaubon bij elke bestelling"
 
 #: includes/designs-more.php:696
 msgid "Minimal mono"
@@ -1832,7 +1832,7 @@ msgstr "Boek online — vrije plekken deze week"
 
 #: includes/designs-more.php:770
 msgid "Event tickets"
-msgstr "Evenementtickets"
+msgstr "Eventtickets"
 
 #: includes/designs-more.php:778
 msgid "Get tickets"
@@ -1900,15 +1900,15 @@ msgstr "Laatste dag om te bestellen met bezorging vóór kerst — bestel vandaa
 
 #: includes/designs-winter.php:117
 msgid "Orders from today arrive after Christmas — e-gift cards still arrive at once"
-msgstr "Bestellingen vanaf vandaag komen na kerst aan — digitale cadeaukaarten komen meteen"
+msgstr "Bestellingen vanaf vandaag komen na kerst aan — digitale cadeaubonnen komen meteen"
 
 #: includes/designs-winter.php:134
 msgid "Free gift wrapping — just tick the box at checkout"
-msgstr "Gratis cadeauverpakking — vink het gewoon aan bij het afrekenen"
+msgstr "Gratis cadeauverpakking — vink het vakje aan bij het afrekenen"
 
 #: includes/designs-winter.php:135
 msgid "Add a personal note to your gift"
-msgstr "Voeg een persoonlijk kaartje toe aan je cadeau"
+msgstr "Een persoonlijk kaartje aan je cadeau toevoegen"
 
 #: includes/designs-winter.php:141
 msgid "Opening hours over the holidays"
@@ -1940,7 +1940,7 @@ msgstr "Nieuwjaarsuitverkoop: tot −50%"
 
 #: includes/designs-winter.php:183
 msgid "Thank you for this year — see you in the next one!"
-msgstr "Bedankt voor dit jaar — tot het volgende!"
+msgstr "Bedankt voor dit jaar — tot ziens in het volgende!"
 
 #: includes/designs-winter.php:189
 msgid "New Year sale (January)"
@@ -1996,11 +1996,11 @@ msgstr "Bezorgdata (Dayslot)"
 
 #: includes/designs.php:23
 msgid "Coupons & signups"
-msgstr "Kortingscodes & aanmeldingen"
+msgstr "Waardebonnen & aanmeldingen"
 
 #: includes/designs.php:24
 msgid "Reviews & trust"
-msgstr "Reviews & vertrouwen"
+msgstr "Beoordelingen & vertrouwen"
 
 #: includes/designs.php:25
 msgid "Holidays"
@@ -2012,7 +2012,7 @@ msgstr "Nieuws & blog"
 
 #: includes/designs.php:27
 msgid "Landing pages"
-msgstr "Landingspagina’s"
+msgstr "Landingspagina's"
 
 #: includes/designs.php:28
 msgid "Minimal"
@@ -2020,7 +2020,7 @@ msgstr "Minimalistisch"
 
 #: includes/designs.php:29
 msgid "Flowers, cafés, events"
-msgstr "Bloemen, cafés, evenementen"
+msgstr "Bloemen, cafés, events"
 
 #: includes/designs.php:64
 msgid "Black Friday"
@@ -2042,13 +2042,13 @@ msgstr "Alleen tot zondag middernacht"
 msgid "Free shipping today"
 msgstr "Vandaag gratis verzending"
 
-#: includes/designs.php:86 src/list.js:235
+#: includes/designs.php:86 src/list.js:238
 msgid "Free shipping"
 msgstr "Gratis verzending"
 
 #: includes/designs.php:94
 msgid "Free shipping on orders over $50"
-msgstr "Gratis verzending vanaf € 50"
+msgstr "Gratis verzending bij bestellingen vanaf € 50"
 
 #: includes/designs.php:96
 msgid "30-day free returns"
@@ -2092,7 +2092,7 @@ msgstr "KERST"
 
 #: includes/designs.php:154
 msgid "Order gifts by December 20 for delivery before Christmas"
-msgstr "Bestel cadeaus vóór 20 december voor levering vóór kerst"
+msgstr "Cadeaus vóór 20 december bestellen voor levering vóór kerst"
 
 #: includes/designs.php:160
 msgid "New Year"
@@ -2124,7 +2124,7 @@ msgstr "Vrolijk Pasen!"
 
 #: includes/designs.php:201
 msgid "Spring decorations — order before the holidays"
-msgstr "Voorjaarsdecoratie — bestel vóór de feestdagen"
+msgstr "Voorjaarsdecoratie — bestellen vóór de feestdagen"
 
 #: includes/designs.php:207
 msgid "Halloween"
@@ -2156,7 +2156,7 @@ msgstr "Zaterdag open van 10:00 tot 16:00"
 
 #: includes/designs.php:241
 msgid "New products added every week"
-msgstr "Elke week nieuwe producten"
+msgstr "Elke week nieuwe producten toegevoegd"
 
 #: includes/designs.php:247
 msgid "News ticker"
@@ -2240,7 +2240,7 @@ msgstr "Verse bloemen vandaag bezorgd"
 
 #: includes/designs.php:410
 msgid "Order before 14:00 for same-day delivery"
-msgstr "Bestel vóór 14:00 voor levering op dezelfde dag"
+msgstr "Vóór 14:00 bestellen voor levering op dezelfde dag"
 
 #: includes/designs.php:416
 msgid "Café"
@@ -2272,7 +2272,7 @@ msgstr "Ballonnen en decoratie voor elk feest"
 
 #: includes/designs.php:445
 msgid "Delivery on the day of your event"
-msgstr "Bezorging op de dag van je evenement"
+msgstr "Bezorging op de dag van je event"
 
 #: includes/help.php:61 includes/help.php:81 src/dayslot-link.js:16
 msgid "Dayslot on WordPress.org"
@@ -2290,7 +2290,7 @@ msgstr "Dayslot installeren — gratis"
 msgid "Runline help"
 msgstr "Runline-hulp"
 
-#: includes/help.php:115 includes/help.php:235
+#: includes/help.php:115 includes/help.php:246
 msgid "Help"
 msgstr "Hulp"
 
@@ -2300,11 +2300,11 @@ msgstr "Ga naar Runline → Balk toevoegen en kies een kant-en-klaar ontwerp of 
 
 #: includes/help.php:123
 msgid "Write your messages. The preview shows the bar as it will look on your site."
-msgstr "Schrijf je berichten. De voorvertoning toont de balk zoals hij op je site staat."
+msgstr "Schrijf je berichten. De voorbeeld toont de balk zoals hij op je site staat."
 
 #: includes/help.php:124
 msgid "In the Display tab choose where the bar shows: top, bottom, or only where you put the block, the Elementor widget or the shortcode."
-msgstr "Kies in het tabblad Weergave waar de balk komt: boven, onder of alleen waar je het blok, de Elementor-widget of de shortcode plaatst."
+msgstr "Kies in het tabblad Tonen waar de balk komt: boven, onder of alleen waar je het blok, de Elementor-widget of de shortcode plaatst."
 
 #: includes/help.php:125
 msgid "Click Save. Switch bars on and off in the list."
@@ -2316,7 +2316,7 @@ msgstr "De balk verschijnt niet"
 
 #: includes/help.php:128
 msgid "Check that the bar is switched on in the list, that the display rules and the schedule fit the page, and that you did not close it yourself (closed bars stay hidden for the days set in the Appearance tab — try a private window). If you use page caching, clear the cache after changes."
-msgstr "Controleer of de balk aan staat in de lijst, of de weergaveregels en de planning bij de pagina passen en of je hem niet zelf hebt gesloten (een gesloten balk blijft verborgen voor het aantal dagen uit het tabblad Uiterlijk — probeer een privévenster). Gebruik je paginacache, leeg die dan na wijzigingen."
+msgstr "Controleer of de balk aan staat in de lijst, of de weergaveregels en de planning bij de pagina passen en of je hem niet zelf hebt gesloten (een gesloten balk blijft verborgen voor het aantal dagen uit het tabblad Weergave — probeer een privévenster). Gebruik je paginacache, leeg die dan na wijzigingen."
 
 #: includes/help.php:129
 msgid "The bar is under the header of my theme"
@@ -2332,7 +2332,7 @@ msgstr "Hoe zet ik een balk in een pagina of kolom?"
 
 #: includes/help.php:130
 msgid "Set Display → Where to \"Only where I put the shortcode\", then add the Runline bar block, the Runline bar Elementor widget, or the shortcode below. The bar takes the width of that place."
-msgstr "Zet Weergave → Waar op „Alleen waar ik de shortcode plaats” en voeg dan het blok Runline-balk, de Elementor-widget Runline-balk of de shortcode hieronder toe. De balk neemt de breedte van die plek aan."
+msgstr "Zet Tonen → Waar op „Alleen waar ik de shortcode plaats” en voeg dan het blok Runline-balk, de Elementor-widget Runline-balk of de shortcode hieronder toe. De balk neemt de breedte van die plek aan."
 
 #: includes/help.php:131
 msgid "How do I move my bars to another site?"
@@ -2346,11 +2346,11 @@ msgstr "Klik op Exporteren in de lijst en op Importeren op de andere site. Geïm
 msgid "Your first bar in two minutes"
 msgstr "Je eerste balk in twee minuten"
 
-#: includes/help.php:143 includes/post-type.php:23 includes/post-type.php:24 src/list.js:187
+#: includes/help.php:143 includes/post-type.php:23 includes/post-type.php:24 src/list.js:188
 msgid "Add bar"
 msgstr "Balk toevoegen"
 
-#: includes/help.php:145 src/list.js:322
+#: includes/help.php:145 src/list.js:325
 msgid "Shortcode"
 msgstr "Shortcode"
 
@@ -2396,7 +2396,7 @@ msgstr "naam van je site"
 
 #: includes/help.php:161
 msgid "the coupon code of the bar (Offers tab)"
-msgstr "kortingscode van de balk (tabblad Acties)"
+msgstr "waardeboncode van de balk (tabblad Acties)"
 
 #: includes/help.php:162
 msgid "the countdown timer of the bar (Offers tab)"
@@ -2416,7 +2416,7 @@ msgstr "het land van de bezoeker (met Cloudflare of een hosting die het land doo
 
 #: includes/help.php:166
 msgid "\"Open now\" or \"Closed now\" by the opening hours you set in the Content tab"
-msgstr "\"Nu open\" of \"Nu gesloten\" volgens de openingstijden op het tabblad Inhoud"
+msgstr "\"Nu open\" of \"Nu gesloten\" volgens de openingstijden op het tabblad Content"
 
 #: includes/help.php:167
 msgid "the next delivery date: \"today\", \"tomorrow\" or the date (with Dayslot, our free plugin for WooCommerce delivery dates)"
@@ -2436,7 +2436,7 @@ msgstr "Bezorgdata in de balk (WooCommerce)"
 
 #: includes/help.php:175
 msgid "\"Next delivery: tomorrow\", \"Order in 02:15:30 — delivery today\", \"3 places left for Saturday\": the dates come from Dayslot, our free plugin for WooCommerce delivery dates, and change by themselves every day, also on cached pages."
-msgstr "‘Volgende bezorging: morgen’, ‘Bestel binnen 02:15:30 — bezorging vandaag’, ‘Nog 3 plaatsen voor zaterdag’: de data komen uit Dayslot, onze gratis plugin voor bezorgdata in WooCommerce, en veranderen elke dag vanzelf, ook op gecachte pagina’s."
+msgstr "‘Volgende bezorging: morgen’, ‘Bestellen binnen 02:15:30 — bezorging vandaag’, ‘Nog 3 plaatsen voor zaterdag’: de data komen uit Dayslot, onze gratis plugin voor bezorgdata in WooCommerce, en veranderen elke dag vanzelf, ook op gecachte pagina's."
 
 #: includes/help.php:179
 msgid "Install Dayslot: customers choose the day and time of delivery or pickup at checkout."
@@ -2444,7 +2444,7 @@ msgstr "Installeer Dayslot: klanten kiezen bij het afrekenen de dag en het tijds
 
 #: includes/help.php:180
 msgid "In its short setup wizard, set your delivery days, until what time you take orders and how many orders a day you can deliver."
-msgstr "Stel in de korte installatiewizard je bezorgdagen in, tot hoe laat je bestellingen aanneemt en hoeveel bestellingen per dag je kunt bezorgen."
+msgstr "Stel in de korte setupwizard je bezorgdagen in, tot hoe laat je bestellingen aanneemt en hoeveel bestellingen per dag je kunt bezorgen."
 
 #: includes/help.php:182
 msgid "In Runline → Add bar open the group \"Delivery dates (Dayslot)\": pick a ready bar or answer 3 questions."
@@ -2459,102 +2459,138 @@ msgid "Delivery designs"
 msgstr "Ontwerpen voor bezorging"
 
 #: includes/help.php:188
+msgid "Works with"
+msgstr "Werkt met"
+
+#: includes/help.php:190
+msgid "free shipping progress, products and recent sales as messages, a line on product pages, rules for the shop, cart and checkout"
+msgstr "voortgang naar gratis verzending, producten en recente verkopen als berichten, een regel op productpagina's, regels voor de winkel, winkelwagen en afrekenen"
+
+#: includes/help.php:191
+msgid "Block editor"
+msgstr "Blokeditor"
+
+#: includes/help.php:191
+msgid "the Runline block and the Runline widget put a bar into any page"
+msgstr "het Runline-blok en de Runline-widget zetten een balk in elke pagina"
+
+#: includes/help.php:192
+msgid "the texts of the bars are translated with your multilingual plugin"
+msgstr "de teksten van de balken worden vertaald met je meertalige plugin"
+
+#: includes/help.php:193
+msgid "rules about the visitor and the time are checked in the browser, so cached pages stay right"
+msgstr "regels over de bezoeker en de tijd worden in de browser gecontroleerd, zodat gecachte pagina's kloppen"
+
+#: includes/help.php:194
+msgid "views, clicks, coupon copies and signups as events"
+msgstr "weergaven, klikken, gekopieerde waardebonnen en aanmeldingen als events"
+
+#: includes/help.php:195
+msgid "addresses from the signup form"
+msgstr "adressen uit het aanmeldformulier"
+
+#: includes/help.php:196
+msgid "our free plugin for WooCommerce delivery dates: the next delivery or pickup date, places left and a timer until the next delivery right in the bar"
+msgstr "onze gratis plugin voor bezorgdata in WooCommerce: de volgende bezorg- of afhaaldatum, de resterende plaatsen en een timer tot de volgende bezorging, direct in de balk"
+
+#: includes/help.php:199
 msgid "Questions"
 msgstr "Vragen"
 
-#: includes/help.php:194
+#: includes/help.php:205
 msgid "Need more help?"
 msgstr "Meer hulp nodig?"
 
-#: includes/help.php:195
+#: includes/help.php:206
 msgid "Ask in the support forum: we answer every question. Runline is free, with no paid version — a short review helps other people find it."
-msgstr "Vraag het op het supportforum: we beantwoorden elke vraag. Runline is gratis, zonder betaalde versie — een korte review helpt anderen het te vinden."
+msgstr "Vraag het op het ondersteuningsforum: we beantwoorden elke vraag. Runline is gratis, zonder betaalde versie — een korte review helpt anderen het te vinden."
 
-#: includes/help.php:197 includes/safety.php:85
+#: includes/help.php:208 includes/safety.php:85
 msgid "Support forum"
-msgstr "Supportforum"
+msgstr "Ondersteuningsforum"
 
-#: includes/help.php:198 includes/help.php:346
+#: includes/help.php:209 includes/help.php:357
 msgid "Leave a review"
-msgstr "Review schrijven"
+msgstr "Beoordeling schrijven"
 
-#: includes/help.php:199
+#: includes/help.php:210
 msgid "Runline by Creonix"
 msgstr "Runline door Creonix"
 
-#: includes/help.php:202
+#: includes/help.php:213
 msgid "More plugins by Creonix"
 msgstr "Meer plugins van Creonix"
 
-#: includes/help.php:205
+#: includes/help.php:216
 msgid "Let customers choose the date and time of delivery or pickup — or of an event — right in the WooCommerce checkout."
-msgstr "Klanten kiezen de datum en tijd van bezorging of afhalen — of van een evenement — direct in de WooCommerce-checkout."
+msgstr "Klanten kiezen de datum en tijd van bezorging of afhalen — of van een event — direct in de WooCommerce-checkout."
 
-#: includes/help.php:219
+#: includes/help.php:230
 msgid "Runline adds announcement bars to the site. Here is what it stores and shows; copy what fits your site."
 msgstr "Runline voegt mededelingenbalken toe aan de site. Hieronder staat wat het bewaart en toont; neem over wat bij je site past."
 
-#: includes/help.php:220
+#: includes/help.php:231
 msgid "Suggested text:"
 msgstr "Voorgestelde tekst:"
 
-#: includes/help.php:221
+#: includes/help.php:232
 msgid "When you subscribe with the form in an announcement bar, we keep your e-mail address, the date, the bar you used and, if the form asks for your consent, its text and the time you gave it. If the form is connected to an e-mail service (such as Mailchimp, MailerLite or Brevo), your address is also sent to that service."
-msgstr "Als je je aanmeldt via het formulier in een aankondigingsbalk, bewaren we je e-mailadres, de datum, de gebruikte balk en, als het formulier om toestemming vraagt, de tekst daarvan en het moment waarop je die gaf. Is het formulier gekoppeld aan een e-maildienst (zoals Mailchimp, MailerLite of Brevo), dan wordt je adres ook naar die dienst gestuurd."
+msgstr "Als je je aanmeldt via het formulier in een aankondigingsbalk, bewaren we je e-mailadres, de datum, de gebruikte balk en, als het formulier om toestemming vraagt, de tekst daarvan en het moment waarop je die gaf. Is het formulier gekoppeld aan een e-maildienst (zoals Mailchimp, MailerLite of Brevo), dan wordt je adres ook naar die dienst verzonden."
 
-#: includes/help.php:222
+#: includes/help.php:233
 msgid "We count how many times each announcement bar is shown and clicked, per day. These numbers contain no cookies, no IP addresses and nothing that identifies you. To count a view only once, your browser keeps a note for the length of your visit (session storage)."
 msgstr "We tellen per dag hoe vaak elke mededelingenbalk wordt getoond en aangeklikt. Deze aantallen bevatten geen cookies, geen IP-adressen en niets wat jou identificeert. Om een weergave maar één keer te tellen, onthoudt je browser dat tijdens je bezoek (session storage)."
 
-#: includes/help.php:223
+#: includes/help.php:234
 msgid "Against fake clicks and views, the site keeps for one day a scrambled code made from your IP address and browser name (not the address itself), with the times you saw or clicked a bar."
 msgstr "Tegen nepklikken en -weergaven bewaart de site één dag een versleutelde code gemaakt van je IP-adres en browsernaam (niet het adres zelf), met de tijden waarop je een balk zag of erop klikte."
 
-#: includes/help.php:224
+#: includes/help.php:235
 msgid "A bar can remember in your browser that you closed it, so it stays hidden."
 msgstr "Een balk kan in je browser onthouden dat je hem hebt gesloten, zodat hij verborgen blijft."
 
-#: includes/help.php:225
+#: includes/help.php:236
 msgid "If the \"Recent orders\" messages are on, the bar shows recent orders of our shop: the product, how long ago, and — as set by us — the first letter of the first name, the first name, or the city of the buyer."
 msgstr "Als de berichten ‘Recente bestellingen’ aan staan, toont de balk recente bestellingen van onze winkel: het product, hoe lang geleden en — zoals wij instellen — de eerste letter van de voornaam, de voornaam of de stad van de koper."
 
-#: includes/help.php:236
+#: includes/help.php:247
 msgid "Support"
-msgstr "Support"
+msgstr "Ondersteuning"
 
-#: includes/help.php:237
+#: includes/help.php:248
 msgid "Rate Runline ★★★★★"
 msgstr "Runline beoordelen ★★★★★"
 
-#: includes/help.php:333
+#: includes/help.php:344
 msgid "Runline is ready."
 msgstr "Runline is klaar."
 
-#: includes/help.php:333
+#: includes/help.php:344
 msgid "Pick one of 100+ designs and put your first bar on the site in two minutes."
 msgstr "Kies een van de 100+ ontwerpen en zet je eerste balk in twee minuten op je site."
 
-#: includes/help.php:335 src/list.js:245
+#: includes/help.php:346 src/list.js:248
 msgid "Create your first bar"
 msgstr "Maak je eerste balk"
 
-#: includes/help.php:336 includes/render.php:373 src/block/edit.js:82 src/gallery.js:76 src/preview.js:34
+#: includes/help.php:347 includes/render.php:373 src/block/edit.js:82 src/gallery.js:76 src/preview.js:34
 msgid "Close"
 msgstr "Sluiten"
 
-#: includes/help.php:344
+#: includes/help.php:355
 msgid "You have been using Runline for a while — we hope it helps. Runline is free; a short review on WordPress.org helps other people find it and keeps it free."
 msgstr "Je gebruikt Runline al een tijdje — we hopen dat het helpt. Runline is gratis; een korte review op WordPress.org helpt anderen het te vinden en houdt het gratis."
 
-#: includes/help.php:347
+#: includes/help.php:358
 msgid "Maybe later"
 msgstr "Misschien later"
 
-#: includes/help.php:348
+#: includes/help.php:359
 msgid "I already did"
 msgstr "Heb ik al gedaan"
 
-#: includes/help.php:361 includes/signup.php:821 includes/signup.php:848 includes/signup.php:865
+#: includes/help.php:372 includes/signup.php:821 includes/signup.php:848 includes/signup.php:865
 msgid "You cannot do this."
 msgstr "Dat mag je niet doen."
 
@@ -2566,7 +2602,7 @@ msgstr "Balk bewerken"
 msgid "New bar"
 msgstr "Nieuwe balk"
 
-#: includes/post-type.php:27 src/list.js:257
+#: includes/post-type.php:27 src/list.js:260
 msgid "Search bars"
 msgstr "Balken zoeken"
 
@@ -2594,7 +2630,7 @@ msgstr "Bellen"
 
 #: includes/render.php:280 src/preview.js:37
 msgid "your country"
-msgstr "jouw land"
+msgstr "je land"
 
 #: includes/render.php:313 src/block/edit.js:81 src/preview.js:33
 msgid "Announcements"
@@ -2627,7 +2663,7 @@ msgstr "Blogpagina (nieuwste berichten)"
 
 #: includes/rules.php:21
 msgid "Pages, posts or products"
-msgstr "Pagina’s, berichten of producten"
+msgstr "Pagina's, berichten of producten"
 
 #: includes/rules.php:22
 msgid "All items of a post type"
@@ -2703,7 +2739,7 @@ msgstr "Winkelpagina"
 
 #: includes/rules.php:44
 msgid "Product pages"
-msgstr "Productpagina’s"
+msgstr "Productpagina's"
 
 #: includes/rules.php:45
 msgid "Cart"
@@ -2731,7 +2767,7 @@ msgstr "Morgen geen levering (Dayslot)"
 
 #: includes/rules.php:71
 msgid "Pages"
-msgstr "Pagina’s"
+msgstr "Pagina's"
 
 #: includes/rules.php:72
 msgid "WooCommerce"
@@ -2774,7 +2810,7 @@ msgstr "Laatste keer: %1$s — „%2$s” (%3$s)."
 #. translators: 1: date and time, 2: error message, 3: file and line.
 #: includes/safety.php:84
 msgid "If it happens again, please write to us on the support forum with this text."
-msgstr "Als het weer gebeurt, schrijf ons dan op het supportforum met deze tekst."
+msgstr "Als het weer gebeurt, schrijf ons dan op het ondersteuningsforum met deze tekst."
 
 #: includes/safety.php:86
 msgid "Hide this note"
@@ -2782,7 +2818,7 @@ msgstr "Deze melding verbergen"
 
 #: includes/safety.php:93
 msgid "Sorry, you are not allowed to do that."
-msgstr "Sorry, je mag dat niet doen."
+msgstr "Sorry, je hebt geen toestemming om dat te doen."
 
 #: includes/settings.php:29
 msgid "Free shipping on all orders over $50"
@@ -2826,7 +2862,7 @@ msgstr "Gekopieerd!"
 
 #: includes/settings.php:191
 msgid "Add {free_shipping_left} more for free shipping"
-msgstr "Nog {free_shipping_left} tot gratis verzending"
+msgstr "Voeg nog {free_shipping_left} toe voor gratis verzending"
 
 #: includes/settings.php:192
 msgid "You get free shipping!"
@@ -2986,7 +3022,7 @@ msgstr "Einde van de aanbieding van het product op de pagina"
 
 #: includes/settings.php:293
 msgid "Every day until a time (e.g. order by 14:00)"
-msgstr "Elke dag tot een tijd (bv. bestel vóór 14:00)"
+msgstr "Elke dag tot een tijd (bv. bestellen vóór 14:00)"
 
 #: includes/settings.php:294
 msgid "Personal timer for each visitor (from the first visit)"
@@ -3034,7 +3070,7 @@ msgstr "Tekst op één regel"
 
 #: includes/settings.php:309
 msgid "Cards (reviews, logos with captions)"
-msgstr "Kaarten (reviews, logo’s met bijschrift)"
+msgstr "Kaarten (reviews, logo’s met bijschriften)"
 
 #: includes/settings.php:312
 msgid "Messages I write"
@@ -3150,7 +3186,7 @@ msgstr "Laatste fout van de e-maildienst: %s"
 #. translators: %d: number of addresses.
 #: includes/signup.php:763
 msgid "Addresses not yet in the e-mail service: %d. They are kept here and sent again every hour (6 tries)."
-msgstr "Adressen die nog niet bij de e-maildienst staan: %d. Ze worden hier bewaard en elk uur opnieuw verstuurd (6 pogingen)."
+msgstr "Adressen die nog niet bij de e-maildienst staan: %d. Ze worden hier bewaard en elk uur opnieuw verzonden (6 pogingen)."
 
 #: includes/signup.php:765
 msgid "Send them now"
@@ -3170,7 +3206,7 @@ msgstr "Datum"
 
 #: includes/signup.php:778
 msgid "Sent to"
-msgstr "Verstuurd naar"
+msgstr "Verzonden naar"
 
 #: includes/signup.php:781
 msgid "No subscribers yet."
@@ -3184,9 +3220,9 @@ msgstr "Wacht: %s heeft het nog niet aangenomen"
 #. translators: %s: name of an e-mail service.
 #: includes/signup.php:797
 msgid "Not sent: %s did not take it"
-msgstr "Niet verstuurd: %s heeft het niet aangenomen"
+msgstr "Niet verzonden: %s heeft het niet aangenomen"
 
-#: includes/signup.php:806 src/list.js:461 src/list.js:501
+#: includes/signup.php:806 src/list.js:464 src/list.js:504
 msgid "Delete"
 msgstr "Verwijderen"
 
@@ -3230,12 +3266,16 @@ msgstr "Alle balken: %1$s weergaven, %2$s klikken, klikratio %3$s."
 msgid "Statistics of each bar, by day and by message:"
 msgstr "Statistieken van elke balk, per dag en per bericht:"
 
-#: includes/stats.php:547
+#: includes/stats.php:549
+msgid "Tip: show your next delivery date in the bar (\"Next delivery: tomorrow\") with Dayslot, our free plugin for WooCommerce delivery dates:"
+msgstr "Tip: toon de volgende bezorgdatum in de balk (‘Volgende bezorging: morgen’) met Dayslot, onze gratis plugin voor bezorgdata in WooCommerce:"
+
+#: includes/stats.php:551
 msgid "You get this e-mail because the weekly report is on in Runline → Settings. Switch it off there."
 msgstr "Je krijgt deze e-mail omdat het wekelijkse rapport aan staat in Runline → Instellingen. Daar kun je het uitzetten."
 
 #. translators: %s: site name.
-#: includes/stats.php:566
+#: includes/stats.php:570
 msgid "Runline: your bars this week (%s)"
 msgstr "Runline: je balken deze week (%s)"
 
@@ -3245,7 +3285,7 @@ msgstr "De balk staat uit. Zet „Op de site” aan en sla op."
 
 #: includes/why.php:37
 msgid "The bar has no messages. Write at least one on the Content tab."
-msgstr "De balk heeft geen berichten. Schrijf er minstens één op het tabblad „Inhoud”."
+msgstr "De balk heeft geen berichten. Schrijf er minstens één op het tabblad „Content”."
 
 #: includes/why.php:39
 msgid "None of the messages shows today: each has dates (\"Show from… until…\") that do not include today."
@@ -3265,21 +3305,21 @@ msgstr "De berichten komen uit je berichten, producten of een feed, en daar is n
 
 #: includes/why.php:55
 msgid "The schedule has ended (Display tab → Schedule)."
-msgstr "Het schema is afgelopen (tabblad „Weergave” → „Schema”)."
+msgstr "Het schema is afgelopen (tabblad „Tonen” → „Schema”)."
 
 #. translators: %s: date and time.
 #: includes/why.php:58
 msgid "The schedule starts on %s (Display tab → Schedule)."
-msgstr "Het schema begint op %s (tabblad „Weergave” → „Schema”)."
+msgstr "Het schema begint op %s (tabblad „Tonen” → „Schema”)."
 
 #: includes/why.php:64
 msgid "The schedule does not include today (Display tab → Schedule → days of the week)."
-msgstr "Het schema geldt vandaag niet (tabblad „Weergave” → „Schema” → dagen van de week)."
+msgstr "Het schema geldt vandaag niet (tabblad „Tonen” → „Schema” → dagen van de week)."
 
 #. translators: 1: from time, 2: until time.
 #: includes/why.php:67
 msgid "The bar shows only between %1$s and %2$s (Display tab → Schedule)."
-msgstr "De balk verschijnt alleen tussen %1$s en %2$s (tabblad „Weergave” → „Schema”)."
+msgstr "De balk verschijnt alleen tussen %1$s en %2$s (tabblad „Tonen” → „Schema”)."
 
 #: includes/why.php:69
 msgid "The schedule allows the bar now."
@@ -3303,7 +3343,7 @@ msgstr "Het aftellen heeft geen einddatum, dus het wordt niet getoond."
 
 #: includes/why.php:92
 msgid "The bar is switched off for computers, tablets and phones (Display tab → Devices)."
-msgstr "De balk staat uit voor computers, tablets en telefoons (tabblad „Weergave” → „Apparaten”)."
+msgstr "De balk staat uit voor computers, tablets en telefoons (tabblad „Tonen” → „Apparaten”)."
 
 #: includes/why.php:95
 msgid "computers"
@@ -3360,7 +3400,7 @@ msgstr "In de instellingen van Runline staat „Maar één balk per plek” aan,
 
 #: includes/why.php:151
 msgid "The bar comes in after some seconds or after scrolling (Display tab → When it comes in): wait or scroll down."
-msgstr "De balk komt na een paar seconden of na het scrollen (tabblad „Weergave” → „Wanneer hij verschijnt”): wacht of scrol naar beneden."
+msgstr "De balk komt na een paar seconden of na het scrollen (tabblad „Tonen” → „Wanneer hij verschijnt”): wacht of scrol naar beneden."
 
 #: includes/why.php:154
 msgid "After subscribing, the bar hides itself for that visitor."
@@ -3508,7 +3548,7 @@ msgstr "Tonen vanaf"
 msgid "Until (including)"
 msgstr "Tot en met"
 
-#: src/controls.js:522 src/editor.js:1019
+#: src/controls.js:522 src/editor.js:1027
 msgid "Background"
 msgstr "Achtergrond"
 
@@ -3516,7 +3556,7 @@ msgstr "Achtergrond"
 msgid "Like the bar"
 msgstr "Zoals de balk"
 
-#: src/controls.js:534 src/editor.js:1024 src/editor.js:1118
+#: src/controls.js:534 src/editor.js:1032 src/editor.js:1126
 msgid "Text"
 msgstr "Tekst"
 
@@ -3591,7 +3631,7 @@ msgstr "de timer van de balk (tabblad ‘Aanbiedingen’)"
 
 #: src/controls.js:723
 msgid "the coupon code (Offers tab)"
-msgstr "de kortingscode (tabblad ‘Aanbiedingen’)"
+msgstr "de waardeboncode (tabblad ‘Aanbiedingen’)"
 
 #: src/controls.js:728
 msgid "country of the visitor"
@@ -3625,7 +3665,43 @@ msgstr "Variabele invoegen"
 msgid "The delivery dates come from Dayslot, our free plugin for WooCommerce delivery dates."
 msgstr "De bezorgdata komen uit Dayslot, onze gratis plugin voor bezorgdata in WooCommerce."
 
-#: src/dayslot-link.js:63 src/editor.js:1573
+#: src/dayslot-card.js:63
+msgid "Dayslot is on — show your next delivery date"
+msgstr "Dayslot staat aan — toon je volgende bezorgdatum"
+
+#: src/dayslot-card.js:67
+msgid "Show your delivery dates in the bar"
+msgstr "Toon je bezorgdata in de balk"
+
+#: src/dayslot-card.js:73
+msgid "Next delivery: tomorrow"
+msgstr "Volgende bezorging: morgen"
+
+#: src/dayslot-card.js:76
+msgid "Order in 02:15:30 — delivery today"
+msgstr "Bestellen binnen 02:15:30 — bezorging vandaag"
+
+#: src/dayslot-card.js:82
+msgid "3 places left for Saturday"
+msgstr "Nog 3 plaatsen voor zaterdag"
+
+#: src/dayslot-card.js:87
+msgid "Pick one of the ready delivery bars or answer 3 questions: the dates come from Dayslot and change by themselves every day."
+msgstr "Kies een kant-en-klare bezorgbalk of beantwoord 3 vragen: de data komen uit Dayslot en veranderen elke dag vanzelf."
+
+#: src/dayslot-card.js:91
+msgid "With Dayslot, our free plugin for WooCommerce delivery dates, customers choose the day and time at checkout, and the bar shows the dates by itself — also on cached pages."
+msgstr "Met Dayslot, onze gratis plugin voor bezorgdata in WooCommerce, kiezen klanten de dag en tijd bij het afrekenen, en de balk toont de data vanzelf — ook op gecachte pagina's."
+
+#: src/dayslot-card.js:99
+msgid "Make a delivery bar"
+msgstr "Een bezorgbalk maken"
+
+#: src/dayslot-card.js:105
+msgid "See the delivery designs"
+msgstr "De bezorgontwerpen bekijken"
+
+#: src/dayslot-card.js:115 src/dayslot-link.js:63 src/editor.js:1603
 msgid "Do not show again"
 msgstr "Niet meer tonen"
 
@@ -3647,7 +3723,7 @@ msgstr "Zwart"
 
 #: src/delivery-wizard.js:52
 msgid "We deliver on the day you choose"
-msgstr "We bezorgen op de dag die jij kiest"
+msgstr "We bezorgen op de dag die je kiest"
 
 #: src/delivery-wizard.js:61
 msgid "Pick up your order in our shop: {pickup_date}"
@@ -3663,7 +3739,7 @@ msgstr "Je kunt je bestelling ook ophalen in onze winkel"
 
 #: src/delivery-wizard.js:89
 msgid "Order in {countdown} for delivery tomorrow"
-msgstr "Bestel binnen {countdown} voor bezorging morgen"
+msgstr "Bestellen binnen {countdown} voor bezorging morgen"
 
 #: src/delivery-wizard.js:137 src/delivery-wizard.js:170
 msgid "A bar for your deliveries in 3 questions"
@@ -3711,11 +3787,11 @@ msgstr "Maak mijn balk"
 
 #: src/delivery-wizard.js:243
 msgid "Without Dayslot the bar says \"the day you choose\" and the timer runs every day until your time. With Dayslot, our free plugin, customers pick the day and time at checkout and the bar shows the real dates by itself."
-msgstr "Zonder Dayslot zegt de balk ‘op de dag die jij kiest’ en loopt de timer elke dag tot jouw tijdstip. Met Dayslot, onze gratis plugin, kiezen klanten bij het afrekenen de dag en het tijdstip en toont de balk vanzelf de echte data."
+msgstr "Zonder Dayslot zegt de balk ‘op de dag die je kiest’ en loopt de timer elke dag tot je tijdstip. Met Dayslot, onze gratis plugin, kiezen klanten bij het afrekenen de dag en het tijdstip en toont de balk vanzelf de echte data."
 
 #: src/editor.js:41
 msgid "Content"
-msgstr "Inhoud"
+msgstr "Content"
 
 #: src/editor.js:46
 msgid "Motion"
@@ -3723,11 +3799,11 @@ msgstr "Beweging"
 
 #: src/editor.js:49
 msgid "Appearance"
-msgstr "Uiterlijk"
+msgstr "Weergave"
 
 #: src/editor.js:50
 msgid "Display"
-msgstr "Weergave"
+msgstr "Tonen"
 
 #: src/editor.js:51
 msgid "Offers"
@@ -3739,7 +3815,7 @@ msgstr "Statistieken"
 
 #: src/editor.js:153
 msgid "You have unsaved changes. Leave without saving?"
-msgstr "Er zijn niet-opgeslagen wijzigingen. Verlaten zonder op te slaan?"
+msgstr "Je hebt niet-opgeslagen wijzigingen. Verlaten zonder opslaan?"
 
 #: src/editor.js:193
 msgid "Saved."
@@ -3770,7 +3846,7 @@ msgstr "Naam van de balk, bijv. Black Friday"
 msgid "Bar name"
 msgstr "Naam van de balk"
 
-#: src/editor.js:297 src/list.js:267 src/list.js:316
+#: src/editor.js:297 src/list.js:270 src/list.js:319
 msgid "On the site"
 msgstr "Op de site"
 
@@ -3796,7 +3872,7 @@ msgstr "Opgeslagen"
 
 #: src/editor.js:372
 msgid "Takes the colours, font, size and motion of the design. Your messages, label text, place and pages stay as they are."
-msgstr "Neemt de kleuren, het lettertype, de grootte en de beweging van het ontwerp over. Je berichten, de labeltekst, de plek en de pagina’s blijven zoals ze zijn."
+msgstr "Neemt de kleuren, het lettertype, de grootte en de beweging van het ontwerp over. Je berichten, de labeltekst, de plek en de pagina's blijven zoals ze zijn."
 
 #. translators: %s: design name.
 #: src/editor.js:387
@@ -3811,795 +3887,803 @@ msgstr "Berichten"
 msgid "They run one after another in a loop. Simple formatting works in the text: <strong>bold</strong>, <em>italic</em>. Variables: {date}, {site_name}, {coupon}, {countdown}, {free_shipping_left}, {cart_total}, {cart_count}, {visitor_country}, {open_now}, {delivery_date}, {pickup_date}, {places_left}. The calendar button gives a message its own dates."
 msgstr "Ze lopen na elkaar in een lus. Eenvoudige opmaak werkt in de tekst: <strong>vet</strong>, <em>cursief</em>. Variabelen: {date}, {site_name}, {coupon}, {countdown}, {free_shipping_left}, {cart_total}, {cart_count}, {visitor_country}, {open_now}, {delivery_date}, {pickup_date}, {places_left}. De kalenderknop geeft een bericht eigen datums."
 
-#: src/editor.js:510
+#: src/editor.js:492
+msgid "Holiday orders? With Dayslot, our free plugin, customers choose the delivery day at checkout, the days you do not deliver can be closed, and the bar shows the next free delivery date by itself."
+msgstr "Bestellingen voor de feestdagen? Met Dayslot, onze gratis plugin, kiezen klanten de bezorgdag bij het afrekenen, dagen zonder bezorging kun je sluiten, en de balk toont vanzelf de volgende vrije bezorgdatum."
+
+#: src/editor.js:518
 msgid "Fixed label"
 msgstr "Vast label"
 
-#: src/editor.js:513
+#: src/editor.js:521
 msgid "Label on the left"
 msgstr "Label links"
 
-#: src/editor.js:514
+#: src/editor.js:522
 msgid "Stays in place while the text moves, e.g. NEW or SALE. Empty = no label."
 msgstr "Blijft staan terwijl de tekst beweegt, bijv. NIEUW of SALE. Leeg = geen label."
 
-#: src/editor.js:526
+#: src/editor.js:534
 msgid "Label background"
 msgstr "Achtergrond label"
 
-#: src/editor.js:531
+#: src/editor.js:539
 msgid "Label text"
 msgstr "Tekst label"
 
-#: src/editor.js:570
+#: src/editor.js:578
 msgid "The delivery date, pickup date, places left, the timer until the next delivery date and the rules about days without delivery come from Dayslot, our free plugin for WooCommerce delivery dates. Without it, these messages are not shown on the site."
 msgstr "De leverdatum, de ophaaldatum, de vrije plekken, de timer tot de leverdatum verandert en de regels over dagen zonder levering komen uit Dayslot, onze gratis plugin voor leverdata in WooCommerce. Zonder deze plugin worden deze berichten niet op de site getoond."
 
-#: src/editor.js:584
+#: src/editor.js:592
 msgid "Opening hours for {open_now}"
 msgstr "Openingstijden voor {open_now}"
 
-#: src/editor.js:586
+#: src/editor.js:594
 msgid "Open on"
 msgstr "Open op"
 
-#: src/editor.js:593 src/rules.js:310
+#: src/editor.js:601 src/rules.js:310
 msgid "From"
 msgstr "Van"
 
-#: src/editor.js:600 src/rules.js:318
+#: src/editor.js:608 src/rules.js:318
 msgid "To"
 msgstr "Tot"
 
-#: src/editor.js:606
+#: src/editor.js:614
 msgid "Text when open"
 msgstr "Tekst als het open is"
 
-#: src/editor.js:613
+#: src/editor.js:621
 msgid "Text when closed"
 msgstr "Tekst als het gesloten is"
 
 #. translators: %s: time zone of the site.
-#: src/editor.js:623
+#: src/editor.js:631
 msgid "No day ticked = every day. Time zone of the site: %s"
 msgstr "Geen dag aangevinkt = elke dag. Tijdzone van de site: %s"
 
-#: src/editor.js:639
+#: src/editor.js:647
 msgid "Countdown timer"
 msgstr "Afteltimer"
 
-#: src/editor.js:641
+#: src/editor.js:649
 msgid "Count down to a date (sales, offers, events)"
-msgstr "Aftellen naar een datum (uitverkoop, acties, evenementen)"
+msgstr "Aftellen naar een datum (uitverkoop, acties, events)"
 
-#: src/editor.js:653
+#: src/editor.js:661
 msgid "Count down to"
 msgstr "Aftellen tot"
 
-#: src/editor.js:670 src/rules.js:528
+#: src/editor.js:678 src/rules.js:528
 msgid "Every day until"
 msgstr "Elke dag tot"
 
 #. translators: %s: time zone of the site.
-#: src/editor.js:673 src/editor.js:722
+#: src/editor.js:681 src/editor.js:730
 msgid "Time zone of the site: %s"
 msgstr "Tijdzone van de site: %s"
 
-#: src/editor.js:686
+#: src/editor.js:694
 msgid "Minutes for each visitor"
 msgstr "Minuten per bezoeker"
 
-#: src/editor.js:690
+#: src/editor.js:698
 msgid "Starts when a visitor sees the bar for the first time and runs out for them alone."
 msgstr "Start wanneer een bezoeker de balk voor het eerst ziet en loopt alleen voor hem af."
 
-#: src/editor.js:705
+#: src/editor.js:713
 msgid "Product"
 msgstr "Product"
 
-#: src/editor.js:719
+#: src/editor.js:727
 msgid "Ends at"
 msgstr "Eindigt op"
 
-#: src/editor.js:734
+#: src/editor.js:742
 msgid "Where the timer is"
 msgstr "Waar de timer staat"
 
-#: src/editor.js:742
+#: src/editor.js:750
 msgid "Text before the timer"
 msgstr "Tekst vóór de timer"
 
-#: src/editor.js:754
+#: src/editor.js:762
 msgid "When the time is over"
 msgstr "Als de tijd om is"
 
-#: src/editor.js:766
+#: src/editor.js:774
 msgid "Text after the end"
 msgstr "Tekst na het einde"
 
-#: src/editor.js:779
+#: src/editor.js:787
 msgid "On these days (none ticked = every day)"
 msgstr "Op deze dagen (geen aangevinkt = elke dag)"
 
-#: src/editor.js:790
+#: src/editor.js:798
 msgid "Timer background"
 msgstr "Achtergrond timer"
 
-#: src/editor.js:795
+#: src/editor.js:803
 msgid "Timer text"
 msgstr "Tekst timer"
 
-#: src/editor.js:802
+#: src/editor.js:810
 msgid "Write {countdown} in any message to show the timer right inside the moving text, e.g. \"Sale ends in {countdown}\"."
 msgstr "Schrijf {countdown} in een bericht om de timer in de bewegende tekst te tonen, bijv. ‘Sale eindigt over {countdown}’."
 
-#: src/editor.js:809
+#: src/editor.js:817
 msgid "On product pages the timer counts down to the end of that product's sale (set in the product: Sale price → Schedule). Products without a sale end show no timer."
 msgstr "Op productpagina's telt de timer af tot het einde van de korting van dat product (in te stellen bij het product: Actieprijs → Inplannen). Producten zonder einddatum van de korting tonen geen timer."
 
-#: src/editor.js:817
+#: src/editor.js:825
 msgid "Choose the end date: without it there is no timer."
 msgstr "Kies de einddatum: zonder datum geen timer."
 
-#: src/editor.js:835
+#: src/editor.js:843
 msgid "Mode"
 msgstr "Modus"
 
-#: src/editor.js:843
+#: src/editor.js:851
 msgid "Seconds per message"
 msgstr "Seconden per bericht"
 
-#: src/editor.js:855
+#: src/editor.js:863
 msgid "Arrows to switch messages"
 msgstr "Pijlen om berichten te wisselen"
 
-#: src/editor.js:856
+#: src/editor.js:864
 msgid "‹ › on the sides of the bar. On phones a swipe to the left or right works too. After a click the next change waits a little longer."
 msgstr "‹ › aan de zijkanten van de balk. Op telefoons werkt ook vegen naar links of rechts. Na een klik wacht de volgende wissel wat langer."
 
-#: src/editor.js:865
+#: src/editor.js:873
 msgid "Time line until the next message"
 msgstr "Tijdlijn tot het volgende bericht"
 
-#: src/editor.js:869
+#: src/editor.js:877
 msgid "A thin line at the bottom of the bar fills up while a message is shown."
 msgstr "Een dunne lijn onderaan de balk vult zich terwijl een bericht wordt getoond."
 
-#: src/editor.js:878
+#: src/editor.js:886
 msgid "Each message can stay its own number of seconds: the paint brush button next to the message."
 msgstr "Elk bericht kan zijn eigen aantal seconden blijven: de penseelknop naast het bericht."
 
-#: src/editor.js:887
+#: src/editor.js:895
 msgid "The vertical ticker moves up at a third of the speed below, so every line can be read."
 msgstr "De verticale ticker beweegt omhoog op een derde van de snelheid hieronder, zodat elke regel leesbaar is."
 
-#: src/editor.js:895
+#: src/editor.js:903
 msgid "Direction"
 msgstr "Richting"
 
-#: src/editor.js:901
+#: src/editor.js:909
 msgid "To the left"
 msgstr "Naar links"
 
-#: src/editor.js:906
+#: src/editor.js:914
 msgid "To the right"
 msgstr "Naar rechts"
 
-#: src/editor.js:914
+#: src/editor.js:922
 msgid "Speed on computers and tablets"
 msgstr "Snelheid op computers en tablets"
 
-#: src/editor.js:915
+#: src/editor.js:923
 msgid "Pixels per second. 40–80 is easy to read."
 msgstr "Pixels per seconde. 40–80 leest prettig."
 
-#: src/editor.js:926
+#: src/editor.js:934
 msgid "Speed on phones"
 msgstr "Snelheid op telefoons"
 
-#: src/editor.js:927
+#: src/editor.js:935
 msgid "Phones are narrow: a little slower reads better."
 msgstr "Telefoons zijn smal: iets langzamer leest beter."
 
-#: src/editor.js:941
+#: src/editor.js:949
 msgid "Stop when the mouse is over the bar"
 msgstr "Stoppen als de muis op de balk staat"
 
-#: src/editor.js:948
+#: src/editor.js:956
 msgid "Pause button"
 msgstr "Pauzeknop"
 
-#: src/editor.js:949
+#: src/editor.js:957
 msgid "A small ⏸ button stops and starts the bar — handy on phones and for keyboard users (accessibility guidelines ask for it when text moves longer than 5 seconds)."
 msgstr "Een kleine ⏸-knop stopt en start de balk — handig op telefoons en voor toetsenbordgebruikers (toegankelijkheidsrichtlijnen vragen erom als tekst langer dan 5 seconden beweegt)."
 
-#: src/editor.js:959
+#: src/editor.js:967
 msgid "Random order of messages"
 msgstr "Willekeurige volgorde van berichten"
 
-#: src/editor.js:960
+#: src/editor.js:968
 msgid "Each visitor sees the messages in a different order, so all of them get seen. The preview keeps your order."
-msgstr "Elke bezoeker ziet de berichten in een andere volgorde, zo worden ze allemaal gezien. De voorbeeldweergave houdt jouw volgorde."
+msgstr "Elke bezoeker ziet de berichten in een andere volgorde, zo worden ze allemaal gezien. Het voorbeeld houdt je volgorde aan."
 
-#: src/editor.js:969
+#: src/editor.js:977
 msgid "The speed is the same for short and long texts. On phones a tap on the bar stops it. Visitors who switched on \"reduce motion\" in their system see one message at a time instead."
 msgstr "De snelheid is gelijk voor korte en lange teksten. Op telefoons stopt een tik de balk. Bezoekers die ‘beweging beperken’ in hun systeem hebben aangezet, zien één bericht tegelijk."
 
-#: src/editor.js:985
+#: src/editor.js:993
 msgid "Style"
 msgstr "Stijl"
 
-#: src/editor.js:988
+#: src/editor.js:996
 msgid "Messages look like"
 msgstr "Berichten zien eruit als"
 
-#: src/editor.js:994
+#: src/editor.js:1002
 msgid "Cards need a taller bar: try 90–140 px in Size below."
 msgstr "Kaarten hebben een hogere balk nodig: probeer 90–140 px bij Grootte hieronder."
 
-#: src/editor.js:1004
+#: src/editor.js:1012
 msgid "Image size (% of the bar height)"
 msgstr "Grootte afbeelding (% van de balkhoogte)"
 
-#: src/editor.js:1016
+#: src/editor.js:1024
 msgid "Colours"
 msgstr "Kleuren"
 
-#: src/editor.js:1029
+#: src/editor.js:1037
 msgid "Links"
 msgstr "Links"
 
-#: src/editor.js:1033
+#: src/editor.js:1041
 msgid "Like the text"
 msgstr "Zoals de tekst"
 
-#: src/editor.js:1036
+#: src/editor.js:1044
 msgid "Links under the mouse"
 msgstr "Links onder de muis"
 
-#: src/editor.js:1040
+#: src/editor.js:1048
 msgid "Like the links"
 msgstr "Zoals de links"
 
-#: src/editor.js:1045
+#: src/editor.js:1053
 msgid "Gradient to"
 msgstr "Verloop naar"
 
-#: src/editor.js:1049
+#: src/editor.js:1057
 msgid "No gradient"
 msgstr "Geen verloop"
 
-#: src/editor.js:1053
+#: src/editor.js:1061
 msgid "Gradient direction (degrees)"
 msgstr "Richting verloop (graden)"
 
-#: src/editor.js:1065
+#: src/editor.js:1073
 msgid "Border (px)"
 msgstr "Rand (px)"
 
-#: src/editor.js:1074
+#: src/editor.js:1082
 msgid "Border colour"
 msgstr "Randkleur"
 
-#: src/editor.js:1080
+#: src/editor.js:1088
 msgid "Shadow"
 msgstr "Schaduw"
 
-#: src/editor.js:1087
+#: src/editor.js:1095
 msgid "Ribbon"
 msgstr "Lint"
 
-#: src/editor.js:1090
+#: src/editor.js:1098
 msgid "Shape"
 msgstr "Vorm"
 
-#: src/editor.js:1094
-msgid "Tilted ribbons look best inside a page (block, widget, shortcode), like on landing pages."
-msgstr "Schuine linten staan het best binnen een pagina (blok, widget, shortcode), zoals op landingspagina’s."
-
 #: src/editor.js:1102
+msgid "Tilted ribbons look best inside a page (block, widget, shortcode), like on landing pages."
+msgstr "Schuine linten staan het best binnen een pagina (blok, widget, shortcode), zoals op landingspagina's."
+
+#: src/editor.js:1110
 msgid "Tilt (degrees)"
 msgstr "Kanteling (graden)"
 
-#: src/editor.js:1112
+#: src/editor.js:1120
 msgid "Second ribbon"
 msgstr "Tweede lint"
 
-#: src/editor.js:1121
+#: src/editor.js:1129
 msgid "Font"
 msgstr "Lettertype"
 
-#: src/editor.js:1128
+#: src/editor.js:1136
 msgid "Weight"
 msgstr "Dikte"
 
-#: src/editor.js:1135
+#: src/editor.js:1143
 msgid "Size on computers (px)"
 msgstr "Grootte op computers (px)"
 
-#: src/editor.js:1143
+#: src/editor.js:1151
 msgid "Size on phones (px)"
 msgstr "Grootte op telefoons (px)"
 
-#: src/editor.js:1152
+#: src/editor.js:1160
 msgid "CAPITAL LETTERS"
 msgstr "HOOFDLETTERS"
 
-#: src/editor.js:1157
+#: src/editor.js:1165
 msgid "Size"
 msgstr "Grootte"
 
-#: src/editor.js:1160
+#: src/editor.js:1168
 msgid "Bar height (px)"
 msgstr "Hoogte van de balk (px)"
 
-#: src/editor.js:1168
+#: src/editor.js:1176
 msgid "Space between messages (px)"
 msgstr "Ruimte tussen berichten (px)"
 
-#: src/editor.js:1176 src/editor.js:1179
+#: src/editor.js:1184 src/editor.js:1187
 msgid "Width"
 msgstr "Breedte"
 
-#: src/editor.js:1187
+#: src/editor.js:1195
 msgid "Largest width (px)"
 msgstr "Grootste breedte (px)"
 
-#: src/editor.js:1197
+#: src/editor.js:1205
 msgid "Alignment"
 msgstr "Uitlijning"
 
-#: src/editor.js:1205
+#: src/editor.js:1213
 msgid "Rounded corners (px)"
 msgstr "Afgeronde hoeken (px)"
 
-#: src/editor.js:1214
+#: src/editor.js:1222
 msgid "In a column, a sidebar or any small block the bar takes the width of that place. \"Limited width\" also keeps it narrower on wide screens."
 msgstr "In een kolom, een zijbalk of een klein blok neemt de balk de breedte van die plek aan. ‘Beperkte breedte’ houdt hem ook op brede schermen smaller."
 
-#: src/editor.js:1219
+#: src/editor.js:1227
 msgid "For developers"
 msgstr "Voor ontwikkelaars"
 
-#: src/editor.js:1222
+#: src/editor.js:1230
 msgid "Extra CSS class"
 msgstr "Extra CSS-klasse"
 
-#: src/editor.js:1234
+#: src/editor.js:1242
 msgid "Computers"
 msgstr "Computers"
 
-#: src/editor.js:1235
+#: src/editor.js:1243
 msgid "Tablets"
 msgstr "Tablets"
 
-#: src/editor.js:1236
+#: src/editor.js:1244
 msgid "Phones"
 msgstr "Telefoons"
 
-#: src/editor.js:1241 src/editor.js:1245 src/list.js:279 src/list.js:319
+#: src/editor.js:1249 src/editor.js:1253 src/list.js:282 src/list.js:322
 msgid "Where"
 msgstr "Waar"
 
-#: src/editor.js:1281
+#: src/editor.js:1289
 msgid "Keep at the top while scrolling"
 msgstr "Bovenaan vastzetten bij scrollen"
 
-#: src/editor.js:1289
+#: src/editor.js:1297
 msgid "Under the \"Add to cart\" button of every product page (WooCommerce). Use the display rules to show it only on some products or categories."
 msgstr "Onder de knop „In winkelwagen” van elke productpagina (WooCommerce). Met de weergaveregels toon je hem alleen bij sommige producten of categorieën."
 
-#: src/editor.js:1297
+#: src/editor.js:1307
+msgid "Under \"Add to cart\" a line like \"Next delivery: tomorrow\" helps customers decide. The date comes from Dayslot, our free plugin for WooCommerce delivery dates."
+msgstr "Onder „In winkelwagen” helpt een regel als ‘Volgende bezorging: morgen’ klanten kiezen. De datum komt uit Dayslot, onze gratis plugin voor bezorgdata in WooCommerce."
+
+#: src/editor.js:1315
 msgid "The bottom bar always stays on the screen; the page gets space at the end so nothing is covered."
 msgstr "De onderste balk blijft altijd in beeld; de pagina krijgt onderaan ruimte zodat niets wordt bedekt."
 
-#: src/editor.js:1304
+#: src/editor.js:1322
 msgid "When it comes in"
 msgstr "Wanneer hij verschijnt"
 
-#: src/editor.js:1307
+#: src/editor.js:1325
 msgid "After this many seconds"
 msgstr "Na zoveel seconden"
 
-#: src/editor.js:1317
+#: src/editor.js:1335
 msgid "After scrolling this part of the page (%)"
 msgstr "Na het scrollen van dit deel van de pagina (%)"
 
-#: src/editor.js:1333
+#: src/editor.js:1351
 msgid "0 = at once. With both set, the bar comes in when both have happened, with a short slide."
 msgstr "0 = meteen. Met beide ingesteld verschijnt de balk als beide gebeurd zijn, met een korte schuifbeweging."
 
-#: src/editor.js:1339
+#: src/editor.js:1357
 msgid "Close button"
 msgstr "Sluitknop"
 
-#: src/editor.js:1341
+#: src/editor.js:1359
 msgid "Close button (×)"
 msgstr "Sluitknop (×)"
 
-#: src/editor.js:1342
+#: src/editor.js:1360
 msgid "Off: visitors cannot close the bar, it always shows."
 msgstr "Uit: bezoekers kunnen de balk niet sluiten, hij is altijd te zien."
 
-#: src/editor.js:1352
+#: src/editor.js:1370
 msgid "Hide after closing for (days)"
 msgstr "Na sluiten verbergen voor (dagen)"
 
-#: src/editor.js:1353
+#: src/editor.js:1371
 msgid "0 = until you change the texts of the bar."
 msgstr "0 = tot je de teksten van de balk wijzigt."
 
-#: src/editor.js:1368
+#: src/editor.js:1386
 msgid "Put the bar into any place — a page, a column, a sidebar, a small block — with the Runline block, the Runline Elementor widget or this shortcode. It takes the width of that place:"
 msgstr "Zet de balk op elke plek — een pagina, een kolom, een zijbalk, een klein blok — met het Runline-blok, de Runline-widget voor Elementor of deze shortcode. Hij neemt de breedte van die plek aan:"
 
-#: src/editor.js:1372
+#: src/editor.js:1390
 msgid "You can also put the bar anywhere with the shortcode:"
 msgstr "Je kunt de balk ook overal plaatsen met de shortcode:"
 
-#: src/editor.js:1384
+#: src/editor.js:1402
 msgid "Save the bar to get its shortcode."
 msgstr "Sla de balk op om de shortcode te krijgen."
 
-#: src/editor.js:1393
+#: src/editor.js:1411
 msgid "Priority"
 msgstr "Prioriteit"
 
-#: src/editor.js:1394
+#: src/editor.js:1412
 msgid "Several bars in one place: higher priority goes first (on top)."
 msgstr "Meerdere balken op één plek: hogere prioriteit komt eerst (bovenaan)."
 
-#: src/editor.js:1404
+#: src/editor.js:1422
 msgid "Pages and visitors"
-msgstr "Pagina’s en bezoekers"
+msgstr "Pagina's en bezoekers"
 
-#: src/editor.js:1409
+#: src/editor.js:1427
 msgid "Schedule"
 msgstr "Schema"
 
-#: src/editor.js:1414
+#: src/editor.js:1432
 msgid "Devices"
 msgstr "Apparaten"
 
-#: src/editor.js:1431
+#: src/editor.js:1449
 msgid "Phones: up to 767 px wide, tablets: 768–1024 px, computers: wider."
 msgstr "Telefoons: tot 767 px breed, tablets: 768–1024 px, computers: breder."
 
-#: src/editor.js:1437
+#: src/editor.js:1455
 msgid "On a phone: form, button, coupon"
-msgstr "Op een telefoon: formulier, knop, kortingscode"
+msgstr "Op een telefoon: formulier, knop, waardeboncode"
 
-#: src/editor.js:1441
+#: src/editor.js:1459
 msgid "Used when the moving text would get less than about 120 px next to them. See it with \"Phone\" in the preview."
-msgstr "Geldt als de bewegende tekst ernaast minder dan ongeveer 120 px zou krijgen. Bekijk het met ‘Telefoon’ in de voorvertoning."
+msgstr "Geldt als de bewegende tekst ernaast minder dan ongeveer 120 px zou krijgen. Bekijk het met ‘Telefoon’ in de voorbeeld."
 
-#: src/editor.js:1449 src/stats.js:205
+#: src/editor.js:1467 src/stats.js:205
 msgid "Plugin settings"
 msgstr "Plugin-instellingen"
 
-#: src/editor.js:1565
+#: src/editor.js:1595
 msgid "Shop with deliveries? Dayslot, our free plugin, lets customers pick the delivery date and time at checkout — and Runline can then show \"Next delivery: tomorrow\" by itself."
 msgstr "Winkel met bezorging? Dayslot, onze gratis plugin, laat klanten bij het afrekenen de bezorgdatum en het tijdstip kiezen — en Runline toont dan vanzelf ‘Volgende bezorging: morgen’."
 
-#: src/editor.js:1599
+#: src/editor.js:1629
 msgid "Messages come from"
 msgstr "Berichten komen uit"
 
-#: src/editor.js:1607
+#: src/editor.js:1637
 msgid "How many"
 msgstr "Hoeveel"
 
-#: src/editor.js:1619
+#: src/editor.js:1649
 msgid "Which products"
 msgstr "Welke producten"
 
-#: src/editor.js:1628
+#: src/editor.js:1658
 msgid "Text with each product (optional)"
 msgstr "Tekst bij elk product (optioneel)"
 
-#: src/editor.js:1632
+#: src/editor.js:1662
 msgid "{product} = name, {price} = price. E.g. \"🔥 {product} — only {price}\". Empty = name and price."
 msgstr "{product} = naam, {price} = prijs. Bijv. ‘🔥 {product} — maar {price}’. Leeg = naam en prijs."
 
-#: src/editor.js:1645 src/stats.js:136
+#: src/editor.js:1675 src/stats.js:136
 msgid "Message"
 msgstr "Bericht"
 
-#: src/editor.js:1646
+#: src/editor.js:1676
 msgid "{name} = the buyer (as chosen below), {city}, {product}, {time} = how long ago."
 msgstr "{name} = de koper (zoals hieronder gekozen), {city}, {product}, {time} = hoe lang geleden."
 
-#: src/editor.js:1656
+#: src/editor.js:1686
 msgid "How to show the name"
 msgstr "Hoe de naam tonen"
 
-#: src/editor.js:1663
+#: src/editor.js:1693
 msgid "Show the city of the buyer"
 msgstr "Stad van de koper tonen"
 
-#: src/editor.js:1672
+#: src/editor.js:1702
 msgid "Orders of the last days"
 msgstr "Bestellingen van de laatste dagen"
 
-#: src/editor.js:1686
+#: src/editor.js:1716
 msgid "Address of the RSS feed"
 msgstr "Adres van de RSS-feed"
 
-#: src/editor.js:1696
+#: src/editor.js:1726
 msgid "Products (in this order)"
 msgstr "Producten (in deze volgorde)"
 
-#: src/editor.js:1710
+#: src/editor.js:1740
 msgid "Only from this product category (optional)"
 msgstr "Alleen uit deze productcategorie (optioneel)"
 
-#: src/editor.js:1714
+#: src/editor.js:1744
 msgid "Only from this category (optional)"
 msgstr "Alleen uit deze categorie (optioneel)"
 
-#: src/editor.js:1729
+#: src/editor.js:1759
 msgid "You show data of your customers. Mention it in the privacy policy of your shop."
 msgstr "Je toont gegevens van je klanten. Vermeld dit in het privacybeleid van je winkel."
 
-#: src/editor.js:1738
+#: src/editor.js:1768
 msgid "Also show my own messages"
 msgstr "Ook mijn eigen berichten tonen"
 
-#: src/editor.js:1739
+#: src/editor.js:1769
 msgid "Your written messages run after the automatic ones — e.g. a delivery note between the products."
 msgstr "Je eigen berichten lopen na de automatische — bijv. een bezorgmelding tussen de producten."
 
-#: src/editor.js:1750
+#: src/editor.js:1780
 msgid "Show pictures"
 msgstr "Afbeeldingen tonen"
 
-#: src/editor.js:1758
+#: src/editor.js:1788
 msgid "Show prices"
 msgstr "Prijzen tonen"
 
-#: src/editor.js:1766
+#: src/editor.js:1796
 msgid "The messages are made automatically and refreshed every 10 minutes. Each one links to its page."
 msgstr "De berichten worden automatisch gemaakt en elke 10 minuten ververst. Elk linkt naar zijn pagina."
 
-#: src/editor.js:1789 src/editor.js:2189
+#: src/editor.js:1819 src/editor.js:2219
 msgid "Button"
 msgstr "Knop"
 
-#: src/editor.js:1791
+#: src/editor.js:1821
 msgid "A button on the right (e.g. Shop now)"
 msgstr "Een knop rechts (bijv. Shop nu)"
 
-#: src/editor.js:1802
+#: src/editor.js:1832
 msgid "Button text"
 msgstr "Knoptekst"
 
-#: src/editor.js:1810
+#: src/editor.js:1840
 msgid "Button link"
 msgstr "Knoplink"
 
-#: src/editor.js:1817
+#: src/editor.js:1847
 msgid "Open in a new tab"
 msgstr "Openen in nieuw tabblad"
 
-#: src/editor.js:1823
+#: src/editor.js:1853
 msgid "Button background"
 msgstr "Achtergrond knop"
 
-#: src/editor.js:1828
+#: src/editor.js:1858
 msgid "Button text colour"
 msgstr "Tekstkleur knop"
 
-#: src/editor.js:1833
+#: src/editor.js:1863
 msgid "Button corners (px)"
 msgstr "Hoeken knop (px)"
 
-#: src/editor.js:1841
+#: src/editor.js:1871
 msgid "Soft pulse to draw the eye"
 msgstr "Zachte puls die de aandacht trekt"
 
-#: src/editor.js:1849
+#: src/editor.js:1879
 msgid "Coupon"
-msgstr "Kortingscode"
+msgstr "Waardebon"
 
-#: src/editor.js:1851
+#: src/editor.js:1881
 msgid "A coupon code with a Copy button"
-msgstr "Een kortingscode met een Kopieer-knop"
+msgstr "Een waardeboncode met een Kopieer-knop"
 
-#: src/editor.js:1860
+#: src/editor.js:1890
 msgid "Code"
 msgstr "Code"
 
-#: src/editor.js:1867
+#: src/editor.js:1897
 msgid "Text before the code"
 msgstr "Tekst vóór de code"
 
-#: src/editor.js:1874
+#: src/editor.js:1904
 msgid "Copy button"
 msgstr "Kopieerknop"
 
-#: src/editor.js:1881
+#: src/editor.js:1911
 msgid "After copying"
 msgstr "Na kopiëren"
 
-#: src/editor.js:1888
+#: src/editor.js:1918
 msgid "Copy button background"
 msgstr "Achtergrond kopieerknop"
 
-#: src/editor.js:1893
+#: src/editor.js:1923
 msgid "Copy button text"
 msgstr "Tekst kopieerknop"
 
-#: src/editor.js:1898
+#: src/editor.js:1928
 msgid "Confetti when copied"
 msgstr "Confetti bij kopiëren"
 
-#: src/editor.js:1907
+#: src/editor.js:1937
 msgid "Write {coupon} in a message to show the code inside the moving text too."
 msgstr "Schrijf {coupon} in een bericht om de code ook in de lopende tekst te tonen."
 
-#: src/editor.js:1921
+#: src/editor.js:1951
 msgid "Free shipping progress"
 msgstr "Voortgang naar gratis verzending"
 
-#: src/editor.js:1923
+#: src/editor.js:1953
 msgid "Show how much is left to free shipping (from the cart of the visitor)"
 msgstr "Tonen hoeveel er nog nodig is voor gratis verzending (uit de winkelwagen van de bezoeker)"
 
-#: src/editor.js:1938
+#: src/editor.js:1968
 msgid "Free shipping from"
 msgstr "Gratis verzending vanaf"
 
 #. translators: %s: amount found in the WooCommerce shipping settings.
-#: src/editor.js:1946
+#: src/editor.js:1976
 msgid "0 = from WooCommerce (now %s)."
 msgstr "0 = uit WooCommerce (nu %s)."
 
 #. translators: %s: amount found in the WooCommerce shipping settings.
-#: src/editor.js:1952
+#: src/editor.js:1982
 msgid "WooCommerce has no free shipping with a minimum amount: enter the amount here."
 msgstr "WooCommerce heeft geen gratis verzending met minimumbedrag: vul het bedrag hier in."
 
-#: src/editor.js:1966
+#: src/editor.js:1996
 msgid "Text before reaching it"
 msgstr "Tekst vóór het bereiken"
 
-#: src/editor.js:1978
+#: src/editor.js:2008
 msgid "Text when it is reached"
 msgstr "Tekst als het bereikt is"
 
-#: src/editor.js:1990
+#: src/editor.js:2020
 msgid "Progress line"
 msgstr "Voortgangslijn"
 
-#: src/editor.js:1998
+#: src/editor.js:2028
 msgid "Progress line at the bottom of the bar"
 msgstr "Voortgangslijn onderaan de balk"
 
-#: src/editor.js:2009
+#: src/editor.js:2039
 msgid "{free_shipping_left} is replaced by the amount left. The preview pretends a third of it is already in the cart."
-msgstr "{free_shipping_left} wordt vervangen door het resterende bedrag. De voorvertoning doet alsof een derde al in de winkelwagen zit."
+msgstr "{free_shipping_left} wordt vervangen door het resterende bedrag. De voorbeeld doet alsof een derde al in de winkelwagen zit."
 
-#: src/editor.js:2034 src/stats.js:270
+#: src/editor.js:2064 src/stats.js:270
 msgid "A/B test"
 msgstr "A/B-test"
 
-#: src/editor.js:2036
+#: src/editor.js:2066
 msgid "Test a second set of messages (variant B) against these (variant A)"
 msgstr "Een tweede set berichten (variant B) testen tegen deze (variant A)"
 
-#: src/editor.js:2059
+#: src/editor.js:2089
 msgid "Visitors who see variant A (%)"
 msgstr "Bezoekers die variant A zien (%)"
 
-#: src/editor.js:2072
+#: src/editor.js:2102
 msgid "Preview"
-msgstr "Voorvertoning"
+msgstr "Voorbeeld"
 
-#: src/editor.js:2076
+#: src/editor.js:2106
 msgid "Variant A"
 msgstr "Variant A"
 
-#: src/editor.js:2077 src/editor.js:2080
+#: src/editor.js:2107 src/editor.js:2110
 msgid "Variant B"
 msgstr "Variant B"
 
-#: src/editor.js:2088
+#: src/editor.js:2118
 msgid "Each visitor keeps the same variant. Compare the click rate in the Stats tab."
 msgstr "Elke bezoeker houdt dezelfde variant. Vergelijk de klikratio in het tabblad Statistieken."
 
-#: src/editor.js:2105
+#: src/editor.js:2135
 msgid "Contact buttons"
 msgstr "Contactknoppen"
 
-#: src/editor.js:2107
+#: src/editor.js:2137
 msgid "WhatsApp, call and Messenger buttons"
 msgstr "Knoppen voor WhatsApp, bellen en Messenger"
 
-#: src/editor.js:2120
+#: src/editor.js:2150
 msgid "WhatsApp number"
 msgstr "WhatsApp-nummer"
 
-#: src/editor.js:2130
+#: src/editor.js:2160
 msgid "Phone number to call"
 msgstr "Telefoonnummer om te bellen"
 
-#: src/editor.js:2137
+#: src/editor.js:2167
 msgid "Messenger: page or user name"
 msgstr "Messenger: pagina- of gebruikersnaam"
 
-#: src/editor.js:2150
+#: src/editor.js:2180
 msgid "Empty fields are not shown. WhatsApp: the number with the country code. On phones the buttons show only their icons."
-msgstr "Lege velden worden niet getoond. WhatsApp: het nummer met landcode. Op telefoons tonen de knoppen alleen hun pictogram."
+msgstr "Lege velden worden niet getoond. WhatsApp: het nummer met landcode. Op telefoons tonen de knoppen alleen hun iconen."
 
-#: src/editor.js:2166
+#: src/editor.js:2196
 msgid "E-mail signup"
 msgstr "E-mailaanmelding"
 
-#: src/editor.js:2168
+#: src/editor.js:2198
 msgid "A field for the e-mail address and a Subscribe button"
 msgstr "Een veld voor het e-mailadres en een Aanmelden-knop"
 
-#: src/editor.js:2180
+#: src/editor.js:2210
 msgid "Text in the field"
 msgstr "Tekst in het veld"
 
-#: src/editor.js:2196
+#: src/editor.js:2226
 msgid "Thank-you text"
 msgstr "Bedanktekst"
 
-#: src/editor.js:2203
+#: src/editor.js:2233
 msgid "Consent check box (optional)"
 msgstr "Toestemmingsvakje (optioneel)"
 
-#: src/editor.js:2207
+#: src/editor.js:2237
 msgid "E.g. \"I agree to get the newsletter\". With a text here, the box must be ticked."
 msgstr "Bijv. ‘Ik wil de nieuwsbrief ontvangen’. Met tekst hier moet het vakje aangevinkt worden."
 
-#: src/editor.js:2217
+#: src/editor.js:2247
 msgid "Send addresses to"
 msgstr "Adressen sturen naar"
 
-#: src/editor.js:2227
+#: src/editor.js:2257
 msgid "Extra text sent with each address (optional)"
-msgstr "Extra tekst die met elk adres wordt meegestuurd (optioneel)"
+msgstr "Extra tekst die met elk adres wordt meegezonden (optioneel)"
 
-#: src/editor.js:2231
+#: src/editor.js:2261
 msgid "List / audience / group ID"
 msgstr "ID van lijst / doelgroep / groep"
 
-#: src/editor.js:2238
+#: src/editor.js:2268
 msgid "Kit: the ID of a form (optional)."
 msgstr "Kit: de ID van een formulier (optioneel)."
 
-#: src/editor.js:2242
+#: src/editor.js:2272
 msgid "Omnisend: a tag for the new contacts (optional)."
 msgstr "Omnisend: een tag voor de nieuwe contacten (optioneel)."
 
-#: src/editor.js:2246
+#: src/editor.js:2276
 msgid "FluentCRM: the ID of a list (optional). FluentCRM sends its confirmation e-mail."
 msgstr "FluentCRM: de ID van een lijst (optioneel). FluentCRM stuurt zijn bevestigingsmail."
 
-#: src/editor.js:2250
+#: src/editor.js:2280
 msgid "MailPoet: the ID of a list (empty = the first list)."
 msgstr "MailPoet: de ID van een lijst (leeg = de eerste lijst)."
 
-#: src/editor.js:2254
+#: src/editor.js:2284
 msgid "The address of the webhook is set in Runline → Settings."
 msgstr "Het webhook-adres stel je in onder Runline → Instellingen."
 
-#: src/editor.js:2267
+#: src/editor.js:2297
 msgid "Coupon code shown after subscribing"
-msgstr "Kortingscode die na het inschrijven verschijnt"
+msgstr "Waardeboncode die na het inschrijven verschijnt"
 
-#: src/editor.js:2271
+#: src/editor.js:2301
 msgid "Optional: the visitor sees it with a Copy button right after subscribing. It is not in the page before that."
 msgstr "Optioneel: de bezoeker ziet hem met een Kopieer-knop direct na het inschrijven. Daarvoor staat hij niet in de pagina."
 
-#: src/editor.js:2282
+#: src/editor.js:2312
 msgid "Hide the bar for visitors who subscribed"
 msgstr "Balk verbergen voor bezoekers die zich aanmeldden"
 
-#: src/editor.js:2291
+#: src/editor.js:2321
 msgid "Every address is kept in Runline → Subscribers (with CSV export). API keys of the services are set in the plugin settings. The colours of the button are taken from the Button section above."
 msgstr "Elk adres staat in Runline → Abonnees (met CSV-export). API-sleutels stel je in bij de plugin-instellingen. De knopkleuren komen uit het onderdeel Knop hierboven."
 
@@ -4617,7 +4701,7 @@ msgstr "Ontwerpen zoeken"
 
 #: src/gallery.js:98
 msgid "Search designs, e.g. Christmas, flowers, coupon"
-msgstr "Ontwerpen zoeken, bv. kerst, bloemen, coupon"
+msgstr "Ontwerpen zoeken, bv. kerst, bloemen, waardebon"
 
 #: src/gallery.js:109
 msgid "Category"
@@ -4659,131 +4743,131 @@ msgstr "Nog geen eerdere versies: ze verschijnen nadat je wijzigingen opslaat."
 msgid "Use this version"
 msgstr "Deze versie gebruiken"
 
-#: src/list.js:85
+#: src/list.js:86
 msgid "This is not a Runline export file."
 msgstr "Dit is geen Runline-exportbestand."
 
 #. translators: %d: number of bars.
-#: src/list.js:98
+#: src/list.js:99
 msgid "Imported bars: %d. They are switched off."
 msgstr "Geïmporteerde balken: %d. Ze staan uit."
 
 #. translators: %s: bar name.
-#: src/list.js:124
+#: src/list.js:125
 msgid "“%s” created. It is switched off."
 msgstr "‘%s’ gemaakt. Hij staat uit."
 
 #. translators: %s: bar name.
-#: src/list.js:145
+#: src/list.js:146
 msgid "“%s” deleted."
 msgstr "‘%s’ verwijderd."
 
-#: src/list.js:194
+#: src/list.js:195
 msgid "Export"
 msgstr "Exporteren"
 
-#: src/list.js:203
+#: src/list.js:204
 msgid "Import"
 msgstr "Importeren"
 
-#: src/list.js:214
+#: src/list.js:215
 msgid "Your scrolling bars. Switch on as many as you like: each shows where its display rules say."
 msgstr "Je lopende balken. Zet er zoveel aan als je wilt: elke balk verschijnt waar zijn weergaveregels dat zeggen."
 
-#: src/list.js:232
+#: src/list.js:235
 msgid "Your first announcement here"
 msgstr "Hier je eerste aankondiging"
 
-#: src/list.js:237
+#: src/list.js:240
 msgid "No bars yet"
 msgstr "Nog geen balken"
 
-#: src/list.js:239
+#: src/list.js:242
 msgid "Create a bar, write your messages and watch the preview. It takes two minutes."
-msgstr "Maak een balk, schrijf je berichten en bekijk de voorvertoning. Het duurt twee minuten."
+msgstr "Maak een balk, schrijf je berichten en bekijk de voorbeeld. Het duurt twee minuten."
 
-#: src/list.js:254
+#: src/list.js:257
 msgid "Filter bars"
 msgstr "Balken filteren"
 
-#: src/list.js:258
+#: src/list.js:261
 msgid "Search by name or message"
 msgstr "Zoeken op naam of bericht"
 
-#: src/list.js:271
+#: src/list.js:274
 msgid "On and off"
 msgstr "Aan en uit"
 
-#: src/list.js:272 src/list.js:387
+#: src/list.js:275 src/list.js:390
 msgid "On"
 msgstr "Aan"
 
-#: src/list.js:273 src/list.js:388
+#: src/list.js:276 src/list.js:391
 msgid "Off"
 msgstr "Uit"
 
-#: src/list.js:283
+#: src/list.js:286
 msgid "All places"
 msgstr "Alle plekken"
 
-#: src/list.js:294
+#: src/list.js:297
 msgid "No bars match."
 msgstr "Geen balken gevonden."
 
-#: src/list.js:303
+#: src/list.js:306
 msgid "Show all bars"
 msgstr "Alle balken tonen"
 
-#: src/list.js:313
+#: src/list.js:316
 msgid "Name"
 msgstr "Naam"
 
-#: src/list.js:325
+#: src/list.js:328
 msgid "30 days"
 msgstr "30 dagen"
 
-#: src/list.js:329
+#: src/list.js:332
 msgid "Actions"
 msgstr "Acties"
 
-#: src/list.js:366
+#: src/list.js:369
 msgid "(no name)"
 msgstr "(geen naam)"
 
 #. translators: 1: views, 2: clicks.
-#: src/list.js:417
+#: src/list.js:420
 msgid "%1$s views · %2$s clicks"
 msgstr "%1$s weergaven · %2$s klikken"
 
 #. translators: %s: click rate, e.g. 2.4%.
-#: src/list.js:427
+#: src/list.js:430
 msgid "Click rate %s"
 msgstr "Klikratio %s"
 
-#: src/list.js:449
+#: src/list.js:452
 msgid "Edit"
 msgstr "Bewerken"
 
-#: src/list.js:454
+#: src/list.js:457
 msgid "Duplicate"
 msgstr "Dupliceren"
 
-#: src/list.js:475
+#: src/list.js:478
 msgid "Delete this bar?"
 msgstr "Deze balk verwijderen?"
 
 #. translators: %s: bar name.
-#: src/list.js:482
+#: src/list.js:485
 msgid "“%s” will be deleted for good. This cannot be undone."
 msgstr "‘%s’ wordt definitief verwijderd. Dit kan niet ongedaan worden gemaakt."
 
-#: src/list.js:494
+#: src/list.js:497
 msgid "Cancel"
 msgstr "Annuleren"
 
 #: src/preview.js:71
 msgid "Live preview"
-msgstr "Live voorvertoning"
+msgstr "Live voorbeeld"
 
 #: src/preview.js:75
 msgid "Screen"
@@ -4811,7 +4895,7 @@ msgstr "Donkere pagina"
 
 #: src/preview.js:137
 msgid "Add a message to see the bar."
-msgstr "Voeg een bericht toe om de balk te zien."
+msgstr "Bericht toevoegen om de balk te zien."
 
 #: src/rules.js:147
 msgid "Remove"
@@ -4928,7 +5012,7 @@ msgstr "Elke dag vanaf"
 #. translators: %s: time zone of the site, e.g. Europe/Warsaw.
 #: src/rules.js:537
 msgid "Empty fields = no limit. No day ticked = every day. Times are in the time zone of the site: %s."
-msgstr "Lege velden = geen limiet. Geen dag aangevinkt = elke dag. De tijden gelden in de tijdzone van de site: %s."
+msgstr "Lege velden = geen beperking. Geen dag aangevinkt = elke dag. De tijden gelden in de tijdzone van de site: %s."
 
 #. translators: %s: highest number of a day.
 #: src/stats.js:36
@@ -4993,7 +5077,7 @@ msgstr "Klikken per dag"
 
 #: src/stats.js:260
 msgid "A view is counted when the bar is shown on a page; a click when a link, the button or the coupon in it is clicked. No cookies and nothing about the visitor are stored."
-msgstr "Een weergave telt als de balk op een pagina verschijnt; een klik als een link, de knop of de kortingscode wordt aangeklikt. Geen cookies, niets over de bezoeker."
+msgstr "Een weergave telt als de balk op een pagina verschijnt; een klik als een link, de knop of de waardeboncode wordt aangeklikt. Geen cookies, niets over de bezoeker."
 
 #: src/stats.js:295
 msgid "better"

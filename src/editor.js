@@ -31,7 +31,7 @@ import Preview from './preview';
 import StatsTab from './stats';
 import { loadGoogleFont } from './fonts';
 import Gallery, { designById } from './gallery';
-import { DayslotLink } from './dayslot-link';
+import { DayslotLink, DayslotNote } from './dayslot-link';
 import WhyButton from './why';
 import HistoryButton from './history';
 
@@ -487,6 +487,14 @@ function ContentTab( { settings, set, previewB, setPreviewB } ) {
 						oneByOne={ ONE_BY_ONE.includes( settings.mode ) }
 					/>
 					{ talksDelivery( settings ) && <DayslotHint /> }
+					{ talksHolidays( settings ) && (
+						<DayslotNote hint="dayslot_xmas">
+							{ __(
+								'Holiday orders? With Dayslot, our free plugin, customers choose the delivery day at checkout, the days you do not deliver can be closed, and the bar shows the next free delivery date by itself.',
+								'runline'
+							) }
+						</DayslotNote>
+					) }
 				</>
 			) }
 			{ 'manual' === settings.source.type && (
@@ -1292,6 +1300,16 @@ function DisplayTab( { settings, set, id, notify } ) {
 					) }
 				</p>
 			) }
+			{ 'product' === settings.position &&
+				config.woo &&
+				! config.dayslotOn && (
+					<DayslotNote hint="dayslot_product">
+						{ __(
+							'Under "Add to cart" a line like "Next delivery: tomorrow" helps customers decide. The date comes from Dayslot, our free plugin for WooCommerce delivery dates.',
+							'runline'
+						) }
+					</DayslotNote>
+				) }
 			{ 'bottom' === settings.position && (
 				<p className="runline-help">
 					{ __(
@@ -1542,6 +1560,18 @@ function BaseControlPicker( {
 // Messages about delivery or pickup dates ("order by 14:00 for delivery tomorrow"), in the languages of Runline.
 const DELIVERY_WORDS =
 	/deliver|shipping (today|tomorrow)|ships? (today|tomorrow)|order (by|before|until)|pick ?up|click (and|&) collect|dostaw|odbi[oó]r|zamów do|доставк|самовывоз|самовивіз|livraison|retrait|liefer|abhol|entreg|recog|consegn|ritir|bezorg|afhal|doruč|vyzvednut/i;
+// Christmas, New Year, Valentine's and Mother's Day orders in the 10 languages of Runline.
+const HOLIDAY_WORDS =
+	/christmas|xmas|new year|valentine|mother'?s day|święt|wigili|walentyn|dzień matki|рожд|новог|новий рік|різдв|weihnacht|silvester|muttertag|noël|nouvel an|saint-valentin|fête des mères|navidad|año nuevo|san valent|día de la madre|natale|capodanno|festa della mamma|natal|ano-novo|dia das mães|kerst|nieuwjaar|moederdag|vánoc|nový rok|den matek/i;
+function talksHolidays( settings ) {
+	return (
+		!! config.woo &&
+		! config.dayslotOn &&
+		! usesDayslot( settings ) &&
+		settings.items.some( ( item ) => HOLIDAY_WORDS.test( item.text || '' ) )
+	);
+}
+
 function talksDelivery( settings ) {
 	// A bar with Dayslot dates already has its own note (DayslotNeeded).
 	return (

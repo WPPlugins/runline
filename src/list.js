@@ -17,6 +17,7 @@ import apiFetch from '@wordpress/api-fetch';
 import { api, config, errorText } from './api';
 import { CopyButton } from './controls';
 import { plainText } from './render';
+import DayslotCard from './dayslot-card';
 
 function choiceLabel( key, value ) {
 	const found = ( config.choices[ key ] || [] ).find(
@@ -216,6 +217,8 @@ export default function BarList( { go, notify } ) {
 					'runline'
 				) }
 			</p>
+
+			<DayslotCard bars={ bars } />
 
 			{ error && (
 				<Notice status="error" isDismissible={ false }>

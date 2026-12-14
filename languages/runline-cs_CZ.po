@@ -7,7 +7,7 @@ msgstr ""
 "X-Domain: runline\n"
 "Language: cs_CZ\n"
 
-#: includes/admin.php:15 includes/admin.php:16 includes/post-type.php:21 src/list.js:180
+#: includes/admin.php:15 includes/admin.php:16 includes/post-type.php:21 src/list.js:181
 msgid "Runline"
 msgstr "Runline"
 
@@ -23,7 +23,7 @@ msgstr "Všechny lišty"
 msgid "Runline settings"
 msgstr "Nastavení Runline"
 
-#: includes/admin.php:24 src/list.js:509
+#: includes/admin.php:24 src/list.js:512
 msgid "Settings"
 msgstr "Nastavení"
 
@@ -2042,7 +2042,7 @@ msgstr "Jen do neděle do půlnoci"
 msgid "Free shipping today"
 msgstr "Dnes doprava zdarma"
 
-#: includes/designs.php:86 src/list.js:235
+#: includes/designs.php:86 src/list.js:238
 msgid "Free shipping"
 msgstr "Doprava zdarma"
 
@@ -2290,7 +2290,7 @@ msgstr "Nainstalovat Dayslot — zdarma"
 msgid "Runline help"
 msgstr "Nápověda Runline"
 
-#: includes/help.php:115 includes/help.php:235
+#: includes/help.php:115 includes/help.php:246
 msgid "Help"
 msgstr "Nápověda"
 
@@ -2346,11 +2346,11 @@ msgstr "Klikněte v seznamu na Export a na druhém webu na Import. Importované 
 msgid "Your first bar in two minutes"
 msgstr "První lišta za dvě minuty"
 
-#: includes/help.php:143 includes/post-type.php:23 includes/post-type.php:24 src/list.js:187
+#: includes/help.php:143 includes/post-type.php:23 includes/post-type.php:24 src/list.js:188
 msgid "Add bar"
 msgstr "Přidat lištu"
 
-#: includes/help.php:145 src/list.js:322
+#: includes/help.php:145 src/list.js:325
 msgid "Shortcode"
 msgstr "Shortcode"
 
@@ -2459,102 +2459,138 @@ msgid "Delivery designs"
 msgstr "Vzhledy pro doručení"
 
 #: includes/help.php:188
+msgid "Works with"
+msgstr "Funguje s"
+
+#: includes/help.php:190
+msgid "free shipping progress, products and recent sales as messages, a line on product pages, rules for the shop, cart and checkout"
+msgstr "postup k dopravě zdarma, produkty a nedávné nákupy jako zprávy, řádek na stránkách produktů, pravidla pro obchod, košík a pokladnu"
+
+#: includes/help.php:191
+msgid "Block editor"
+msgstr "Editor bloků"
+
+#: includes/help.php:191
+msgid "the Runline block and the Runline widget put a bar into any page"
+msgstr "blok Runline a widget Runline vloží lištu do libovolné stránky"
+
+#: includes/help.php:192
+msgid "the texts of the bars are translated with your multilingual plugin"
+msgstr "texty lišt se překládají vaším vícejazyčným pluginem"
+
+#: includes/help.php:193
+msgid "rules about the visitor and the time are checked in the browser, so cached pages stay right"
+msgstr "pravidla o návštěvníkovi a čase se kontrolují v prohlížeči, takže stránky v mezipaměti zůstávají správné"
+
+#: includes/help.php:194
+msgid "views, clicks, coupon copies and signups as events"
+msgstr "zobrazení, kliknutí, zkopírované kupóny a přihlášení jako události"
+
+#: includes/help.php:195
+msgid "addresses from the signup form"
+msgstr "adresy z formuláře odběru"
+
+#: includes/help.php:196
+msgid "our free plugin for WooCommerce delivery dates: the next delivery or pickup date, places left and a timer until the next delivery right in the bar"
+msgstr "náš bezplatný plugin pro termíny doručení ve WooCommerce: nejbližší termín doručení nebo vyzvednutí, zbývající místa a odpočet do nejbližšího doručení přímo v liště"
+
+#: includes/help.php:199
 msgid "Questions"
 msgstr "Otázky"
 
-#: includes/help.php:194
+#: includes/help.php:205
 msgid "Need more help?"
 msgstr "Potřebujete další pomoc?"
 
-#: includes/help.php:195
+#: includes/help.php:206
 msgid "Ask in the support forum: we answer every question. Runline is free, with no paid version — a short review helps other people find it."
 msgstr "Zeptejte se na fóru podpory — odpovídáme na každou otázku. Runline je zdarma, bez placené verze — krátká recenze pomůže ostatním ho najít."
 
-#: includes/help.php:197 includes/safety.php:85
+#: includes/help.php:208 includes/safety.php:85
 msgid "Support forum"
 msgstr "Fórum podpory"
 
-#: includes/help.php:198 includes/help.php:346
+#: includes/help.php:209 includes/help.php:357
 msgid "Leave a review"
 msgstr "Napsat recenzi"
 
-#: includes/help.php:199
+#: includes/help.php:210
 msgid "Runline by Creonix"
 msgstr "Runline od Creonix"
 
-#: includes/help.php:202
+#: includes/help.php:213
 msgid "More plugins by Creonix"
 msgstr "Další pluginy od Creonix"
 
-#: includes/help.php:205
+#: includes/help.php:216
 msgid "Let customers choose the date and time of delivery or pickup — or of an event — right in the WooCommerce checkout."
 msgstr "Zákazníci si vyberou datum a čas doručení či vyzvednutí — nebo akce — přímo v pokladně WooCommerce."
 
-#: includes/help.php:219
+#: includes/help.php:230
 msgid "Runline adds announcement bars to the site. Here is what it stores and shows; copy what fits your site."
 msgstr "Runline přidává na web lišty s oznámeními. Níže je, co ukládá a zobrazuje; zkopírujte, co se hodí pro váš web."
 
-#: includes/help.php:220
+#: includes/help.php:231
 msgid "Suggested text:"
 msgstr "Navrhovaný text:"
 
-#: includes/help.php:221
+#: includes/help.php:232
 msgid "When you subscribe with the form in an announcement bar, we keep your e-mail address, the date, the bar you used and, if the form asks for your consent, its text and the time you gave it. If the form is connected to an e-mail service (such as Mailchimp, MailerLite or Brevo), your address is also sent to that service."
 msgstr "Když se přihlásíte formulářem v oznamovací liště, uchováváme vaši e-mailovou adresu, datum, použitou lištu a, pokud formulář žádá o souhlas, jeho text a čas, kdy jste ho udělili. Pokud je formulář propojen s e-mailovou službou (např. Mailchimp, MailerLite nebo Brevo), vaše adresa se odešle i této službě."
 
-#: includes/help.php:222
+#: includes/help.php:233
 msgid "We count how many times each announcement bar is shown and clicked, per day. These numbers contain no cookies, no IP addresses and nothing that identifies you. To count a view only once, your browser keeps a note for the length of your visit (session storage)."
 msgstr "Počítáme, kolikrát denně se každá lišta s oznámením zobrazí a klikne. Tato čísla neobsahují cookies, IP adresy ani nic, co by vás identifikovalo. Aby se zobrazení počítalo jen jednou, prohlížeč si to pamatuje po dobu návštěvy (session storage)."
 
-#: includes/help.php:223
+#: includes/help.php:234
 msgid "Against fake clicks and views, the site keeps for one day a scrambled code made from your IP address and browser name (not the address itself), with the times you saw or clicked a bar."
 msgstr "Kvůli ochraně proti falešným kliknutím a zobrazením web uchovává jeden den zašifrovaný kód vytvořený z vaší IP adresy a názvu prohlížeče (ne samotnou adresu) a časy, kdy jste lištu viděli nebo na ni klikli."
 
-#: includes/help.php:224
+#: includes/help.php:235
 msgid "A bar can remember in your browser that you closed it, so it stays hidden."
 msgstr "Lišta si může v prohlížeči zapamatovat, že jste ji zavřeli, aby zůstala skrytá."
 
-#: includes/help.php:225
+#: includes/help.php:236
 msgid "If the \"Recent orders\" messages are on, the bar shows recent orders of our shop: the product, how long ago, and — as set by us — the first letter of the first name, the first name, or the city of the buyer."
 msgstr "Pokud jsou zapnuté zprávy „Nedávné objednávky“, lišta ukazuje nedávné objednávky našeho obchodu: produkt, před jakou dobou a — podle našeho nastavení — první písmeno jména, křestní jméno nebo město kupujícího."
 
-#: includes/help.php:236
+#: includes/help.php:247
 msgid "Support"
 msgstr "Podpora"
 
-#: includes/help.php:237
+#: includes/help.php:248
 msgid "Rate Runline ★★★★★"
 msgstr "Ohodnotit Runline ★★★★★"
 
-#: includes/help.php:333
+#: includes/help.php:344
 msgid "Runline is ready."
 msgstr "Runline je připraven."
 
-#: includes/help.php:333
+#: includes/help.php:344
 msgid "Pick one of 100+ designs and put your first bar on the site in two minutes."
 msgstr "Vyberte jeden z více než 100 vzhledů a dejte první lištu na web za dvě minuty."
 
-#: includes/help.php:335 src/list.js:245
+#: includes/help.php:346 src/list.js:248
 msgid "Create your first bar"
 msgstr "Vytvořit první lištu"
 
-#: includes/help.php:336 includes/render.php:373 src/block/edit.js:82 src/gallery.js:76 src/preview.js:34
+#: includes/help.php:347 includes/render.php:373 src/block/edit.js:82 src/gallery.js:76 src/preview.js:34
 msgid "Close"
 msgstr "Zavřít"
 
-#: includes/help.php:344
+#: includes/help.php:355
 msgid "You have been using Runline for a while — we hope it helps. Runline is free; a short review on WordPress.org helps other people find it and keeps it free."
 msgstr "Runline už nějakou dobu používáte — doufáme, že pomáhá. Runline je zdarma; krátká recenze na WordPress.org pomůže ostatním ho najít a udrží ho zdarma."
 
-#: includes/help.php:347
+#: includes/help.php:358
 msgid "Maybe later"
 msgstr "Možná později"
 
-#: includes/help.php:348
+#: includes/help.php:359
 msgid "I already did"
 msgstr "Už jsem to udělal"
 
-#: includes/help.php:361 includes/signup.php:821 includes/signup.php:848 includes/signup.php:865
+#: includes/help.php:372 includes/signup.php:821 includes/signup.php:848 includes/signup.php:865
 msgid "You cannot do this."
 msgstr "Toto nemůžete udělat."
 
@@ -2566,7 +2602,7 @@ msgstr "Upravit lištu"
 msgid "New bar"
 msgstr "Nová lišta"
 
-#: includes/post-type.php:27 src/list.js:257
+#: includes/post-type.php:27 src/list.js:260
 msgid "Search bars"
 msgstr "Hledat lišty"
 
@@ -3186,7 +3222,7 @@ msgstr "Čeká: %s ji zatím nepřijal"
 msgid "Not sent: %s did not take it"
 msgstr "Neodesláno: %s ji nepřijal"
 
-#: includes/signup.php:806 src/list.js:461 src/list.js:501
+#: includes/signup.php:806 src/list.js:464 src/list.js:504
 msgid "Delete"
 msgstr "Smazat"
 
@@ -3230,12 +3266,16 @@ msgstr "Všechny lišty: %1$s zobrazení, %2$s kliknutí, míra prokliku %3$s."
 msgid "Statistics of each bar, by day and by message:"
 msgstr "Statistika každé lišty po dnech a po zprávách:"
 
-#: includes/stats.php:547
+#: includes/stats.php:549
+msgid "Tip: show your next delivery date in the bar (\"Next delivery: tomorrow\") with Dayslot, our free plugin for WooCommerce delivery dates:"
+msgstr "Tip: ukazujte v liště nejbližší termín doručení („Nejbližší doručení: zítra“) s Dayslot, naším bezplatným pluginem pro termíny doručení ve WooCommerce:"
+
+#: includes/stats.php:551
 msgid "You get this e-mail because the weekly report is on in Runline → Settings. Switch it off there."
 msgstr "Tento e-mail dostáváte, protože v Runline → Nastavení je zapnutý týdenní přehled. Tam ho můžete vypnout."
 
 #. translators: %s: site name.
-#: includes/stats.php:566
+#: includes/stats.php:570
 msgid "Runline: your bars this week (%s)"
 msgstr "Runline: vaše lišty tento týden (%s)"
 
@@ -3508,7 +3548,7 @@ msgstr "Zobrazit od"
 msgid "Until (including)"
 msgstr "Do (včetně)"
 
-#: src/controls.js:522 src/editor.js:1019
+#: src/controls.js:522 src/editor.js:1027
 msgid "Background"
 msgstr "Pozadí"
 
@@ -3516,7 +3556,7 @@ msgstr "Pozadí"
 msgid "Like the bar"
 msgstr "Jako lišta"
 
-#: src/controls.js:534 src/editor.js:1024 src/editor.js:1118
+#: src/controls.js:534 src/editor.js:1032 src/editor.js:1126
 msgid "Text"
 msgstr "Text"
 
@@ -3625,7 +3665,43 @@ msgstr "Vložit proměnnou"
 msgid "The delivery dates come from Dayslot, our free plugin for WooCommerce delivery dates."
 msgstr "Termíny doručení pocházejí z Dayslot, našeho bezplatného pluginu pro termíny doručení ve WooCommerce."
 
-#: src/dayslot-link.js:63 src/editor.js:1573
+#: src/dayslot-card.js:63
+msgid "Dayslot is on — show your next delivery date"
+msgstr "Dayslot je zapnutý — ukažte nejbližší termín doručení"
+
+#: src/dayslot-card.js:67
+msgid "Show your delivery dates in the bar"
+msgstr "Ukazujte termíny doručení v liště"
+
+#: src/dayslot-card.js:73
+msgid "Next delivery: tomorrow"
+msgstr "Nejbližší doručení: zítra"
+
+#: src/dayslot-card.js:76
+msgid "Order in 02:15:30 — delivery today"
+msgstr "Objednejte do 02:15:30 — doručení dnes"
+
+#: src/dayslot-card.js:82
+msgid "3 places left for Saturday"
+msgstr "Na sobotu zbývají 3 místa"
+
+#: src/dayslot-card.js:87
+msgid "Pick one of the ready delivery bars or answer 3 questions: the dates come from Dayslot and change by themselves every day."
+msgstr "Vyberte hotovou lištu doručení nebo odpovězte na 3 otázky: data pocházejí z Dayslot a mění se sama každý den."
+
+#: src/dayslot-card.js:91
+msgid "With Dayslot, our free plugin for WooCommerce delivery dates, customers choose the day and time at checkout, and the bar shows the dates by itself — also on cached pages."
+msgstr "S Dayslot, naším bezplatným pluginem pro termíny doručení ve WooCommerce, si zákazníci vyberou den a čas při objednávce a lišta sama ukazuje data — i na stránkách v mezipaměti."
+
+#: src/dayslot-card.js:99
+msgid "Make a delivery bar"
+msgstr "Vytvořit lištu doručení"
+
+#: src/dayslot-card.js:105
+msgid "See the delivery designs"
+msgstr "Zobrazit designy doručení"
+
+#: src/dayslot-card.js:115 src/dayslot-link.js:63 src/editor.js:1603
 msgid "Do not show again"
 msgstr "Už nezobrazovat"
 
@@ -3770,7 +3846,7 @@ msgstr "Název lišty, např. Black Friday"
 msgid "Bar name"
 msgstr "Název lišty"
 
-#: src/editor.js:297 src/list.js:267 src/list.js:316
+#: src/editor.js:297 src/list.js:270 src/list.js:319
 msgid "On the site"
 msgstr "Na webu"
 
@@ -3811,795 +3887,803 @@ msgstr "Zprávy"
 msgid "They run one after another in a loop. Simple formatting works in the text: <strong>bold</strong>, <em>italic</em>. Variables: {date}, {site_name}, {coupon}, {countdown}, {free_shipping_left}, {cart_total}, {cart_count}, {visitor_country}, {open_now}, {delivery_date}, {pickup_date}, {places_left}. The calendar button gives a message its own dates."
 msgstr "Běží jedna za druhou ve smyčce. V textu funguje jednoduché formátování: <strong>tučně</strong>, <em>kurzíva</em>. Proměnné: {date}, {site_name}, {coupon}, {countdown}, {free_shipping_left}, {cart_total}, {cart_count}, {visitor_country}, {open_now}, {delivery_date}, {pickup_date}, {places_left}. Tlačítko s kalendářem dá zprávě vlastní data."
 
-#: src/editor.js:510
+#: src/editor.js:492
+msgid "Holiday orders? With Dayslot, our free plugin, customers choose the delivery day at checkout, the days you do not deliver can be closed, and the bar shows the next free delivery date by itself."
+msgstr "Sváteční objednávky? S Dayslot, naším bezplatným pluginem, si zákazníci vyberou den doručení při objednávce, dny bez doručení lze zavřít a lišta sama ukáže nejbližší volný termín doručení."
+
+#: src/editor.js:518
 msgid "Fixed label"
 msgstr "Pevný štítek"
 
-#: src/editor.js:513
+#: src/editor.js:521
 msgid "Label on the left"
 msgstr "Štítek vlevo"
 
-#: src/editor.js:514
+#: src/editor.js:522
 msgid "Stays in place while the text moves, e.g. NEW or SALE. Empty = no label."
 msgstr "Stojí na místě, zatímco text běží, např. NOVINKA nebo SLEVA. Prázdné = bez štítku."
 
-#: src/editor.js:526
+#: src/editor.js:534
 msgid "Label background"
 msgstr "Pozadí štítku"
 
-#: src/editor.js:531
+#: src/editor.js:539
 msgid "Label text"
 msgstr "Text štítku"
 
-#: src/editor.js:570
+#: src/editor.js:578
 msgid "The delivery date, pickup date, places left, the timer until the next delivery date and the rules about days without delivery come from Dayslot, our free plugin for WooCommerce delivery dates. Without it, these messages are not shown on the site."
 msgstr "Datum doručení, datum odběru, volná místa, odpočet do změny termínu doručení a pravidla o dnech bez doručení pocházejí z Dayslot, našeho bezplatného pluginu pro data doručení ve WooCommerce. Bez něj se tyto zprávy na webu nezobrazují."
 
-#: src/editor.js:584
+#: src/editor.js:592
 msgid "Opening hours for {open_now}"
 msgstr "Otevírací doba pro {open_now}"
 
-#: src/editor.js:586
+#: src/editor.js:594
 msgid "Open on"
 msgstr "Otevřeno ve dnech"
 
-#: src/editor.js:593 src/rules.js:310
+#: src/editor.js:601 src/rules.js:310
 msgid "From"
 msgstr "Od"
 
-#: src/editor.js:600 src/rules.js:318
+#: src/editor.js:608 src/rules.js:318
 msgid "To"
 msgstr "Do"
 
-#: src/editor.js:606
+#: src/editor.js:614
 msgid "Text when open"
 msgstr "Text, když je otevřeno"
 
-#: src/editor.js:613
+#: src/editor.js:621
 msgid "Text when closed"
 msgstr "Text, když je zavřeno"
 
 #. translators: %s: time zone of the site.
-#: src/editor.js:623
+#: src/editor.js:631
 msgid "No day ticked = every day. Time zone of the site: %s"
 msgstr "Žádný den nezaškrtnut = každý den. Časové pásmo webu: %s"
 
-#: src/editor.js:639
+#: src/editor.js:647
 msgid "Countdown timer"
 msgstr "Odpočet"
 
-#: src/editor.js:641
+#: src/editor.js:649
 msgid "Count down to a date (sales, offers, events)"
 msgstr "Odpočítávat do data (výprodeje, akce, události)"
 
-#: src/editor.js:653
+#: src/editor.js:661
 msgid "Count down to"
 msgstr "Odpočítávat do"
 
-#: src/editor.js:670 src/rules.js:528
+#: src/editor.js:678 src/rules.js:528
 msgid "Every day until"
 msgstr "Každý den do"
 
 #. translators: %s: time zone of the site.
-#: src/editor.js:673 src/editor.js:722
+#: src/editor.js:681 src/editor.js:730
 msgid "Time zone of the site: %s"
 msgstr "Časové pásmo webu: %s"
 
-#: src/editor.js:686
+#: src/editor.js:694
 msgid "Minutes for each visitor"
 msgstr "Minut pro každého návštěvníka"
 
-#: src/editor.js:690
+#: src/editor.js:698
 msgid "Starts when a visitor sees the bar for the first time and runs out for them alone."
 msgstr "Začne, když návštěvník poprvé uvidí lištu, a skončí jen pro něj."
 
-#: src/editor.js:705
+#: src/editor.js:713
 msgid "Product"
 msgstr "Produkt"
 
-#: src/editor.js:719
+#: src/editor.js:727
 msgid "Ends at"
 msgstr "Končí"
 
-#: src/editor.js:734
+#: src/editor.js:742
 msgid "Where the timer is"
 msgstr "Kde je odpočet"
 
-#: src/editor.js:742
+#: src/editor.js:750
 msgid "Text before the timer"
 msgstr "Text před odpočtem"
 
-#: src/editor.js:754
+#: src/editor.js:762
 msgid "When the time is over"
 msgstr "Až čas vyprší"
 
-#: src/editor.js:766
+#: src/editor.js:774
 msgid "Text after the end"
 msgstr "Text po skončení"
 
-#: src/editor.js:779
+#: src/editor.js:787
 msgid "On these days (none ticked = every day)"
 msgstr "V tyto dny (žádný nezaškrtnut = každý den)"
 
-#: src/editor.js:790
+#: src/editor.js:798
 msgid "Timer background"
 msgstr "Pozadí odpočtu"
 
-#: src/editor.js:795
+#: src/editor.js:803
 msgid "Timer text"
 msgstr "Text odpočtu"
 
-#: src/editor.js:802
+#: src/editor.js:810
 msgid "Write {countdown} in any message to show the timer right inside the moving text, e.g. \"Sale ends in {countdown}\"."
 msgstr "Napište {countdown} do libovolné zprávy a odpočet se zobrazí přímo v běžícím textu, např. „Výprodej končí za {countdown}“."
 
-#: src/editor.js:809
+#: src/editor.js:817
 msgid "On product pages the timer counts down to the end of that product's sale (set in the product: Sale price → Schedule). Products without a sale end show no timer."
 msgstr "Na stránkách produktů odpočet běží do konce slevy daného produktu (nastavuje se u produktu: Akční cena → Naplánovat). Produkty bez konce slevy odpočet nemají."
 
-#: src/editor.js:817
+#: src/editor.js:825
 msgid "Choose the end date: without it there is no timer."
 msgstr "Vyberte datum konce: bez něj odpočet nebude."
 
-#: src/editor.js:835
+#: src/editor.js:843
 msgid "Mode"
 msgstr "Režim"
 
-#: src/editor.js:843
+#: src/editor.js:851
 msgid "Seconds per message"
 msgstr "Sekund na zprávu"
 
-#: src/editor.js:855
+#: src/editor.js:863
 msgid "Arrows to switch messages"
 msgstr "Šipky pro přepínání zpráv"
 
-#: src/editor.js:856
+#: src/editor.js:864
 msgid "‹ › on the sides of the bar. On phones a swipe to the left or right works too. After a click the next change waits a little longer."
 msgstr "‹ › po stranách lišty. Na telefonech funguje i přejetí prstem doleva nebo doprava. Po kliknutí počká další změna o něco déle."
 
-#: src/editor.js:865
+#: src/editor.js:873
 msgid "Time line until the next message"
 msgstr "Časová linka do další zprávy"
 
-#: src/editor.js:869
+#: src/editor.js:877
 msgid "A thin line at the bottom of the bar fills up while a message is shown."
 msgstr "Tenká linka dole v liště se plní, dokud se zpráva zobrazuje."
 
-#: src/editor.js:878
+#: src/editor.js:886
 msgid "Each message can stay its own number of seconds: the paint brush button next to the message."
 msgstr "Každá zpráva může zůstat svůj vlastní počet sekund: tlačítko se štětcem vedle zprávy."
 
-#: src/editor.js:887
+#: src/editor.js:895
 msgid "The vertical ticker moves up at a third of the speed below, so every line can be read."
 msgstr "Svislý pás jede nahoru třetinovou rychlostí níže, aby šel každý řádek přečíst."
 
-#: src/editor.js:895
+#: src/editor.js:903
 msgid "Direction"
 msgstr "Směr"
 
-#: src/editor.js:901
+#: src/editor.js:909
 msgid "To the left"
 msgstr "Doleva"
 
-#: src/editor.js:906
+#: src/editor.js:914
 msgid "To the right"
 msgstr "Doprava"
 
-#: src/editor.js:914
+#: src/editor.js:922
 msgid "Speed on computers and tablets"
 msgstr "Rychlost na počítačích a tabletech"
 
-#: src/editor.js:915
+#: src/editor.js:923
 msgid "Pixels per second. 40–80 is easy to read."
 msgstr "Pixely za sekundu. 40–80 se dobře čte."
 
-#: src/editor.js:926
+#: src/editor.js:934
 msgid "Speed on phones"
 msgstr "Rychlost na telefonech"
 
-#: src/editor.js:927
+#: src/editor.js:935
 msgid "Phones are narrow: a little slower reads better."
 msgstr "Telefony jsou úzké: o něco pomaleji se čte lépe."
 
-#: src/editor.js:941
+#: src/editor.js:949
 msgid "Stop when the mouse is over the bar"
 msgstr "Zastavit, když je nad lištou myš"
 
-#: src/editor.js:948
+#: src/editor.js:956
 msgid "Pause button"
 msgstr "Tlačítko pauzy"
 
-#: src/editor.js:949
+#: src/editor.js:957
 msgid "A small ⏸ button stops and starts the bar — handy on phones and for keyboard users (accessibility guidelines ask for it when text moves longer than 5 seconds)."
 msgstr "Malé tlačítko ⏸ zastaví a znovu spustí lištu — praktické na telefonech a pro uživatele klávesnice (pravidla přístupnosti ho vyžadují, když se text pohybuje déle než 5 sekund)."
 
-#: src/editor.js:959
+#: src/editor.js:967
 msgid "Random order of messages"
 msgstr "Náhodné pořadí zpráv"
 
-#: src/editor.js:960
+#: src/editor.js:968
 msgid "Each visitor sees the messages in a different order, so all of them get seen. The preview keeps your order."
 msgstr "Každý návštěvník vidí zprávy v jiném pořadí, takže si všimne všech. Náhled zachovává vaše pořadí."
 
-#: src/editor.js:969
+#: src/editor.js:977
 msgid "The speed is the same for short and long texts. On phones a tap on the bar stops it. Visitors who switched on \"reduce motion\" in their system see one message at a time instead."
 msgstr "Rychlost je stejná pro krátké i dlouhé texty. Na telefonu lištu zastaví klepnutí. Návštěvníci, kteří mají v systému zapnuté „omezit pohyb“, uvidí zprávy jednu po druhé."
 
-#: src/editor.js:985
+#: src/editor.js:993
 msgid "Style"
 msgstr "Styl"
 
-#: src/editor.js:988
+#: src/editor.js:996
 msgid "Messages look like"
 msgstr "Vzhled zpráv"
 
-#: src/editor.js:994
+#: src/editor.js:1002
 msgid "Cards need a taller bar: try 90–140 px in Size below."
 msgstr "Karty potřebují vyšší lištu: zkuste 90–140 px ve Velikosti níže."
 
-#: src/editor.js:1004
+#: src/editor.js:1012
 msgid "Image size (% of the bar height)"
 msgstr "Velikost obrázku (% výšky lišty)"
 
-#: src/editor.js:1016
+#: src/editor.js:1024
 msgid "Colours"
 msgstr "Barvy"
 
-#: src/editor.js:1029
+#: src/editor.js:1037
 msgid "Links"
 msgstr "Odkazy"
 
-#: src/editor.js:1033
+#: src/editor.js:1041
 msgid "Like the text"
 msgstr "Jako text"
 
-#: src/editor.js:1036
+#: src/editor.js:1044
 msgid "Links under the mouse"
 msgstr "Odkazy pod myší"
 
-#: src/editor.js:1040
+#: src/editor.js:1048
 msgid "Like the links"
 msgstr "Jako odkazy"
 
-#: src/editor.js:1045
+#: src/editor.js:1053
 msgid "Gradient to"
 msgstr "Přechod do"
 
-#: src/editor.js:1049
+#: src/editor.js:1057
 msgid "No gradient"
 msgstr "Bez přechodu"
 
-#: src/editor.js:1053
+#: src/editor.js:1061
 msgid "Gradient direction (degrees)"
 msgstr "Směr přechodu (stupně)"
 
-#: src/editor.js:1065
+#: src/editor.js:1073
 msgid "Border (px)"
 msgstr "Okraj (px)"
 
-#: src/editor.js:1074
+#: src/editor.js:1082
 msgid "Border colour"
 msgstr "Barva okraje"
 
-#: src/editor.js:1080
+#: src/editor.js:1088
 msgid "Shadow"
 msgstr "Stín"
 
-#: src/editor.js:1087
+#: src/editor.js:1095
 msgid "Ribbon"
 msgstr "Stuha"
 
-#: src/editor.js:1090
+#: src/editor.js:1098
 msgid "Shape"
 msgstr "Tvar"
 
-#: src/editor.js:1094
+#: src/editor.js:1102
 msgid "Tilted ribbons look best inside a page (block, widget, shortcode), like on landing pages."
 msgstr "Nakloněné stuhy vypadají nejlépe uvnitř stránky (blok, widget, shortcode), jako na landing page."
 
-#: src/editor.js:1102
+#: src/editor.js:1110
 msgid "Tilt (degrees)"
 msgstr "Náklon (stupně)"
 
-#: src/editor.js:1112
+#: src/editor.js:1120
 msgid "Second ribbon"
 msgstr "Druhá stuha"
 
-#: src/editor.js:1121
+#: src/editor.js:1129
 msgid "Font"
 msgstr "Písmo"
 
-#: src/editor.js:1128
+#: src/editor.js:1136
 msgid "Weight"
 msgstr "Řez"
 
-#: src/editor.js:1135
+#: src/editor.js:1143
 msgid "Size on computers (px)"
 msgstr "Velikost na počítačích (px)"
 
-#: src/editor.js:1143
+#: src/editor.js:1151
 msgid "Size on phones (px)"
 msgstr "Velikost na telefonech (px)"
 
-#: src/editor.js:1152
+#: src/editor.js:1160
 msgid "CAPITAL LETTERS"
 msgstr "VELKÁ PÍSMENA"
 
-#: src/editor.js:1157
+#: src/editor.js:1165
 msgid "Size"
 msgstr "Velikost"
 
-#: src/editor.js:1160
+#: src/editor.js:1168
 msgid "Bar height (px)"
 msgstr "Výška lišty (px)"
 
-#: src/editor.js:1168
+#: src/editor.js:1176
 msgid "Space between messages (px)"
 msgstr "Mezera mezi zprávami (px)"
 
-#: src/editor.js:1176 src/editor.js:1179
+#: src/editor.js:1184 src/editor.js:1187
 msgid "Width"
 msgstr "Šířka"
 
-#: src/editor.js:1187
+#: src/editor.js:1195
 msgid "Largest width (px)"
 msgstr "Největší šířka (px)"
 
-#: src/editor.js:1197
+#: src/editor.js:1205
 msgid "Alignment"
 msgstr "Zarovnání"
 
-#: src/editor.js:1205
+#: src/editor.js:1213
 msgid "Rounded corners (px)"
 msgstr "Zaoblené rohy (px)"
 
-#: src/editor.js:1214
+#: src/editor.js:1222
 msgid "In a column, a sidebar or any small block the bar takes the width of that place. \"Limited width\" also keeps it narrower on wide screens."
 msgstr "Ve sloupci, postranním panelu nebo jakémkoli malém bloku převezme lišta šířku tohoto místa. „Omezená šířka“ ji drží užší i na širokých obrazovkách."
 
-#: src/editor.js:1219
+#: src/editor.js:1227
 msgid "For developers"
 msgstr "Pro vývojáře"
 
-#: src/editor.js:1222
+#: src/editor.js:1230
 msgid "Extra CSS class"
 msgstr "Další CSS třída"
 
-#: src/editor.js:1234
+#: src/editor.js:1242
 msgid "Computers"
 msgstr "Počítače"
 
-#: src/editor.js:1235
+#: src/editor.js:1243
 msgid "Tablets"
 msgstr "Tablety"
 
-#: src/editor.js:1236
+#: src/editor.js:1244
 msgid "Phones"
 msgstr "Telefony"
 
-#: src/editor.js:1241 src/editor.js:1245 src/list.js:279 src/list.js:319
+#: src/editor.js:1249 src/editor.js:1253 src/list.js:282 src/list.js:322
 msgid "Where"
 msgstr "Kde"
 
-#: src/editor.js:1281
+#: src/editor.js:1289
 msgid "Keep at the top while scrolling"
 msgstr "Při posouvání držet nahoře"
 
-#: src/editor.js:1289
+#: src/editor.js:1297
 msgid "Under the \"Add to cart\" button of every product page (WooCommerce). Use the display rules to show it only on some products or categories."
 msgstr "Pod tlačítkem „Přidat do košíku“ na každé stránce produktu (WooCommerce). Pravidly zobrazení ji můžete ukázat jen u některých produktů nebo kategorií."
 
-#: src/editor.js:1297
+#: src/editor.js:1307
+msgid "Under \"Add to cart\" a line like \"Next delivery: tomorrow\" helps customers decide. The date comes from Dayslot, our free plugin for WooCommerce delivery dates."
+msgstr "Pod tlačítkem „Přidat do košíku“ pomůže řádek jako „Nejbližší doručení: zítra“ zákazníkům se rozhodnout. Datum pochází z Dayslot, našeho bezplatného pluginu pro termíny doručení ve WooCommerce."
+
+#: src/editor.js:1315
 msgid "The bottom bar always stays on the screen; the page gets space at the end so nothing is covered."
 msgstr "Dolní lišta zůstává vždy na obrazovce; stránka dostane na konci místo, aby nic nebylo zakryté."
 
-#: src/editor.js:1304
+#: src/editor.js:1322
 msgid "When it comes in"
 msgstr "Kdy se objeví"
 
-#: src/editor.js:1307
+#: src/editor.js:1325
 msgid "After this many seconds"
 msgstr "Po tolika sekundách"
 
-#: src/editor.js:1317
+#: src/editor.js:1335
 msgid "After scrolling this part of the page (%)"
 msgstr "Po posunutí této části stránky (%)"
 
-#: src/editor.js:1333
+#: src/editor.js:1351
 msgid "0 = at once. With both set, the bar comes in when both have happened, with a short slide."
 msgstr "0 = hned. Když jsou nastavené obě, lišta se objeví, až nastanou obě, s krátkým vysunutím."
 
-#: src/editor.js:1339
+#: src/editor.js:1357
 msgid "Close button"
 msgstr "Tlačítko zavřít"
 
-#: src/editor.js:1341
+#: src/editor.js:1359
 msgid "Close button (×)"
 msgstr "Tlačítko zavřít (×)"
 
-#: src/editor.js:1342
+#: src/editor.js:1360
 msgid "Off: visitors cannot close the bar, it always shows."
 msgstr "Vypnuto: návštěvníci lištu nezavřou, zobrazuje se vždy."
 
-#: src/editor.js:1352
+#: src/editor.js:1370
 msgid "Hide after closing for (days)"
 msgstr "Po zavření skrýt na (dní)"
 
-#: src/editor.js:1353
+#: src/editor.js:1371
 msgid "0 = until you change the texts of the bar."
 msgstr "0 = dokud nezměníte texty lišty."
 
-#: src/editor.js:1368
+#: src/editor.js:1386
 msgid "Put the bar into any place — a page, a column, a sidebar, a small block — with the Runline block, the Runline Elementor widget or this shortcode. It takes the width of that place:"
 msgstr "Vložte lištu kamkoli — na stránku, do sloupce, postranního panelu nebo malého bloku — blokem Runline, widgetem Runline pro Elementor nebo tímto shortcodem. Převezme šířku tohoto místa:"
 
-#: src/editor.js:1372
+#: src/editor.js:1390
 msgid "You can also put the bar anywhere with the shortcode:"
 msgstr "Lištu můžete vložit kamkoli také shortcodem:"
 
-#: src/editor.js:1384
+#: src/editor.js:1402
 msgid "Save the bar to get its shortcode."
 msgstr "Uložte lištu a získáte její shortcode."
 
-#: src/editor.js:1393
+#: src/editor.js:1411
 msgid "Priority"
 msgstr "Priorita"
 
-#: src/editor.js:1394
+#: src/editor.js:1412
 msgid "Several bars in one place: higher priority goes first (on top)."
 msgstr "Více lišt na jednom místě: vyšší priorita jde první (nahoře)."
 
-#: src/editor.js:1404
+#: src/editor.js:1422
 msgid "Pages and visitors"
 msgstr "Stránky a návštěvníci"
 
-#: src/editor.js:1409
+#: src/editor.js:1427
 msgid "Schedule"
 msgstr "Plán"
 
-#: src/editor.js:1414
+#: src/editor.js:1432
 msgid "Devices"
 msgstr "Zařízení"
 
-#: src/editor.js:1431
+#: src/editor.js:1449
 msgid "Phones: up to 767 px wide, tablets: 768–1024 px, computers: wider."
 msgstr "Telefony: do šířky 767 px, tablety: 768–1024 px, počítače: širší."
 
-#: src/editor.js:1437
+#: src/editor.js:1455
 msgid "On a phone: form, button, coupon"
 msgstr "Na telefonu: formulář, tlačítko, kupón"
 
-#: src/editor.js:1441
+#: src/editor.js:1459
 msgid "Used when the moving text would get less than about 120 px next to them. See it with \"Phone\" in the preview."
 msgstr "Použije se, když by běžícímu textu vedle nich zbylo méně než asi 120 px. Podívejte se v náhledu „Telefon“."
 
-#: src/editor.js:1449 src/stats.js:205
+#: src/editor.js:1467 src/stats.js:205
 msgid "Plugin settings"
 msgstr "Nastavení pluginu"
 
-#: src/editor.js:1565
+#: src/editor.js:1595
 msgid "Shop with deliveries? Dayslot, our free plugin, lets customers pick the delivery date and time at checkout — and Runline can then show \"Next delivery: tomorrow\" by itself."
 msgstr "Obchod s doručením? Dayslot, náš bezplatný plugin, umožní zákazníkům vybrat datum a čas doručení při objednávce — a Runline pak sám ukáže „Nejbližší doručení: zítra“."
 
-#: src/editor.js:1599
+#: src/editor.js:1629
 msgid "Messages come from"
 msgstr "Zprávy pocházejí z"
 
-#: src/editor.js:1607
+#: src/editor.js:1637
 msgid "How many"
 msgstr "Kolik"
 
-#: src/editor.js:1619
+#: src/editor.js:1649
 msgid "Which products"
 msgstr "Které produkty"
 
-#: src/editor.js:1628
+#: src/editor.js:1658
 msgid "Text with each product (optional)"
 msgstr "Text ke každému produktu (nepovinné)"
 
-#: src/editor.js:1632
+#: src/editor.js:1662
 msgid "{product} = name, {price} = price. E.g. \"🔥 {product} — only {price}\". Empty = name and price."
 msgstr "{product} = název, {price} = cena. Např. „🔥 {product} — jen {price}“. Prázdné = název a cena."
 
-#: src/editor.js:1645 src/stats.js:136
+#: src/editor.js:1675 src/stats.js:136
 msgid "Message"
 msgstr "Zpráva"
 
-#: src/editor.js:1646
+#: src/editor.js:1676
 msgid "{name} = the buyer (as chosen below), {city}, {product}, {time} = how long ago."
 msgstr "{name} = kupující (podle volby níže), {city}, {product}, {time} = před jakou dobou."
 
-#: src/editor.js:1656
+#: src/editor.js:1686
 msgid "How to show the name"
 msgstr "Jak zobrazit jméno"
 
-#: src/editor.js:1663
+#: src/editor.js:1693
 msgid "Show the city of the buyer"
 msgstr "Zobrazit město kupujícího"
 
-#: src/editor.js:1672
+#: src/editor.js:1702
 msgid "Orders of the last days"
 msgstr "Objednávky posledních dní"
 
-#: src/editor.js:1686
+#: src/editor.js:1716
 msgid "Address of the RSS feed"
 msgstr "Adresa RSS kanálu"
 
-#: src/editor.js:1696
+#: src/editor.js:1726
 msgid "Products (in this order)"
 msgstr "Produkty (v tomto pořadí)"
 
-#: src/editor.js:1710
+#: src/editor.js:1740
 msgid "Only from this product category (optional)"
 msgstr "Jen z této kategorie produktů (nepovinné)"
 
-#: src/editor.js:1714
+#: src/editor.js:1744
 msgid "Only from this category (optional)"
 msgstr "Jen z této kategorie (nepovinné)"
 
-#: src/editor.js:1729
+#: src/editor.js:1759
 msgid "You show data of your customers. Mention it in the privacy policy of your shop."
 msgstr "Zobrazujete údaje zákazníků. Uveďte to v zásadách ochrany soukromí obchodu."
 
-#: src/editor.js:1738
+#: src/editor.js:1768
 msgid "Also show my own messages"
 msgstr "Zobrazit i mé vlastní zprávy"
 
-#: src/editor.js:1739
+#: src/editor.js:1769
 msgid "Your written messages run after the automatic ones — e.g. a delivery note between the products."
 msgstr "Vaše zprávy běží po automatických — např. informace o doručení mezi produkty."
 
-#: src/editor.js:1750
+#: src/editor.js:1780
 msgid "Show pictures"
 msgstr "Zobrazit obrázky"
 
-#: src/editor.js:1758
+#: src/editor.js:1788
 msgid "Show prices"
 msgstr "Zobrazit ceny"
 
-#: src/editor.js:1766
+#: src/editor.js:1796
 msgid "The messages are made automatically and refreshed every 10 minutes. Each one links to its page."
 msgstr "Zprávy vznikají automaticky a obnovují se každých 10 minut. Každá vede na svou stránku."
 
-#: src/editor.js:1789 src/editor.js:2189
+#: src/editor.js:1819 src/editor.js:2219
 msgid "Button"
 msgstr "Tlačítko"
 
-#: src/editor.js:1791
+#: src/editor.js:1821
 msgid "A button on the right (e.g. Shop now)"
 msgstr "Tlačítko vpravo (např. Nakupovat)"
 
-#: src/editor.js:1802
+#: src/editor.js:1832
 msgid "Button text"
 msgstr "Text tlačítka"
 
-#: src/editor.js:1810
+#: src/editor.js:1840
 msgid "Button link"
 msgstr "Odkaz tlačítka"
 
-#: src/editor.js:1817
+#: src/editor.js:1847
 msgid "Open in a new tab"
 msgstr "Otevřít na nové kartě"
 
-#: src/editor.js:1823
+#: src/editor.js:1853
 msgid "Button background"
 msgstr "Pozadí tlačítka"
 
-#: src/editor.js:1828
+#: src/editor.js:1858
 msgid "Button text colour"
 msgstr "Barva textu tlačítka"
 
-#: src/editor.js:1833
+#: src/editor.js:1863
 msgid "Button corners (px)"
 msgstr "Rohy tlačítka (px)"
 
-#: src/editor.js:1841
+#: src/editor.js:1871
 msgid "Soft pulse to draw the eye"
 msgstr "Jemné pulzování, které přitáhne pohled"
 
-#: src/editor.js:1849
+#: src/editor.js:1879
 msgid "Coupon"
 msgstr "Kupón"
 
-#: src/editor.js:1851
+#: src/editor.js:1881
 msgid "A coupon code with a Copy button"
 msgstr "Slevový kód s tlačítkem Kopírovat"
 
-#: src/editor.js:1860
+#: src/editor.js:1890
 msgid "Code"
 msgstr "Kód"
 
-#: src/editor.js:1867
+#: src/editor.js:1897
 msgid "Text before the code"
 msgstr "Text před kódem"
 
-#: src/editor.js:1874
+#: src/editor.js:1904
 msgid "Copy button"
 msgstr "Tlačítko kopírovat"
 
-#: src/editor.js:1881
+#: src/editor.js:1911
 msgid "After copying"
 msgstr "Po zkopírování"
 
-#: src/editor.js:1888
+#: src/editor.js:1918
 msgid "Copy button background"
 msgstr "Pozadí tlačítka kopírovat"
 
-#: src/editor.js:1893
+#: src/editor.js:1923
 msgid "Copy button text"
 msgstr "Text tlačítka kopírovat"
 
-#: src/editor.js:1898
+#: src/editor.js:1928
 msgid "Confetti when copied"
 msgstr "Konfety při zkopírování"
 
-#: src/editor.js:1907
+#: src/editor.js:1937
 msgid "Write {coupon} in a message to show the code inside the moving text too."
 msgstr "Napište {coupon} do zprávy a kód se zobrazí i v běžícím textu."
 
-#: src/editor.js:1921
+#: src/editor.js:1951
 msgid "Free shipping progress"
 msgstr "Postup k dopravě zdarma"
 
-#: src/editor.js:1923
+#: src/editor.js:1953
 msgid "Show how much is left to free shipping (from the cart of the visitor)"
 msgstr "Zobrazit, kolik chybí do dopravy zdarma (podle košíku návštěvníka)"
 
-#: src/editor.js:1938
+#: src/editor.js:1968
 msgid "Free shipping from"
 msgstr "Doprava zdarma od"
 
 #. translators: %s: amount found in the WooCommerce shipping settings.
-#: src/editor.js:1946
+#: src/editor.js:1976
 msgid "0 = from WooCommerce (now %s)."
 msgstr "0 = z WooCommerce (nyní %s)."
 
 #. translators: %s: amount found in the WooCommerce shipping settings.
-#: src/editor.js:1952
+#: src/editor.js:1982
 msgid "WooCommerce has no free shipping with a minimum amount: enter the amount here."
 msgstr "WooCommerce nemá dopravu zdarma s minimální částkou: zadejte částku sem."
 
-#: src/editor.js:1966
+#: src/editor.js:1996
 msgid "Text before reaching it"
 msgstr "Text před dosažením"
 
-#: src/editor.js:1978
+#: src/editor.js:2008
 msgid "Text when it is reached"
 msgstr "Text po dosažení"
 
-#: src/editor.js:1990
+#: src/editor.js:2020
 msgid "Progress line"
 msgstr "Čára postupu"
 
-#: src/editor.js:1998
+#: src/editor.js:2028
 msgid "Progress line at the bottom of the bar"
 msgstr "Čára postupu dole na liště"
 
-#: src/editor.js:2009
+#: src/editor.js:2039
 msgid "{free_shipping_left} is replaced by the amount left. The preview pretends a third of it is already in the cart."
 msgstr "{free_shipping_left} se nahradí zbývající částkou. Náhled předstírá, že třetina už je v košíku."
 
-#: src/editor.js:2034 src/stats.js:270
+#: src/editor.js:2064 src/stats.js:270
 msgid "A/B test"
 msgstr "A/B test"
 
-#: src/editor.js:2036
+#: src/editor.js:2066
 msgid "Test a second set of messages (variant B) against these (variant A)"
 msgstr "Otestovat druhou sadu zpráv (varianta B) proti těmto (varianta A)"
 
-#: src/editor.js:2059
+#: src/editor.js:2089
 msgid "Visitors who see variant A (%)"
 msgstr "Návštěvníci, kteří vidí variantu A (%)"
 
-#: src/editor.js:2072
+#: src/editor.js:2102
 msgid "Preview"
 msgstr "Náhled"
 
-#: src/editor.js:2076
+#: src/editor.js:2106
 msgid "Variant A"
 msgstr "Varianta A"
 
-#: src/editor.js:2077 src/editor.js:2080
+#: src/editor.js:2107 src/editor.js:2110
 msgid "Variant B"
 msgstr "Varianta B"
 
-#: src/editor.js:2088
+#: src/editor.js:2118
 msgid "Each visitor keeps the same variant. Compare the click rate in the Stats tab."
 msgstr "Každý návštěvník si drží stejnou variantu. Porovnejte míru prokliku na kartě Statistiky."
 
-#: src/editor.js:2105
+#: src/editor.js:2135
 msgid "Contact buttons"
 msgstr "Kontaktní tlačítka"
 
-#: src/editor.js:2107
+#: src/editor.js:2137
 msgid "WhatsApp, call and Messenger buttons"
 msgstr "Tlačítka WhatsApp, volání a Messenger"
 
-#: src/editor.js:2120
+#: src/editor.js:2150
 msgid "WhatsApp number"
 msgstr "Číslo WhatsApp"
 
-#: src/editor.js:2130
+#: src/editor.js:2160
 msgid "Phone number to call"
 msgstr "Telefonní číslo pro volání"
 
-#: src/editor.js:2137
+#: src/editor.js:2167
 msgid "Messenger: page or user name"
 msgstr "Messenger: název stránky nebo uživatele"
 
-#: src/editor.js:2150
+#: src/editor.js:2180
 msgid "Empty fields are not shown. WhatsApp: the number with the country code. On phones the buttons show only their icons."
 msgstr "Prázdná pole se nezobrazují. WhatsApp: číslo s předvolbou země. Na telefonech tlačítka ukazují jen ikony."
 
-#: src/editor.js:2166
+#: src/editor.js:2196
 msgid "E-mail signup"
 msgstr "Přihlášení k e-mailům"
 
-#: src/editor.js:2168
+#: src/editor.js:2198
 msgid "A field for the e-mail address and a Subscribe button"
 msgstr "Pole pro e-mail a tlačítko Přihlásit"
 
-#: src/editor.js:2180
+#: src/editor.js:2210
 msgid "Text in the field"
 msgstr "Text v poli"
 
-#: src/editor.js:2196
+#: src/editor.js:2226
 msgid "Thank-you text"
 msgstr "Text poděkování"
 
-#: src/editor.js:2203
+#: src/editor.js:2233
 msgid "Consent check box (optional)"
 msgstr "Políčko souhlasu (nepovinné)"
 
-#: src/editor.js:2207
+#: src/editor.js:2237
 msgid "E.g. \"I agree to get the newsletter\". With a text here, the box must be ticked."
 msgstr "Např. „Souhlasím se zasíláním novinek“. S textem zde musí být políčko zaškrtnuté."
 
-#: src/editor.js:2217
+#: src/editor.js:2247
 msgid "Send addresses to"
 msgstr "Posílat adresy do"
 
-#: src/editor.js:2227
+#: src/editor.js:2257
 msgid "Extra text sent with each address (optional)"
 msgstr "Další text odeslaný s každou adresou (nepovinné)"
 
-#: src/editor.js:2231
+#: src/editor.js:2261
 msgid "List / audience / group ID"
 msgstr "ID seznamu / publika / skupiny"
 
-#: src/editor.js:2238
+#: src/editor.js:2268
 msgid "Kit: the ID of a form (optional)."
 msgstr "Kit: ID formuláře (nepovinné)."
 
-#: src/editor.js:2242
+#: src/editor.js:2272
 msgid "Omnisend: a tag for the new contacts (optional)."
 msgstr "Omnisend: štítek pro nové kontakty (nepovinné)."
 
-#: src/editor.js:2246
+#: src/editor.js:2276
 msgid "FluentCRM: the ID of a list (optional). FluentCRM sends its confirmation e-mail."
 msgstr "FluentCRM: ID seznamu (nepovinné). FluentCRM pošle svůj potvrzovací e-mail."
 
-#: src/editor.js:2250
+#: src/editor.js:2280
 msgid "MailPoet: the ID of a list (empty = the first list)."
 msgstr "MailPoet: ID seznamu (prázdné = první seznam)."
 
-#: src/editor.js:2254
+#: src/editor.js:2284
 msgid "The address of the webhook is set in Runline → Settings."
 msgstr "Adresa webhooku se nastavuje v Runline → Nastavení."
 
-#: src/editor.js:2267
+#: src/editor.js:2297
 msgid "Coupon code shown after subscribing"
 msgstr "Kód kuponu zobrazený po přihlášení"
 
-#: src/editor.js:2271
+#: src/editor.js:2301
 msgid "Optional: the visitor sees it with a Copy button right after subscribing. It is not in the page before that."
 msgstr "Nepovinné: návštěvník ho uvidí s tlačítkem Kopírovat hned po přihlášení. Předtím na stránce není."
 
-#: src/editor.js:2282
+#: src/editor.js:2312
 msgid "Hide the bar for visitors who subscribed"
 msgstr "Skrýt lištu přihlášeným návštěvníkům"
 
-#: src/editor.js:2291
+#: src/editor.js:2321
 msgid "Every address is kept in Runline → Subscribers (with CSV export). API keys of the services are set in the plugin settings. The colours of the button are taken from the Button section above."
 msgstr "Každá adresa zůstane v Runline → Odběratelé (s exportem CSV). API klíče služeb se nastavují v nastavení pluginu. Barvy tlačítka se berou ze sekce Tlačítko výše."
 
@@ -4659,125 +4743,125 @@ msgstr "Zatím žádné dřívější verze: objeví se, až uložíte změny."
 msgid "Use this version"
 msgstr "Použít tuto verzi"
 
-#: src/list.js:85
+#: src/list.js:86
 msgid "This is not a Runline export file."
 msgstr "Toto není exportní soubor Runline."
 
 #. translators: %d: number of bars.
-#: src/list.js:98
+#: src/list.js:99
 msgid "Imported bars: %d. They are switched off."
 msgstr "Importováno lišt: %d. Jsou vypnuté."
 
 #. translators: %s: bar name.
-#: src/list.js:124
+#: src/list.js:125
 msgid "“%s” created. It is switched off."
 msgstr "„%s“ vytvořena. Je vypnutá."
 
 #. translators: %s: bar name.
-#: src/list.js:145
+#: src/list.js:146
 msgid "“%s” deleted."
 msgstr "„%s“ smazána."
 
-#: src/list.js:194
+#: src/list.js:195
 msgid "Export"
 msgstr "Export"
 
-#: src/list.js:203
+#: src/list.js:204
 msgid "Import"
 msgstr "Import"
 
-#: src/list.js:214
+#: src/list.js:215
 msgid "Your scrolling bars. Switch on as many as you like: each shows where its display rules say."
 msgstr "Vaše běžící lišty. Zapněte jich, kolik chcete: každá se zobrazí tam, kde říkají její pravidla zobrazení."
 
-#: src/list.js:232
+#: src/list.js:235
 msgid "Your first announcement here"
 msgstr "Tady bude vaše první oznámení"
 
-#: src/list.js:237
+#: src/list.js:240
 msgid "No bars yet"
 msgstr "Zatím žádné lišty"
 
-#: src/list.js:239
+#: src/list.js:242
 msgid "Create a bar, write your messages and watch the preview. It takes two minutes."
 msgstr "Vytvořte lištu, napište zprávy a sledujte náhled. Zabere to dvě minuty."
 
-#: src/list.js:254
+#: src/list.js:257
 msgid "Filter bars"
 msgstr "Filtrovat lišty"
 
-#: src/list.js:258
+#: src/list.js:261
 msgid "Search by name or message"
 msgstr "Hledat podle názvu nebo zprávy"
 
-#: src/list.js:271
+#: src/list.js:274
 msgid "On and off"
 msgstr "Zapnuté i vypnuté"
 
-#: src/list.js:272 src/list.js:387
+#: src/list.js:275 src/list.js:390
 msgid "On"
 msgstr "Zapnuto"
 
-#: src/list.js:273 src/list.js:388
+#: src/list.js:276 src/list.js:391
 msgid "Off"
 msgstr "Vypnuto"
 
-#: src/list.js:283
+#: src/list.js:286
 msgid "All places"
 msgstr "Všechna místa"
 
-#: src/list.js:294
+#: src/list.js:297
 msgid "No bars match."
 msgstr "Žádné lišty neodpovídají."
 
-#: src/list.js:303
+#: src/list.js:306
 msgid "Show all bars"
 msgstr "Zobrazit všechny lišty"
 
-#: src/list.js:313
+#: src/list.js:316
 msgid "Name"
 msgstr "Název"
 
-#: src/list.js:325
+#: src/list.js:328
 msgid "30 days"
 msgstr "30 dní"
 
-#: src/list.js:329
+#: src/list.js:332
 msgid "Actions"
 msgstr "Akce"
 
-#: src/list.js:366
+#: src/list.js:369
 msgid "(no name)"
 msgstr "(bez názvu)"
 
 #. translators: 1: views, 2: clicks.
-#: src/list.js:417
+#: src/list.js:420
 msgid "%1$s views · %2$s clicks"
 msgstr "%1$s zobrazení · %2$s kliknutí"
 
 #. translators: %s: click rate, e.g. 2.4%.
-#: src/list.js:427
+#: src/list.js:430
 msgid "Click rate %s"
 msgstr "Míra prokliku %s"
 
-#: src/list.js:449
+#: src/list.js:452
 msgid "Edit"
 msgstr "Upravit"
 
-#: src/list.js:454
+#: src/list.js:457
 msgid "Duplicate"
 msgstr "Duplikovat"
 
-#: src/list.js:475
+#: src/list.js:478
 msgid "Delete this bar?"
 msgstr "Smazat tuto lištu?"
 
 #. translators: %s: bar name.
-#: src/list.js:482
+#: src/list.js:485
 msgid "“%s” will be deleted for good. This cannot be undone."
 msgstr "„%s“ bude smazána natrvalo. Nelze to vrátit."
 
-#: src/list.js:494
+#: src/list.js:497
 msgid "Cancel"
 msgstr "Zrušit"
 

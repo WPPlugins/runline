@@ -31,7 +31,7 @@ wp_clear_scheduled_hook( 'runline_weekly_report' );
 delete_metadata( 'user', 0, 'runline_welcome_done', '', true );
 delete_metadata( 'user', 0, 'runline_review_later', '', true );
 delete_metadata( 'user', 0, 'runline_review_done', '', true );
-foreach ( array( '', '_gallery', '_wizard', '_vars' ) as $runline_hint ) {
+foreach ( array( '', '_gallery', '_wizard', '_vars', '_list', '_ready', '_product', '_xmas' ) as $runline_hint ) {
 	delete_metadata( 'user', 0, 'runline_hint_dayslot' . $runline_hint, '', true );
 }
 // Google fonts saved on the site.

@@ -4,7 +4,7 @@ Tags: announcement bar, notification bar, marquee, news ticker, scrolling text
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 == Description ==
 
-[//]: # (VIDEO: the YouTube link of wporg-assets/video/runline-overview-1080p.mp4 goes here, on its own line)
+https://www.youtube.com/watch?v=NuDwzODXxb4
 
 Runline adds scrolling text bars to your site in two minutes: free shipping, sales with a countdown, news, opening hours, a new collection — anything your visitors should not miss.
 
@@ -128,6 +128,16 @@ Do you deliver or let customers pick up on a chosen day — flowers, cakes, ball
 * Translated into Czech, Dutch, French, German, Italian, Polish, Portuguese (Brazil), Russian, Spanish and Ukrainian; ready for more
 * Choose the language of Runline by hand (Runline → Settings), independent of the language of WordPress
 
+= Works with =
+
+* **WooCommerce** — free shipping progress, products and recent sales as messages, a line on product pages, rules for the shop, cart and checkout.
+* **Block editor and Elementor** — the Runline block and the Runline widget put a bar into any page.
+* **WPML and Polylang** — the texts of the bars are translated with your multilingual plugin.
+* **WP Rocket, LiteSpeed Cache, W3 Total Cache** — rules about the visitor and the time are checked in the browser, so cached pages stay right.
+* **Google Analytics 4, Google Tag Manager, Meta Pixel** — views, clicks, coupon copies and signups as events.
+* **Mailchimp, MailerLite, Brevo, Kit, Klaviyo, Omnisend, FluentCRM, MailPoet** and webhooks — addresses from the signup form.
+* **[Dayslot](https://wordpress.org/plugins/dayslot/)** — our free plugin for WooCommerce delivery dates: the next delivery or pickup date, the places left and a timer until the next delivery, right in the bar.
+
 = More from Creonix =
 
 * [Dayslot](https://wordpress.org/plugins/dayslot/) — customers choose the delivery or pickup date and time (or the date of an event) right in the WooCommerce checkout. Free; with it, Runline can show the next delivery date, a timer until it changes and the places left.
@@ -199,6 +209,10 @@ Yes. Against spam the form allows 5 tries per e-mail address and 30 tries per IP
 
 These limits slow down bots without a cache server; with Redis or Memcached they are exact. Against big floods of requests, a limit on the server is stronger: a rate limiting rule of Cloudflare or of your hosting for `/wp-json/runline/v1/subscribe` and `/wp-json/runline/v1/track`.
 
+= How do I show delivery dates in the bar? =
+
+Install [Dayslot](https://wordpress.org/plugins/dayslot/), our free plugin for WooCommerce delivery dates: customers choose the day and time of delivery or pickup at checkout. Then open Runline → Add bar → "Delivery dates (Dayslot)" and pick a ready bar, or answer 3 questions. Messages like "Next delivery: tomorrow" or "Order in 02:15:30 — delivery today" change by themselves every day. You can also put the next delivery date under the "Add to cart" button of your product pages.
+
 = Will it slow down my site? =
 
 No. The bar is a few kilobytes of CSS and JavaScript, loaded only on pages that show a bar.
@@ -217,6 +231,7 @@ No. The bar is a few kilobytes of CSS and JavaScript, loaded only on pages that 
 10. The Runline block in the block editor.
 11. New in 1.1: a timer every day until a time ("order by 14:00") and WhatsApp, call and Messenger buttons.
 12. New designs for the holidays of the year: Grandparents' Day, Women's Day, Children's Day, Advent and more.
+13. Delivery dates with Dayslot: the next delivery date at the top of a shop and under the "Add to cart" button.
 
 == Source code / Build ==
 
@@ -237,6 +252,13 @@ Runline works without any external service. Two optional features connect to one
 * **Google Fonts** — only when you choose a Google font for a bar. Your server downloads the font once from fonts.googleapis.com and fonts.gstatic.com and keeps it in your uploads folder; visitors get it from your site, so no visitor data goes to Google. [Google Fonts terms](https://developers.google.com/fonts/terms), [privacy](https://policies.google.com/privacy).
 
 == Changelog ==
+
+= 1.4.1 =
+* Help page and description: a "Works with" list — WooCommerce, the block editor, Elementor, WPML, Polylang, cache plugins, analytics, e-mail services and Dayslot.
+* WooCommerce shops see one card about delivery dates above the list of bars, with ready examples (closable for good). Once Dayslot is on, it leads to the delivery designs.
+* A bar for product pages or with holiday orders gets one quiet line about delivery dates with Dayslot, which you can close for good.
+* The weekly report e-mail (if you switched it on) mentions delivery dates once for shops without Dayslot.
+* Tested with WordPress 7.2.
 
 = 1.4.0 =
 Delivery dates, a safer plugin, and tools to find your way.
