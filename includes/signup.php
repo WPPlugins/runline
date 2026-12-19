@@ -64,6 +64,9 @@ function runline_signup_services() {
 if ( ! defined( 'RUNLINE_SIGNUP_TRIES' ) ) {
 	define( 'RUNLINE_SIGNUP_TRIES', 6 ); // Sending to the e-mail service: the first try + 5 more, one per hour.
 }
+if ( ! defined( 'RUNLINE_SIGNUP_PROXY_MAX' ) ) {
+	define( 'RUNLINE_SIGNUP_PROXY_MAX', 120 ); // Signups per 10 minutes through one local proxy (see runline_proxy_hit()).
+}
 
 /**
  * Adds a subscriber: in WordPress and, if set, in the e-mail service of the bar.
@@ -496,14 +499,14 @@ function runline_rest_subscribe( WP_REST_Request $request ) {
 	if ( '' !== (string) $request['website'] ) {
 		return rest_ensure_response( array( 'ok' => true ) );
 	}
-	// Limits per 10 minutes: 5 tries for one address from one IP, 30 tries from one IP in all. Behind a proxy
-	// (Cloudflare…) every visitor may share one IP, so the address part keeps people apart; see runline_client_ip().
+	// Limits per 10 minutes: 5 tries for one e-mail address (from any IP, so nobody can flood it with confirmation
+	// e-mails by changing the IP), 30 tries from one IP in all; see runline_client_ip().
 	$ip    = runline_client_ip();
 	$email = sanitize_email( (string) $request['email'] );
 	// The IP limit first: a flood of made-up addresses from one IP stops there, without a counter for each of them.
 	$keys = array(
 		'runline_si_' . md5( wp_salt() . $ip ) => 30,
-		'runline_su_' . md5( wp_salt() . $ip . '|' . strtolower( $email ) ) => 5,
+		'runline_su_' . md5( wp_salt() . strtolower( $email ) ) => 5,
 	);
 	foreach ( $keys as $limit => $max ) {
 		if ( ! runline_rate_hit( $limit, $max, 10 * MINUTE_IN_SECONDS ) ) {
@@ -515,6 +518,9 @@ function runline_rest_subscribe( WP_REST_Request $request ) {
 	}
 	if ( '' !== $signup['consent'] && ! $request['consent'] ) {
 		return new WP_Error( 'runline_consent', __( 'Please tick the box to agree.', 'runline' ), array( 'status' => 400 ) );
+	}
+	if ( ! runline_proxy_hit( 'signup', RUNLINE_SIGNUP_PROXY_MAX, 10 * MINUTE_IN_SECONDS ) ) {
+		return new WP_Error( 'runline_limit', __( 'Too many tries. Please wait a few minutes.', 'runline' ), array( 'status' => 429 ) );
 	}
 	$result = runline_signup_add( $bar, $email, $signup, (bool) $request['consent'] );
 	if ( is_wp_error( $result ) ) {
@@ -559,6 +565,29 @@ function runline_rate_hit( $key, $max, $ttl ) {
 }
 
 /**
+ * A ceiling for everything that comes through a proxy on this server or the local network.
+ *
+ * Such a proxy is trusted without any setting, but some pass on an X-Forwarded-For written by the visitor. The
+ * address from it is then good for telling visitors apart, not as the only limit: whoever sends a new made-up address
+ * with each request would get new counters each time. This counter belongs to the real connection (REMOTE_ADDR), which
+ * cannot be made up. Not for proxies the site itself has listed (RUNLINE_TRUSTED_PROXIES), nor without a proxy.
+ *
+ * @param string $what What is counted: "signup" or "track".
+ * @param int    $max  Allowed per window.
+ * @param int    $ttl  Window in seconds.
+ * @return bool False when the ceiling is reached.
+ */
+function runline_proxy_hit( $what, $max, $ttl ) {
+	$remote = isset( $_SERVER['REMOTE_ADDR'] ) ? trim( sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) ) : '';
+	if ( ! runline_is_local_ip( $remote ) || runline_is_listed_proxy( $remote ) || runline_client_ip() === $remote ) {
+		return true;
+	}
+	// The window is part of the key: on a busy site a counter that starts again with each visit would never end.
+	$key = 'runline_px_' . $what . '_' . md5( wp_salt() . $remote . '|' . floor( time() / $ttl ) );
+	return runline_rate_hit( $key, $max, $ttl );
+}
+
+/**
  * IP address of the visitor for the signup and statistics limits.
  *
  * REMOTE_ADDR, unless the request comes from a proxy we trust: then the visitor is the last address in
@@ -566,6 +595,7 @@ function runline_rate_hit( $key, $max, $ttl ) {
  * made up). Trusted: Cloudflare (its own ranges; then CF-Connecting-IP), a proxy on this server or the local network
  * (private address; filter runline_trust_private_proxies), and the addresses in the constant RUNLINE_TRUSTED_PROXIES
  * ("203.0.113.5, 2001:db8::/32") or the filter runline_trusted_proxies. The filter runline_client_ip has the last word.
+ * A trusted proxy must add the address of its visitor to X-Forwarded-For; for local ones that do not, runline_proxy_hit().
  */
 function runline_client_ip() {
 	$remote = isset( $_SERVER['REMOTE_ADDR'] ) ? trim( sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) ) : '';
@@ -607,6 +637,15 @@ function runline_is_trusted_proxy( $ip ) {
 	if ( apply_filters( 'runline_trust_private_proxies', true ) && runline_is_local_ip( $ip ) ) {
 		return true;
 	}
+	return runline_is_listed_proxy( $ip );
+}
+
+/**
+ * Whether the site itself has listed an address as its proxy (RUNLINE_TRUSTED_PROXIES, filter runline_trusted_proxies).
+ *
+ * @param string $ip IP address.
+ */
+function runline_is_listed_proxy( $ip ) {
 	$list = defined( 'RUNLINE_TRUSTED_PROXIES' ) ? (string) RUNLINE_TRUSTED_PROXIES : '';
 	$list = (array) apply_filters( 'runline_trusted_proxies', array_filter( array_map( 'trim', explode( ',', $list ) ) ) );
 	foreach ( $list as $range ) {

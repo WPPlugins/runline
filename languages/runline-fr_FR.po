@@ -158,7 +158,7 @@ msgstr "Le bandeau activé"
 msgid "%s (off)"
 msgstr "%s (désactivé)"
 
-#: includes/class-runline-elementor-widget.php:70 includes/post-type.php:20 includes/signup.php:778 src/block/edit.js:127
+#: includes/class-runline-elementor-widget.php:70 includes/post-type.php:20 includes/signup.php:817 src/block/edit.js:127
 msgid "Bar"
 msgstr "Bandeau"
 
@@ -2510,7 +2510,7 @@ msgstr "Posez votre question sur le forum d’assistance : nous répondons à ch
 msgid "Support forum"
 msgstr "Forum d’assistance"
 
-#: includes/help.php:209 includes/help.php:357
+#: includes/help.php:209 includes/help.php:397
 msgid "Leave a review"
 msgstr "Laisser un avis"
 
@@ -2562,35 +2562,47 @@ msgstr "Assistance"
 msgid "Rate Runline ★★★★★"
 msgstr "Noter Runline ★★★★★"
 
-#: includes/help.php:344
+#: includes/help.php:369
 msgid "Runline is ready."
 msgstr "Runline est prêt."
 
-#: includes/help.php:344
+#: includes/help.php:369
 msgid "Pick one of 100+ designs and put your first bar on the site in two minutes."
 msgstr "Choisissez parmi plus de 100 designs et mettez votre premier bandeau en ligne en deux minutes."
 
-#: includes/help.php:346 src/list.js:248
+#: includes/help.php:371 src/list.js:248
 msgid "Create your first bar"
 msgstr "Créer votre premier bandeau"
 
-#: includes/help.php:347 includes/render.php:373 src/block/edit.js:82 src/gallery.js:76 src/preview.js:34
+#: includes/help.php:372 includes/render.php:373 src/block/edit.js:82 src/gallery.js:76 src/preview.js:34
 msgid "Close"
 msgstr "Fermer"
 
-#: includes/help.php:355
+#: includes/help.php:384
+msgid "Do you deliver orders?"
+msgstr "Vous livrez des commandes ?"
+
+#: includes/help.php:384
+msgid "Let customers choose the delivery day and time at checkout with Dayslot, a free plugin from the makers of Runline."
+msgstr "Avec Dayslot, vos clients choisissent le jour et l’heure de livraison lors de la commande. Une extension gratuite des créateurs de Runline."
+
+#: includes/help.php:387 src/dayslot-card.js:115 src/dayslot-link.js:63 src/editor.js:1603
+msgid "Do not show again"
+msgstr "Ne plus afficher"
+
+#: includes/help.php:395
 msgid "You have been using Runline for a while — we hope it helps. Runline is free; a short review on WordPress.org helps other people find it and keeps it free."
 msgstr "Vous utilisez Runline depuis un moment — nous espérons qu’il vous aide. Runline est gratuit ; un court avis sur WordPress.org aide d’autres à le trouver et le garde gratuit."
 
-#: includes/help.php:358
+#: includes/help.php:398
 msgid "Maybe later"
 msgstr "Plus tard"
 
-#: includes/help.php:359
+#: includes/help.php:399
 msgid "I already did"
 msgstr "C’est déjà fait"
 
-#: includes/help.php:372 includes/signup.php:821 includes/signup.php:848 includes/signup.php:865
+#: includes/help.php:412 includes/signup.php:860 includes/signup.php:887 includes/signup.php:904
 msgid "You cannot do this."
 msgstr "Vous ne pouvez pas faire cela."
 
@@ -3133,104 +3145,104 @@ msgstr "MailPoet (extension)"
 msgid "Webhook (Zapier, Make…)"
 msgstr "Webhook (Zapier, Make…)"
 
-#: includes/signup.php:207
+#: includes/signup.php:210
 msgid "No API key in Runline → Settings."
 msgstr "Pas de clé API dans Runline → Réglages."
 
-#: includes/signup.php:414
+#: includes/signup.php:417
 msgid "FluentCRM is not active."
 msgstr "FluentCRM n'est pas actif."
 
-#: includes/signup.php:426
+#: includes/signup.php:429
 msgid "MailPoet is not active."
 msgstr "MailPoet n'est pas actif."
 
-#: includes/signup.php:488 includes/signup.php:493
+#: includes/signup.php:491 includes/signup.php:496
 msgid "This form is not available."
 msgstr "Ce formulaire n’est pas disponible."
 
-#: includes/signup.php:510
+#: includes/signup.php:513 includes/signup.php:523
 msgid "Too many tries. Please wait a few minutes."
 msgstr "Trop d’essais. Patientez quelques minutes."
 
-#: includes/signup.php:514
+#: includes/signup.php:517
 msgid "Please enter a valid e-mail address."
 msgstr "Saisissez une adresse e-mail valide."
 
-#: includes/signup.php:517
+#: includes/signup.php:520
 msgid "Please tick the box to agree."
 msgstr "Cochez la case pour accepter."
 
-#: includes/signup.php:522 includes/signup.php:719
+#: includes/signup.php:528 includes/signup.php:758
 msgid "Sorry, the signup did not work. Please try again later."
 msgstr "Désolé, l’inscription n’a pas fonctionné. Veuillez réessayer plus tard."
 
-#: includes/signup.php:733 includes/signup.php:733 includes/signup.php:747
+#: includes/signup.php:772 includes/signup.php:772 includes/signup.php:786
 msgid "Subscribers"
 msgstr "Abonnés"
 
-#: includes/signup.php:748
+#: includes/signup.php:787
 msgid "Download CSV"
 msgstr "Télécharger le CSV"
 
 #. translators: %d: number of subscribers.
-#: includes/signup.php:753
+#: includes/signup.php:792
 msgid "Addresses left in the signup forms of your bars: %d."
 msgstr "Adresses laissées dans les formulaires de vos bandeaux : %d."
 
 #. translators: %s: error of the e-mail service.
-#: includes/signup.php:757
+#: includes/signup.php:796
 msgid "Last error of the e-mail service: %s"
 msgstr "Dernière erreur du service d’e-mailing : %s"
 
 #. translators: %d: number of addresses.
-#: includes/signup.php:763
+#: includes/signup.php:802
 msgid "Addresses not yet in the e-mail service: %d. They are kept here and sent again every hour (6 tries)."
 msgstr "Adresses pas encore dans le service d’e-mailing : %d. Elles sont gardées ici et renvoyées toutes les heures (6 essais)."
 
-#: includes/signup.php:765
+#: includes/signup.php:804
 msgid "Send them now"
 msgstr "Les envoyer maintenant"
 
-#: includes/signup.php:773
+#: includes/signup.php:812
 msgid "The automatic tries seem to be late: WP-Cron of this site may be switched off. Use \"Send them now\"."
 msgstr "Les essais automatiques semblent en retard : le WP-Cron de ce site est peut-être désactivé. Utilisez « Les envoyer maintenant »."
 
-#: includes/signup.php:778 includes/signup.php:911
+#: includes/signup.php:817 includes/signup.php:950
 msgid "E-mail"
 msgstr "E-mail"
 
-#: includes/signup.php:778 includes/signup.php:915
+#: includes/signup.php:817 includes/signup.php:954
 msgid "Date"
 msgstr "Date"
 
-#: includes/signup.php:778
+#: includes/signup.php:817
 msgid "Sent to"
 msgstr "Envoyé à"
 
-#: includes/signup.php:781
+#: includes/signup.php:820
 msgid "No subscribers yet."
 msgstr "Aucun abonné pour l’instant."
 
 #. translators: %s: name of an e-mail service.
-#: includes/signup.php:795
+#: includes/signup.php:834
 msgid "Waiting: %s did not take it yet"
 msgstr "En attente : %s ne l’a pas encore acceptée"
 
 #. translators: %s: name of an e-mail service.
-#: includes/signup.php:797
+#: includes/signup.php:836
 msgid "Not sent: %s did not take it"
 msgstr "Non envoyée : %s ne l’a pas acceptée"
 
-#: includes/signup.php:806 src/list.js:464 src/list.js:504
+#: includes/signup.php:845 src/list.js:464 src/list.js:504
 msgid "Delete"
 msgstr "Supprimer"
 
-#: includes/signup.php:879 includes/signup.php:899 includes/signup.php:907
+#: includes/signup.php:918 includes/signup.php:938 includes/signup.php:946
 msgid "Runline subscribers"
 msgstr "Abonnés Runline"
 
-#: includes/signup.php:919
+#: includes/signup.php:958
 msgid "Consent"
 msgstr "Consentement"
 
@@ -3248,34 +3260,34 @@ msgid "%s ago"
 msgstr "il y a %s"
 
 #. translators: 1: bar name, 2: views, 3: clicks, 4: click rate, 5: change of views against the week before, e.g. "+12%".
-#: includes/stats.php:531
+#: includes/stats.php:538
 msgid "%1$s: %2$s views, %3$s clicks, click rate %4$s (views %5$s against the week before)"
 msgstr "%1$s : %2$s vues, %3$s clics, taux de clic %4$s (vues %5$s par rapport à la semaine précédente)"
 
 #. translators: %s: site name.
-#: includes/stats.php:540
+#: includes/stats.php:547
 msgid "Your Runline bars on %s in the last 7 days:"
 msgstr "Vos bandeaux Runline sur %s ces 7 derniers jours :"
 
 #. translators: 1: views, 2: clicks, 3: click rate.
-#: includes/stats.php:545
+#: includes/stats.php:552
 msgid "All bars: %1$s views, %2$s clicks, click rate %3$s."
 msgstr "Tous les bandeaux : %1$s vues, %2$s clics, taux de clic %3$s."
 
-#: includes/stats.php:546
+#: includes/stats.php:553
 msgid "Statistics of each bar, by day and by message:"
 msgstr "Statistiques de chaque bandeau, par jour et par message :"
 
-#: includes/stats.php:549
+#: includes/stats.php:556
 msgid "Tip: show your next delivery date in the bar (\"Next delivery: tomorrow\") with Dayslot, our free plugin for WooCommerce delivery dates:"
 msgstr "Astuce : affichez la prochaine date de livraison dans le bandeau (« Prochaine livraison : demain ») avec Dayslot, notre extension gratuite de dates de livraison pour WooCommerce :"
 
-#: includes/stats.php:551
+#: includes/stats.php:558
 msgid "You get this e-mail because the weekly report is on in Runline → Settings. Switch it off there."
 msgstr "Vous recevez cet e-mail car le rapport hebdomadaire est activé dans Runline → Réglages. Vous pouvez le désactiver là."
 
 #. translators: %s: site name.
-#: includes/stats.php:570
+#: includes/stats.php:577
 msgid "Runline: your bars this week (%s)"
 msgstr "Runline : vos bandeaux cette semaine (%s)"
 
@@ -3700,10 +3712,6 @@ msgstr "Créer un bandeau de livraison"
 #: src/dayslot-card.js:105
 msgid "See the delivery designs"
 msgstr "Voir les designs de livraison"
-
-#: src/dayslot-card.js:115 src/dayslot-link.js:63 src/editor.js:1603
-msgid "Do not show again"
-msgstr "Ne plus afficher"
 
 #: src/delivery-wizard.js:19
 msgid "Green"

@@ -4,7 +4,7 @@ Tags: announcement bar, notification bar, marquee, news ticker, scrolling text
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.4.1
+Stable tag: 1.4.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -252,6 +252,10 @@ Runline works without any external service. Two optional features connect to one
 * **Google Fonts** — only when you choose a Google font for a bar. Your server downloads the font once from fonts.googleapis.com and fonts.gstatic.com and keeps it in your uploads folder; visitors get it from your site, so no visitor data goes to Google. [Google Fonts terms](https://developers.google.com/fonts/terms), [privacy](https://policies.google.com/privacy).
 
 == Changelog ==
+
+= 1.4.2 =
+* Security: the limits of the signup form and the click statistics can no longer be avoided with a made-up X-Forwarded-For header on servers whose own proxy passes it on. One e-mail address gets at most 5 tries in 10 minutes, whatever the IP address. Thanks to Ali Attia for the private report.
+* WooCommerce shops without Dayslot see one note about delivery dates on the list of orders and in the shipping settings. You can close it for good, and it goes away by itself after two weeks.
 
 = 1.4.1 =
 * Help page and description: a "Works with" list — WooCommerce, the block editor, Elementor, WPML, Polylang, cache plugins, analytics, e-mail services and Dayslot.

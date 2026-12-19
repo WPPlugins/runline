@@ -24,7 +24,7 @@ function runline_dayslot_installed() {
  * The notes about Dayslot on Runline screens an admin can close for good (user meta runline_hint_<name>).
  */
 function runline_hints() {
-	return array( 'dayslot', 'dayslot_gallery', 'dayslot_wizard', 'dayslot_vars', 'dayslot_list', 'dayslot_ready', 'dayslot_product', 'dayslot_xmas' );
+	return array( 'dayslot', 'dayslot_gallery', 'dayslot_wizard', 'dayslot_vars', 'dayslot_list', 'dayslot_ready', 'dayslot_product', 'dayslot_xmas', 'dayslot_shop' );
 }
 
 /**
@@ -274,8 +274,30 @@ add_action(
 );
 
 /**
+ * Whether to tell the admin of a shop about Dayslot, our free plugin for delivery dates: only on the list of orders
+ * and in the shipping settings of WooCommerce, only without Dayslot, a week after the start with Runline, until it is
+ * closed and for two weeks at most. Not for admins who have already closed the card about it on the Runline screen.
+ *
+ * @param string $screen ID of the admin screen.
+ */
+function runline_dayslot_shop_notice( $screen ) {
+	// phpcs:disable WordPress.Security.NonceVerification.Recommended -- only reads which screen this is.
+	$orders   = 'edit-shop_order' === $screen || ( 'woocommerce_page_wc-orders' === $screen && ! isset( $_GET['action'] ) );
+	$shipping = 'woocommerce_page_wc-settings' === $screen && isset( $_GET['tab'] ) && 'shipping' === $_GET['tab'];
+	// phpcs:enable
+	if ( ( ! $orders && ! $shipping ) || ! class_exists( 'WooCommerce' ) || ! current_user_can( 'manage_options' ) || ! current_user_can( 'install_plugins' ) || runline_dayslot_installed() ) {
+		return false;
+	}
+	if ( array_intersect( array( 'dayslot_shop', 'dayslot_list' ), runline_hints_closed() ) || time() - runline_installed_at() < WEEK_IN_SECONDS ) {
+		return false;
+	}
+	$since = (int) get_user_meta( get_current_user_id(), 'runline_dayslot_shop_since', true );
+	return ! $since || time() - $since < 2 * WEEK_IN_SECONDS;
+}
+
+/**
  * Which notice an admin sees now: "welcome" (after activation, until a bar is made or the notice is closed),
- * "review" (two weeks after the start, with a bar switched on) or "".
+ * "review" (two weeks after the start, with a bar switched on), "dayslot" (see runline_dayslot_shop_notice()) or "".
  *
  * @param string $screen ID of the admin screen.
  */
@@ -296,6 +318,9 @@ function runline_notice_now( $screen ) {
 		if ( ! $bars ) {
 			return 'welcome';
 		}
+	}
+	if ( runline_dayslot_shop_notice( $screen ) ) {
+		return 'dayslot';
 	}
 	// Screens of Runline (the IDs of sub-pages start with the translated menu name, so only the slug is checked).
 	if ( 'toplevel_page_' . RUNLINE_PAGE !== $screen && ! preg_match( '/_page_runline-(settings|help|subscribers)$/', $screen ) ) {
@@ -350,6 +375,21 @@ add_action(
 			<?php
 			return;
 		}
+		if ( 'dayslot' === $notice ) {
+			if ( ! get_user_meta( get_current_user_id(), 'runline_dayslot_shop_since', true ) ) {
+				update_user_meta( get_current_user_id(), 'runline_dayslot_shop_since', time() );
+			}
+			?>
+			<div class="notice notice-info runline-notice runline-notice--dayslot">
+				<p><strong><?php esc_html_e( 'Do you deliver orders?', 'runline' ); ?></strong> <?php esc_html_e( 'Let customers choose the delivery day and time at checkout with Dayslot, a free plugin from the makers of Runline.', 'runline' ); ?></p>
+				<p>
+					<?php echo runline_dayslot_link_html( 'button button-primary' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in runline_dayslot_link_html(). ?>
+					<a class="button-link" href="<?php echo esc_url( $answer( 'dayslot' ) ); ?>"><?php esc_html_e( 'Do not show again', 'runline' ); ?></a>
+				</p>
+			</div>
+			<?php
+			return;
+		}
 		?>
 		<div class="notice notice-info runline-notice">
 			<p><?php esc_html_e( 'You have been using Runline for a while — we hope it helps. Runline is free; a short review on WordPress.org helps other people find it and keeps it free.', 'runline' ); ?></p>
@@ -375,6 +415,8 @@ add_action(
 		$choice = isset( $_GET['choice'] ) ? sanitize_key( $_GET['choice'] ) : '';
 		if ( 'welcome' === $choice ) {
 			update_user_meta( $user, 'runline_welcome_done', 1 );
+		} elseif ( 'dayslot' === $choice ) {
+			update_user_meta( $user, 'runline_hint_dayslot_shop', 1 );
 		} elseif ( 'later' === $choice ) {
 			update_user_meta( $user, 'runline_review_later', time() + 30 * DAY_IN_SECONDS );
 		} elseif ( 'done' === $choice || 'review' === $choice ) {

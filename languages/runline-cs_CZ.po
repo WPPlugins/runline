@@ -158,7 +158,7 @@ msgstr "Zapnutá lišta"
 msgid "%s (off)"
 msgstr "%s (vypnuto)"
 
-#: includes/class-runline-elementor-widget.php:70 includes/post-type.php:20 includes/signup.php:778 src/block/edit.js:127
+#: includes/class-runline-elementor-widget.php:70 includes/post-type.php:20 includes/signup.php:817 src/block/edit.js:127
 msgid "Bar"
 msgstr "Lišta"
 
@@ -2510,7 +2510,7 @@ msgstr "Zeptejte se na fóru podpory — odpovídáme na každou otázku. Runlin
 msgid "Support forum"
 msgstr "Fórum podpory"
 
-#: includes/help.php:209 includes/help.php:357
+#: includes/help.php:209 includes/help.php:397
 msgid "Leave a review"
 msgstr "Napsat recenzi"
 
@@ -2562,35 +2562,47 @@ msgstr "Podpora"
 msgid "Rate Runline ★★★★★"
 msgstr "Ohodnotit Runline ★★★★★"
 
-#: includes/help.php:344
+#: includes/help.php:369
 msgid "Runline is ready."
 msgstr "Runline je připraven."
 
-#: includes/help.php:344
+#: includes/help.php:369
 msgid "Pick one of 100+ designs and put your first bar on the site in two minutes."
 msgstr "Vyberte jeden z více než 100 vzhledů a dejte první lištu na web za dvě minuty."
 
-#: includes/help.php:346 src/list.js:248
+#: includes/help.php:371 src/list.js:248
 msgid "Create your first bar"
 msgstr "Vytvořit první lištu"
 
-#: includes/help.php:347 includes/render.php:373 src/block/edit.js:82 src/gallery.js:76 src/preview.js:34
+#: includes/help.php:372 includes/render.php:373 src/block/edit.js:82 src/gallery.js:76 src/preview.js:34
 msgid "Close"
 msgstr "Zavřít"
 
-#: includes/help.php:355
+#: includes/help.php:384
+msgid "Do you deliver orders?"
+msgstr "Doručujete objednávky?"
+
+#: includes/help.php:384
+msgid "Let customers choose the delivery day and time at checkout with Dayslot, a free plugin from the makers of Runline."
+msgstr "S Dayslotem si zákazníci v pokladně sami vyberou den a čas doručení. Je to bezplatný plugin od tvůrců Runline."
+
+#: includes/help.php:387 src/dayslot-card.js:115 src/dayslot-link.js:63 src/editor.js:1603
+msgid "Do not show again"
+msgstr "Už nezobrazovat"
+
+#: includes/help.php:395
 msgid "You have been using Runline for a while — we hope it helps. Runline is free; a short review on WordPress.org helps other people find it and keeps it free."
 msgstr "Runline už nějakou dobu používáte — doufáme, že pomáhá. Runline je zdarma; krátká recenze na WordPress.org pomůže ostatním ho najít a udrží ho zdarma."
 
-#: includes/help.php:358
+#: includes/help.php:398
 msgid "Maybe later"
 msgstr "Možná později"
 
-#: includes/help.php:359
+#: includes/help.php:399
 msgid "I already did"
 msgstr "Už jsem to udělal"
 
-#: includes/help.php:372 includes/signup.php:821 includes/signup.php:848 includes/signup.php:865
+#: includes/help.php:412 includes/signup.php:860 includes/signup.php:887 includes/signup.php:904
 msgid "You cannot do this."
 msgstr "Toto nemůžete udělat."
 
@@ -3133,104 +3145,104 @@ msgstr "MailPoet (plugin)"
 msgid "Webhook (Zapier, Make…)"
 msgstr "Webhook (Zapier, Make…)"
 
-#: includes/signup.php:207
+#: includes/signup.php:210
 msgid "No API key in Runline → Settings."
 msgstr "Chybí API klíč v Runline → Nastavení."
 
-#: includes/signup.php:414
+#: includes/signup.php:417
 msgid "FluentCRM is not active."
 msgstr "FluentCRM není aktivní."
 
-#: includes/signup.php:426
+#: includes/signup.php:429
 msgid "MailPoet is not active."
 msgstr "MailPoet není aktivní."
 
-#: includes/signup.php:488 includes/signup.php:493
+#: includes/signup.php:491 includes/signup.php:496
 msgid "This form is not available."
 msgstr "Tento formulář není dostupný."
 
-#: includes/signup.php:510
+#: includes/signup.php:513 includes/signup.php:523
 msgid "Too many tries. Please wait a few minutes."
 msgstr "Příliš mnoho pokusů. Počkejte pár minut."
 
-#: includes/signup.php:514
+#: includes/signup.php:517
 msgid "Please enter a valid e-mail address."
 msgstr "Zadejte platnou e-mailovou adresu."
 
-#: includes/signup.php:517
+#: includes/signup.php:520
 msgid "Please tick the box to agree."
 msgstr "Zaškrtněte políčko souhlasu."
 
-#: includes/signup.php:522 includes/signup.php:719
+#: includes/signup.php:528 includes/signup.php:758
 msgid "Sorry, the signup did not work. Please try again later."
 msgstr "Přihlášení se bohužel nepodařilo. Zkuste to prosím později."
 
-#: includes/signup.php:733 includes/signup.php:733 includes/signup.php:747
+#: includes/signup.php:772 includes/signup.php:772 includes/signup.php:786
 msgid "Subscribers"
 msgstr "Odběratelé"
 
-#: includes/signup.php:748
+#: includes/signup.php:787
 msgid "Download CSV"
 msgstr "Stáhnout CSV"
 
 #. translators: %d: number of subscribers.
-#: includes/signup.php:753
+#: includes/signup.php:792
 msgid "Addresses left in the signup forms of your bars: %d."
 msgstr "Adresy zanechané ve formulářích vašich lišt: %d."
 
 #. translators: %s: error of the e-mail service.
-#: includes/signup.php:757
+#: includes/signup.php:796
 msgid "Last error of the e-mail service: %s"
 msgstr "Poslední chyba e-mailové služby: %s"
 
 #. translators: %d: number of addresses.
-#: includes/signup.php:763
+#: includes/signup.php:802
 msgid "Addresses not yet in the e-mail service: %d. They are kept here and sent again every hour (6 tries)."
 msgstr "Adresy, které ještě nejsou v e-mailové službě: %d. Jsou uložené zde a znovu se odesílají každou hodinu (6 pokusů)."
 
-#: includes/signup.php:765
+#: includes/signup.php:804
 msgid "Send them now"
 msgstr "Odeslat nyní"
 
-#: includes/signup.php:773
+#: includes/signup.php:812
 msgid "The automatic tries seem to be late: WP-Cron of this site may be switched off. Use \"Send them now\"."
 msgstr "Automatické pokusy se zřejmě zpožďují: WP-Cron tohoto webu může být vypnutý. Použijte „Odeslat nyní“."
 
-#: includes/signup.php:778 includes/signup.php:911
+#: includes/signup.php:817 includes/signup.php:950
 msgid "E-mail"
 msgstr "E-mail"
 
-#: includes/signup.php:778 includes/signup.php:915
+#: includes/signup.php:817 includes/signup.php:954
 msgid "Date"
 msgstr "Datum"
 
-#: includes/signup.php:778
+#: includes/signup.php:817
 msgid "Sent to"
 msgstr "Odesláno do"
 
-#: includes/signup.php:781
+#: includes/signup.php:820
 msgid "No subscribers yet."
 msgstr "Zatím žádní odběratelé."
 
 #. translators: %s: name of an e-mail service.
-#: includes/signup.php:795
+#: includes/signup.php:834
 msgid "Waiting: %s did not take it yet"
 msgstr "Čeká: %s ji zatím nepřijal"
 
 #. translators: %s: name of an e-mail service.
-#: includes/signup.php:797
+#: includes/signup.php:836
 msgid "Not sent: %s did not take it"
 msgstr "Neodesláno: %s ji nepřijal"
 
-#: includes/signup.php:806 src/list.js:464 src/list.js:504
+#: includes/signup.php:845 src/list.js:464 src/list.js:504
 msgid "Delete"
 msgstr "Smazat"
 
-#: includes/signup.php:879 includes/signup.php:899 includes/signup.php:907
+#: includes/signup.php:918 includes/signup.php:938 includes/signup.php:946
 msgid "Runline subscribers"
 msgstr "Odběratelé Runline"
 
-#: includes/signup.php:919
+#: includes/signup.php:958
 msgid "Consent"
 msgstr "Souhlas"
 
@@ -3248,34 +3260,34 @@ msgid "%s ago"
 msgstr "před %s"
 
 #. translators: 1: bar name, 2: views, 3: clicks, 4: click rate, 5: change of views against the week before, e.g. "+12%".
-#: includes/stats.php:531
+#: includes/stats.php:538
 msgid "%1$s: %2$s views, %3$s clicks, click rate %4$s (views %5$s against the week before)"
 msgstr "%1$s: %2$s zobrazení, %3$s kliknutí, míra prokliku %4$s (zobrazení %5$s oproti předchozímu týdnu)"
 
 #. translators: %s: site name.
-#: includes/stats.php:540
+#: includes/stats.php:547
 msgid "Your Runline bars on %s in the last 7 days:"
 msgstr "Vaše lišty Runline na webu %s za posledních 7 dní:"
 
 #. translators: 1: views, 2: clicks, 3: click rate.
-#: includes/stats.php:545
+#: includes/stats.php:552
 msgid "All bars: %1$s views, %2$s clicks, click rate %3$s."
 msgstr "Všechny lišty: %1$s zobrazení, %2$s kliknutí, míra prokliku %3$s."
 
-#: includes/stats.php:546
+#: includes/stats.php:553
 msgid "Statistics of each bar, by day and by message:"
 msgstr "Statistika každé lišty po dnech a po zprávách:"
 
-#: includes/stats.php:549
+#: includes/stats.php:556
 msgid "Tip: show your next delivery date in the bar (\"Next delivery: tomorrow\") with Dayslot, our free plugin for WooCommerce delivery dates:"
 msgstr "Tip: ukazujte v liště nejbližší termín doručení („Nejbližší doručení: zítra“) s Dayslot, naším bezplatným pluginem pro termíny doručení ve WooCommerce:"
 
-#: includes/stats.php:551
+#: includes/stats.php:558
 msgid "You get this e-mail because the weekly report is on in Runline → Settings. Switch it off there."
 msgstr "Tento e-mail dostáváte, protože v Runline → Nastavení je zapnutý týdenní přehled. Tam ho můžete vypnout."
 
 #. translators: %s: site name.
-#: includes/stats.php:570
+#: includes/stats.php:577
 msgid "Runline: your bars this week (%s)"
 msgstr "Runline: vaše lišty tento týden (%s)"
 
@@ -3700,10 +3712,6 @@ msgstr "Vytvořit lištu doručení"
 #: src/dayslot-card.js:105
 msgid "See the delivery designs"
 msgstr "Zobrazit designy doručení"
-
-#: src/dayslot-card.js:115 src/dayslot-link.js:63 src/editor.js:1603
-msgid "Do not show again"
-msgstr "Už nezobrazovat"
 
 #: src/delivery-wizard.js:19
 msgid "Green"

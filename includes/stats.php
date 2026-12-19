@@ -290,6 +290,10 @@ if ( ! defined( 'RUNLINE_TRACK_MAX' ) ) {
 if ( ! defined( 'RUNLINE_TRACK_IP_MAX' ) ) {
 	define( 'RUNLINE_TRACK_IP_MAX', 600 );
 }
+// Notes of all visitors together through one local proxy per window (see runline_proxy_hit()).
+if ( ! defined( 'RUNLINE_TRACK_PROXY_MAX' ) ) {
+	define( 'RUNLINE_TRACK_PROXY_MAX', 6000 );
+}
 
 /**
  * Transient name of the visitor's /track state.
@@ -368,6 +372,9 @@ function runline_rest_track( WP_REST_Request $request ) {
 	$by_ip  = get_transient( $ip_key );
 	$by_ip  = is_array( $by_ip ) && $now - $by_ip[1] < RUNLINE_TRACK_WINDOW ? $by_ip : array( 0, $now );
 	if ( $state['n'][0] >= RUNLINE_TRACK_MAX || $by_ip[0] >= RUNLINE_TRACK_IP_MAX ) {
+		return new WP_REST_Response( null, 429 );
+	}
+	if ( ! runline_proxy_hit( 'track', RUNLINE_TRACK_PROXY_MAX, RUNLINE_TRACK_WINDOW ) ) {
 		return new WP_REST_Response( null, 429 );
 	}
 	++$state['n'][0];
